@@ -1,0 +1,69 @@
+@use "../../styles/shared/mixins" as *;
+.emi-main-sec {
+    .sub-title {
+        padding-left: 0;
+    }
+}
+.emi-bank-options {
+    .emi-bank-options-list {
+        margin-top: 15px;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border-width: 1px;
+        border-style: solid;
+        border-color: #e4e4e4;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+        transition: 0.3s all;
+        // display: flex;
+        &:hover {
+            border-color: var(--brand-color);
+        }
+        &:first-child {
+            margin-top: 0;
+        }
+        .arrow-right {
+            margin-left: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 15px;
+            transition: 0.5s all;
+            font-weight: normal;
+            .arrow-svg {
+                stroke: #101010;
+                stroke-width: 1;
+            }
+        }
+    }
+}
+.emi-heading {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    color: #101010;
+    font-weight: 600;
+    .payment-option-list {
+        margin-left: 10px;
+        margin-right: 0;
+    }
+    .heading-nocost {
+        display: inline-flex;
+        margin-left: 6px;
+        padding-left: 6px;
+        border-left: 1px solid #13b152;
+        font-size: 12px;
+        font-weight: 600;
+    }
+}
+.emi-small {
+    font-size: 12px;
+    color: #8a8a8a;
+    display: block;
+    margin-top: 7px;
+    font-weight: 600;
+}
+.emi-nocost-text {
+    color: var(--highlight-color);
+}

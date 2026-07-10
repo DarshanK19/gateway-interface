@@ -1,0 +1,47 @@
+@use "../../styles/shared/mixins" as *;
+.country-modal {
+    .modal-body {
+        margin-bottom: 20px;
+        //height: 370px;
+        height: 475px;
+        @include lg {
+            height: 100%;
+        }
+    }
+    .search-box {
+        width: 100%;
+    }
+    .country-list {
+        margin-top: 10px;
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: #fff;
+        padding-top: 0px;
+        padding-bottom: 40px;
+
+        .country-item {
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            font-weight: 600;
+
+            img {
+                width: 20px;
+                height: 15px;
+                margin-right: 8px;
+            }
+
+            &:hover {
+                background: #f9f9f9;
+            }
+        }
+        @include md {
+            max-height: none;
+        }
+    }
+}

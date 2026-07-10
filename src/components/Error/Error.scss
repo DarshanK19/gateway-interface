@@ -1,0 +1,39 @@
+@use '../../styles/variables' as *;
+@use 'sass:color';
+
+.error-box {
+  border-radius: $radius-3xl;
+  border: 1px solid $color-error-border;
+  background: $color-error-bg;
+  padding: $space-6;
+  color: $color-error-text;
+  box-shadow: $shadow-sm;
+
+  &__label {
+    margin-bottom: $space-4;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: $color-error-label;
+  }
+
+  &__message {
+    margin-bottom: $space-4;
+    font-size: $font-size-base;
+  }
+
+  &__btn {
+    border-radius: $radius-xl;
+    background: $color-error;
+    padding: $space-2 $space-4;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-white;
+    border: none;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover { background: color.adjust($color-error, $lightness: -8%); }
+  }
+}

@@ -1,0 +1,29 @@
+@use "../../styles/shared/mixins" as *;
+.ifcs-code-form {
+}
+.get-ifcs-code-modal {
+    .netbanking-select {
+        .form-select {
+            margin-bottom: 10px;
+        }
+    }
+    .form-group {
+        margin-bottom: 12px;
+    }
+    .ifsc-cancel-btn {
+        margin-top: 14px;
+        display: inline-block;
+        font-size: 13px;
+    }
+    .modal-content {
+        .modal-footer {
+            padding-left: 20px;
+            padding-right: 20px;
+            .btn {
+                min-height: 40px;
+                min-width: 150px;
+                padding: 6px 15px;
+            }
+        }
+    }
+}

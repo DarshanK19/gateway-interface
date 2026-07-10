@@ -1,0 +1,208 @@
+/* 3DS DDC & Bank Redirection Loader Styles (From cybs.html / mpgs.html) */
+
+@use "../../styles/shared/mixins" as *;
+
+.payment-banks-popup-container {
+  position: absolute;
+  top: 50%;
+  z-index: 999;
+  width: 460px;
+  min-height: 548px;
+  padding: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  transform: translateY(-50%);
+  -moz-transform: translateY(-50%);
+  -webkit-transform: translateY(-50%);
+  display: block;
+  background: none;
+  box-shadow: none;
+
+  @media (max-width: 990px) {
+    position: relative;
+    width: 100%;
+    top: 0;
+    border-radius: 0px;
+    transform: translateY(0%);
+    -moz-transform: translateY(0%);
+    -webkit-transform: translateY(0%);
+  }
+
+  @media (max-width: 767px) {
+    max-width: 100%;
+  }
+
+  .payment-banks-popup {
+    background: #ffffff;
+    box-shadow: 0px 0px 10px #e6dddd;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: 0.3s all;
+
+    @media (max-width: 990px) {
+      position: relative;
+    }
+  }
+
+  /* Seamless Popup Header */
+  .seamless-popup-header {
+    padding: 20px;
+    border-bottom: 1px solid #f5f5f6;
+    display: flex;
+    align-items: center;
+    background: var(--brand-color, #10498B);
+
+    .merchant-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .mer-logo {
+        width: 110px;
+        height: 75px;
+        position: relative;
+        border: 1px solid #ececec;
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        overflow: hidden;
+        padding: 4px;
+
+        img {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+        }
+      }
+
+      .mer-store-name {
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+    }
+
+    .seamless-data {
+      margin-left: auto;
+      color: #ffffff;
+      text-align: right;
+
+      .payto-text span {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+
+        &.pay-heading {
+          font-size: 13px;
+          font-weight: 400;
+          margin-bottom: 5px;
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+
+  /* Bank Loader Page */
+  .bank-loader-page {
+    min-height: 265px;
+    padding: 70px 38px 20px;
+    text-align: center;
+
+    h4 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #101010;
+      text-transform: uppercase;
+    }
+
+    p {
+      font-size: 14px;
+      color: #101010;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    #progressCircle {
+      width: 80px;
+      height: 80px;
+      margin: 30px auto 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--brand-color, #10498B) var(--progress, 0deg), #eee 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+
+      &::before {
+        content: "";
+        width: 64px;
+        height: 64px;
+        background: #fff;
+        border-radius: 50%;
+        position: absolute;
+      }
+    }
+  }
+
+  /* Payment Loader Bar */
+  .payment-loader {
+    width: 100%;
+    height: 4px;
+    background: #eee;
+    margin-top: 45px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 80px;
+
+    span {
+      position: absolute;
+      width: 0;
+      height: 4px;
+      top: 0;
+      border-radius: 15px;
+      background: var(--brand-color, #10498B);
+    }
+  }
+
+  /* Copy Text & Footer */
+  .copy-text {
+    margin-top: 17px;
+    text-align: left;
+    margin-left: -15px;
+
+    &.response_footer {
+      padding: 20px;
+      text-align: center;
+      margin: 0;
+      border-top: 1px solid #f5f5f6;
+
+      .power-main {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #666;
+        justify-content: center;
+        width: 100%;
+
+        img {
+          height: 20px;
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+
+  .cancel-bank-otp {
+    margin-top: 25px;
+    margin-bottom: 25px;
+  }
+}

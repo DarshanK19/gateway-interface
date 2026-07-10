@@ -1,0 +1,348 @@
+@use "../../styles/shared/mixins" as *;
+
+.netbanking-sec {
+  .sub-title {
+    font-size: 14px;
+    font-weight: 600;
+    // margin-bottom: 12px;
+    color: var(--text-h);
+  }
+
+  .netbanking-content {
+    min-height: 414px;
+
+    .netbanking-list {
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+
+        li {
+          flex: 0 0 33.33%;
+          height: 84px;
+          border: 1px solid var(--border);
+          position: relative;
+
+          &:hover,
+          &.active {
+            border-color: var(--brand-color);
+            z-index: 1;
+
+            .banking-list-after {
+              height: 3px;
+              background-color: var(--brand-color);
+            }
+          }
+
+          .bank-item {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 12px;
+          }
+
+          .bank-logo {
+            width: 100%;
+            height: 40px;
+            display: block;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+          }
+
+          .banking-list-after {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            transition: height 0.2s;
+          }
+        }
+      }
+    }
+  }
+
+  .netbanking-select {
+    margin-top: 20px;
+
+    .select-banks {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+
+      .selected-bank-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .selected-bank-name {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .netbanking-checkbox-main {
+    margin-top: 24px;
+
+    .account-value {
+      display: flex;
+      gap: 24px;
+    }
+  }
+}
+
+// Bank Logos (Background Images)
+.icici-logo {
+  background-image: url(/checkout/images/netbanking/ICICI.svg);
+  background-size: 32px 34px;
+}
+
+.hdfc-logo {
+  background-image: url(/checkout/images/netbanking/HDFC.svg);
+  background-size: 27px 35px;
+}
+
+.boi-logo {
+  background-image: url(/checkout/images/netbanking/BOI.svg);
+  background-size: 29px 35px;
+}
+
+.axis-logo {
+  background-image: url(/checkout/images/netbanking/Axis.svg);
+  background-size: 35px 30px;
+}
+
+.sbi-logo {
+  background-image: url(/checkout/images/netbanking/SBI.svg);
+  background-size: 33px 33px;
+}
+
+.kotak-logo {
+  background-image: url(/checkout/images/netbanking/Kotak.svg);
+  background-size: 36px 32px;
+}
+
+// Bank Modal Styles
+.bank-modal {
+  .search-control {
+    position: relative;
+    margin-bottom: 20px;
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+
+      img {
+        width: 18px;
+      }
+    }
+
+    input {
+      padding-left: 40px;
+    }
+  }
+
+  .bank-list {
+    max-height: 400px;
+    overflow-y: auto;
+
+    .bank-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+
+      &:hover,
+      &.active {
+        background-color: var(--accent-bg);
+      }
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+
+      span {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// NBBL Details Modal
+.netbanking-nbbl-details-modal {
+  .banking-connect-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .netbanking-nbbl-options {
+    .nbbl-list {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .nbbl-note {
+        font-size: 12px;
+        color: var(--text);
+        margin-top: 8px;
+        margin-left: 32px;
+      }
+    }
+  }
+
+  .nbbl-logo-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--text);
+  }
+}
+
+// Popup & Dialog Styles
+.popup,
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  // background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+
+  &.active {
+    display: flex;
+  }
+}
+
+.popup-content,
+.dialog-popup {
+  background: #fff;
+  width: 100%;
+  max-width: 432px;
+  border-radius: 12px 12px 0 0;
+  // padding: 24px;
+
+  @media (min-width: 769px) {
+    border-radius: 12px;
+    margin-bottom: 0;
+    align-self: center;
+  }
+}
+
+.upi-popup-information {
+  text-align: center;
+
+  .upi-logos {
+    margin-bottom: 24px;
+
+    // img {
+    //   height: 60px;
+    // }
+  }
+
+  .upi-pay-main {
+    margin-bottom: 24px;
+
+    .payto-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-h);
+      margin-top: 8px;
+    }
+  }
+
+  .nbblqr-img {
+    margin: 24px auto;
+    width: 200px;
+
+    img {
+      width: 100%;
+      border: 1px solid var(--border);
+    }
+  }
+
+  .timer-count {
+    color: var(--brand-color);
+    font-weight: 700;
+  }
+
+  .cancel-nbbl-qr {
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  .nbbl-logo {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
+.dialog-popup {
+  text-align: center;
+
+  h5 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .qr-btn-row {
+    display: flex;
+    gap: 12px;
+
+    .qr-btn-col {
+      flex: 1;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  .close-qr-link {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+  }
+}

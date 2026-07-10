@@ -1,0 +1,49 @@
+@use '../../styles/variables' as *;
+
+.step-wrapper {
+  padding: $space-4;
+
+  @media (min-width: $bp-lg) {
+    padding: $space-6;
+  }
+
+  &__header {
+    margin-bottom: $space-4;
+
+    @media (min-width: $bp-lg) {
+      margin-bottom: $space-6;
+    }
+  }
+
+  &__title {
+    margin: 0 0 $space-1;
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: $color-primary;
+
+    @media (min-width: $bp-lg) {
+      font-size: $font-size-2xl;
+      margin-bottom: $space-2;
+    }
+  }
+
+  &__description {
+    margin: 0;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+
+    @media (min-width: $bp-lg) {
+      font-size: $font-size-sm;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    @media (min-width: $bp-lg) {
+      gap: $space-5;
+    }
+  }
+}

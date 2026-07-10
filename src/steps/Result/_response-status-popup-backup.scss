@@ -1,0 +1,184 @@
+@use "../../styles/shared/mixins" as *;
+/*Success payment Start */
+.thanks-popup-container {
+    position: absolute;
+    top: 50%;
+    z-index: 999;
+    width: 369px;
+    min-height: 548px;
+    padding: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    display: block;
+    .thanks-popup {
+        background: #ffffff;
+        box-shadow: 0px 0px 10px #e6dddd;
+        min-height: 548px;
+        padding-bottom: 20px;
+        h2 {
+            text-align: center;
+        }
+        h5 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 15px;
+            color: #36c285;
+            text-align: center;
+            strong {
+                span {
+                    width: 83px;
+                    height: 3px;
+                    margin: 15px auto 0;
+                    display: block;
+                }
+            }
+        }
+        strong {
+            font-weight: 600;
+        }
+        .rupees-text {
+            width: 14px;
+            margin-top: -2px;
+            height: 14px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .popup-header {
+            position: relative;
+            padding-left: 18px;
+            padding-right: 18px;
+            padding-top: 24px;
+            .close {
+                position: absolute;
+                right: 0;
+                z-index: 3;
+                font-size: 30px;
+                text-align: right;
+                text-decoration: none;
+                margin-top: -5px;
+                margin-right: 18px;
+                color: #707070;
+            }
+        }
+        .popup-body {
+            background: #f8f8f8;
+            padding: 3px 18px 5px;
+            margin-left: 25px;
+            margin-right: 25px;
+            margin-top: 25px;
+        }
+        table {
+            width: 100%;
+            margin-top: 0px;
+            margin-left: auto;
+            margin-right: auto;
+            tr {
+                td {
+                    padding: 5px 0;
+                    color: #585858;
+                    font-size: 14px;
+                    text-align: left;
+                    display: block;
+                    &:first-child {
+                        padding-right: 10px;
+                        text-align: left;
+                        padding-top: 15px;
+                        color: #707070;
+                    }
+                    &:last-child {
+                        border-bottom: 1px solid #e6e6e6;
+                        padding-bottom: 15px;
+                        color: #101010;
+                    }
+                    strong {
+                        font-weight: normal;
+                    }
+                }
+                &:last-child {
+                    td {
+                        border-bottom: none;
+                    }
+                }
+            }
+        }
+    }
+    .response_footer {
+        font-size: 11px;
+        margin-top: 20px;
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        .cc-logo svg,
+        .cc-logo img {
+            width: 76px;
+            fill: #000000;
+            float: right;
+        }
+        @include lg {
+            padding: 0 20px;
+        }
+    }
+    .response_footer-bottom {
+        text-align: center;
+        padding-top: 17px;
+        img {
+            display: inline-block;
+            margin-right: 11px;
+        }
+    }
+    &.success-payment-popup {
+        strong {
+            span {
+                color: #36c285;
+            }
+        }
+    }
+    &.fail-payment-popup,
+    &.decline-payment-popup,
+    &.initiated-payment-popup {
+        h5 {
+            color: #e24434;
+        }
+    }
+    &.awaited-payment-popup {
+        h5 {
+            color: #ff9228;
+        }
+    }
+    &.awaited-payment-popup {
+        h5 {
+            strong {
+                span {
+                    background: #ff9228;
+                }
+            }
+        }
+    }
+    &.aborted-payment-popup {
+        h5 {
+            color: #e24434;
+        }
+    }
+    .go-back-text {
+        margin: 20px 10px 0;
+        font-size: 13px;
+        color: #101010;
+        text-align: center;
+        a {
+            color: var(--brand-color);
+            text-decoration: none;
+        }
+    }
+}
+.incorrect-data {
+    font-size: 14px;
+    color: #e24434;
+    padding: 14px 10px;
+    border: 1px solid #dfdfdf;
+    text-align: center;
+    margin-top: 18px;
+}

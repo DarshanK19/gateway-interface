@@ -1,0 +1,313 @@
+@use "../../styles/shared/mixins" as *;
+
+.coupon-modal {
+    .no-coupon-available {
+        max-width: 238px;
+        margin: 58px auto 0;
+        text-align: center;
+        display: none;
+
+        .coupon-icon {
+            svg {
+                background-color: #e3eefc;
+                border-radius: 50%;
+                fill: var(--brand-color);
+            }
+        }
+
+        .coupons-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 13px;
+        }
+    }
+
+    .coupon-field-main {
+        .coupon-field {
+            padding: 8px;
+            background-color: #f2f2f2;
+            position: relative;
+
+            .form-group {
+                margin-bottom: 0;
+                padding: 10px 12px;
+                height: 45px;
+                background-color: #ffffff;
+
+                input {
+                    padding-right: 48px;
+                    line-height: 22px;
+                    height: auto;
+                }
+
+                .control-label {
+                    top: 15px;
+                    left: 12px;
+                }
+
+                &:focus {
+                    +label {
+                        opacity: 0;
+                    }
+                }
+
+                .apply-btn {
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                    padding: 13px 12px;
+                    height: 44px;
+                    opacity: 1;
+                    background-color: transparent;
+                    border: none;
+                    cursor: pointer;
+                    outline: none;
+                    font-family: "Open Sans", sans-serif;
+                    font-size: 12px;
+                    text-transform: uppercase;
+                    font-weight: 600;
+
+                    &:disabled {
+                        opacity: 0.5;
+                    }
+                }
+            }
+        }
+    }
+
+    .coupon-tab-container {
+        margin-top: 15px;
+        padding-bottom: 28px;
+
+        .coupon-tab-link {
+            display: inline-block;
+            margin-right: 20px;
+            color: #101010;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding-bottom: 6px;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            text-decoration: none;
+            // React migration uses <button> instead of <a>
+            background: transparent;
+            padding-left: 0;
+            padding-right: 0;
+            cursor: pointer;
+            font-family: inherit;
+
+            &.active {
+                color: var(--brand-color);
+                border-bottom-color: var(--brand-color);
+            }
+        }
+
+        .coupon-tab-data-all {
+            margin-top: 16px;
+            height: 385px;
+            overflow-y: auto;
+
+            .coupon-content {
+                display: none;
+
+                &.active {
+                    display: block;
+                }
+
+                .coupon-all-info {
+                    border: 1px solid #dcdfe4;
+                    padding: 14px 14px 0;
+                    border-radius: 4px;
+                    margin-bottom: 15px;
+
+                    .coupon-top-content {
+                        display: flex;
+
+                        .coupon-top-icon {
+                            width: 25px;
+                            margin-right: 8px;
+
+                            img {
+                                max-width: 25px;
+                            }
+                        }
+
+                        .coupon-code {
+                            padding: 7px 10px;
+                            font-size: 14px;
+                            font-weight: 600;
+                            color: #4a515d;
+                            position: relative;
+                            z-index: 1;
+                            text-transform: uppercase;
+
+                            .coupon-code-border {
+                                /* opacity: 0.2; */
+                                opacity: 0.6;
+                                position: absolute;
+                                left: 0;
+                                top: 0;
+                                width: 100%;
+                                height: 100%;
+                                z-index: -1;
+                                border-width: 1px;
+                                border-style: dashed;
+                                border-radius: 4px;
+                                border-color: #24bc70;
+                            }
+
+                            .coupon-code-bg {
+                                opacity: 0.6;
+                                position: absolute;
+                                left: 0;
+                                top: 0;
+                                width: 100%;
+                                height: 100%;
+                                z-index: -1;
+                                border-radius: 4px;
+                                background-color: #cbe8de;
+                            }
+                        }
+
+                        .btn {
+                            font-size: 12px;
+                            margin-left: auto;
+                            align-self: center;
+                            height: 30px;
+                            border-radius: 15px;
+                            display: flex;
+                            align-items: center;
+                            padding: 0 18px;
+                            text-transform: none;
+                        }
+                    }
+
+                    .hidden-content {
+                        margin: 0 -15px;
+                        padding: 15px 15px 12px 15px;
+                    }
+                }
+            }
+
+            @include md {
+                height: auto;
+            }
+        }
+    }
+
+    .modal-content {
+        .modal-header {
+            margin-bottom: 20px;
+        }
+    }
+}
+
+.coupon-data {
+    margin-top: 8px;
+
+    p,
+    ul li {
+        font-size: 13px;
+        color: #4a515d;
+        opacity: 0.65;
+        margin-bottom: 5px;
+        line-height: 17px;
+
+        &.coupon-heading {
+            opacity: 1;
+        }
+
+        strong {
+            font-weight: 400;
+            opacity: 1;
+        }
+    }
+
+    ul {
+        margin-bottom: 0;
+
+        li {
+            position: relative;
+            list-style: none;
+            padding-left: 11px;
+            margin-bottom: 8px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            &::before {
+                content: "";
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background-color: #636363;
+                position: absolute;
+                top: 5px;
+                left: 0;
+            }
+        }
+    }
+
+    .show-text {
+        display: inline-block;
+        margin-bottom: 14px;
+        // React migration uses <button> instead of <a>
+        background: transparent;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .less-text {
+        margin-left: auto;
+        font-size: 25px;
+        display: inline-block;
+        cursor: pointer;
+        color: #101010;
+        // React migration uses <button> instead of <span>
+        background: transparent;
+        border: 0;
+        padding: 0;
+        line-height: 1;
+    }
+
+    .hidden-content {
+        position: relative;
+        padding-left: 30px;
+        padding-right: 30px;
+        padding-top: 15px;
+        padding-bottom: 20px;
+        display: none;
+
+        .add-card-btn-bg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            background: var(--brand-color);
+        }
+    }
+
+    .coupon-terms-title {
+        font-size: 13px;
+        color: #4a515d;
+        opacity: 0.65;
+        margin-bottom: 5px;
+        line-height: 20px;
+        display: flex;
+
+        strong {
+            font-weight: 600;
+        }
+    }
+
+    .hidden-content-all-data {
+        position: relative;
+        z-index: 1;
+    }
+}

@@ -1,0 +1,86 @@
+@use '../../styles/variables' as *;
+@use 'sass:color';
+
+.step-renderer {
+  &__expired {
+    border-radius: $radius-3xl;
+    border: 1px solid $color-expired-border;
+    background: $color-expired-bg;
+    padding: $space-8;
+    text-align: center;
+    box-shadow: $shadow-sm;
+  }
+
+  &__expired-icon {
+    margin: 0 auto $space-4;
+    width: 4rem;
+    height: 4rem;
+    color: $color-error;
+  }
+
+  &__expired-title {
+    margin: 0 0 $space-3;
+    font-size: $font-size-2xl;
+    font-weight: 600;
+    color: $color-expired-text;
+  }
+
+  &__expired-text {
+    font-size: $font-size-sm;
+    color: color.adjust($color-expired-border, $lightness: -30%);
+    margin: 0 0 $space-6;
+  }
+
+  &__expired-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-2xl;
+    background: $color-error;
+    padding: $space-3 $space-6;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-white;
+    border: none;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover { background: color.adjust($color-error, $lightness: -8%); }
+  }
+
+  &__processing {
+    border-radius: $radius-3xl;
+    border: 1px solid $color-border;
+    background: $color-white;
+    padding: $space-8;
+    text-align: center;
+    box-shadow: $shadow-sm;
+  }
+
+  &__processing-title {
+    margin: 0 0 $space-3;
+    font-size: $font-size-2xl;
+    font-weight: 600;
+    color: $color-text-heading;
+  }
+
+  &__processing-text {
+    font-size: $font-size-sm;
+    color: $color-text-body;
+    margin: 0;
+  }
+
+  &__processing-spinner {
+    margin: $space-8 auto 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    border: 4px solid $color-border;
+    border-top-color: $color-text-heading;
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,97 @@
+@use "../../styles/shared/mixins" as *;
+.upi-details-modal {
+    .upi-details-sec {
+        padding-bottom: 0;
+        .make-upi-payment-bg {
+            margin-top: 20px;
+            background-color: #efefef;
+            text-align: left;
+            border-radius: 8px;
+            padding: 10px 12px;
+            p {
+                font-size: 12px;
+                font-weight: 600;
+                margin-bottom: 1px;
+                line-height: 20px;
+            }
+        }
+        // p {
+        //     font-size: 12px;
+        //     margin-bottom: 10px;
+        //     line-height: 18px;
+        //     strong {
+        //         font-weight: 700;
+        //     }
+        // }
+
+        .upi-pay-icon {
+            display: block;
+            margin: -30px auto 0;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: -o-crisp-edges;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: pixelated;
+            -ms-interpolation-mode: nearest-neighbor;
+        }
+    }
+}
+.upi-artwork {
+    position: relative;
+    bottom: -15px;
+    svg {
+        width: 228px;
+        margin: auto;
+        display: block;
+    }
+}
+#upi-details-artwork {
+    .upi-artwork-1,
+    .upi-artwork-2,
+    .upi-artwork-3,
+    .upi-artwork-4,
+    .upi-artwork-5,
+    .upi-artwork-6,
+    .upi-artwork-7,
+    .upi-artwork-8,
+    .upi-artwork-9 {
+        fill-rule: evenodd;
+    }
+    .upi-artwork-1,
+    .upi-artwork-2,
+    .upi-artwork-5,
+    .upi-artwork-7,
+    .upi-artwork-8 {
+        fill: var(--brand-color);
+    }
+    .upi-artwork-2 {
+        opacity: 0.2;
+    }
+    .upi-artwork-10,
+    .upi-artwork-3,
+    .upi-artwork-11,
+    .upi-artwork-12 {
+        fill: #fff;
+    }
+    .upi-artwork-4 {
+        fill: #0e8635;
+    }
+    .upi-artwork-5,
+    .upi-artwork-11 {
+        opacity: 0.8;
+    }
+    .upi-artwork-6 {
+        fill: #e97208;
+    }
+    .upi-artwork-7 {
+        opacity: 0.4;
+    }
+    .upi-artwork-8 {
+        opacity: 0.6;
+    }
+    .upi-artwork-9 {
+        fill: #6e6f71;
+    }
+    .upi-artwork-12 {
+        filter: url(#outer-glow-1);
+    }
+}

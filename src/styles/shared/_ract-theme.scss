@@ -1,0 +1,199 @@
+@use "mixins" as *;
+@include Dlg {
+    .rect-theme {
+        --page-padding: 30px;
+
+        .wrapper {
+            .content {
+                max-width: 850px;
+                padding-top: 0;
+                padding-bottom: 0;
+                .info-section {
+                    flex: 0 0 355px;
+                    max-width: 355px;
+                    .timer-user-list {
+                        height: 57px;
+                        margin-bottom: 20px;
+                    }
+                }
+                .main-section {
+                    flex: 0 0 495px;
+                    max-width: 495px;
+                    // min-height: 100%;
+                    min-height: 608px;
+                    border-radius: 0 10px 10px 0;
+                    margin-top: 0;
+                    margin-bottom: 0;
+                }
+                .spacer {
+                    display: none;
+                }
+            }
+        }
+        .close-payment {
+            right: var(--page-padding);
+            margin-top: 28px;
+            z-index: 5;
+        }
+        .customer-artworks {
+            .bg-customer-artwork {
+                border-radius: 0;
+            }
+        }
+        .inner-content {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        .netbanking-sec {
+            .netbanking-content {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+        .info-section {
+            .info-content {
+                .info-body {
+                    padding-left: var(--page-padding);
+                    padding-right: var(--page-padding);
+                }
+            }
+        }
+        .main-template {
+            .main-header {
+                margin-left: var(--page-padding);
+                margin-right: var(--page-padding);
+            }
+            .main-body {
+                .inner {
+                    .inner-content {
+                        padding-left: 15px;
+                        padding-right: 15px;
+                    }
+                }
+            }
+            .main-footer {
+                padding-left: var(--page-padding);
+                padding-right: var(--page-padding);
+            }
+        }
+        .modal {
+            border-radius: 0 10px 10px 0;
+            .modal-content {
+                .modal-header {
+                    padding-left: var(--page-padding);
+                    padding-right: var(--page-padding);
+                }
+            }
+            &.full-modal {
+                .modal-content {
+                    .modal-header {
+                        padding-left: 0;
+                        padding-right: 0;
+                        margin-left: var(--page-padding);
+                        margin-right: var(--page-padding);
+                        background-color: transparent !important;
+                    }
+                }
+            }
+        }
+        .order-summary-modal {
+            .total-payable-sec {
+                margin-left: var(--page-padding);
+                margin-right: var(--page-padding);
+            }
+            .pay-text {
+                padding-left: var(--page-padding);
+                padding-right: var(--page-padding);
+            }
+        }
+        .cancel-overlay,
+        .processing-overlay,
+        .kfs-overlay,
+        .nbbl-overlay,
+        .upid-overlay,
+        .billing-overlay,
+        .prv-overlay,
+        .country-modal-overlay,
+        .country-flag-overlay,
+        .overlay {
+            border-radius: 0;
+        }
+        .main-overlay,
+        .slide-overlay {
+            border-radius: 0 10px 10px 0;
+        }
+        .card-sec {
+            .sub-title {
+                padding-left: var(--page-padding);
+                padding-right: var(--page-padding);
+            }
+        }
+        .sub-title {
+            padding-left: var(--page-padding);
+            padding-right: var(--page-padding);
+        }
+        .popup,
+        .dialog-popup,
+        .status-popup {
+            max-width: 850px;
+            padding-right: 0;
+            .popup-content {
+                flex: 0 0 495px;
+                max-width: 495px;
+                border-radius: 0 10px 10px 0;
+            }
+        }
+        .popup,
+        .status-popup {
+            z-index: 12;
+        }
+        .response-status-container {
+            max-width: 850px;
+            padding-right: 0;
+            .response-loader-data {
+                flex: 0 0 495px;
+                max-width: 495px;
+                border-radius: 0 10px 10px 0;
+            }
+        }
+        .thanks-popup-container {
+            max-width: 850px;
+            padding-right: 0;
+            .thanks-popup-content {
+                flex: 0 0 495px;
+                max-width: 495px;
+                border-radius: 0 10px 10px 0;
+                .thanks-popup {
+                    border-radius: 0 10px 10px 0;
+                    .popup-header {
+                        .close {
+                            margin-right: var(--page-padding);
+                        }
+                    }
+                }
+            }
+        }
+        .response-status-container,
+        .payment-loader-otp {
+            max-width: 850px;
+            padding-right: 0;
+            .response-loader-data {
+                flex: 0 0 495px;
+                max-width: 495px;
+                border-radius: 0 10px 10px 0;
+            }
+        }
+        .emi-main-sec {
+            .emi-top-header {
+                .emi-payment-options {
+                    margin-left: var(--page-padding);
+                    margin-right: var(--page-padding);
+                }
+                .search-panel {
+                    padding-left: var(--page-padding);
+                    padding-right: var(--page-padding);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,607 @@
+//SVG ASSETS
+.svg-colors {
+    width: 0;
+    height: 0;
+    position: absolute;
+    --color-stop-1: #059b31;
+    --color-stop-2: #b8d513;
+}
+
+.brand-color {
+    fill: var(--brand-color);
+}
+
+.svg-assets {
+    display: none;
+}
+
+#cc-logo-header {
+    .color-3 {
+        fill: #ffffff;
+    }
+
+    .color-2 {
+        fill: #ffffff;
+    }
+
+    .color-1 {
+        fill: #ee4423;
+    }
+}
+
+#cc-logo-powerby {
+    .cc-st0 {
+        fill: #1c80ec;
+    }
+
+    .cc-st1 {
+        fill: #ef4223;
+    }
+}
+
+.arrow {
+    width: 10px;
+    height: 10px;
+    margin-left: 8px;
+
+    svg {
+        width: 10px;
+        fill: #101010;
+    }
+}
+
+.angle-right {
+    svg {
+        width: 8px;
+        fill: #ffffff;
+    }
+}
+
+.whatsup-icon {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 2px;
+    background-image: url(../svg/upi/WhatsApp.svg);
+    background-repeat: no-repeat;
+    background-size: 15px 15px;
+}
+
+.badge-icon {
+    fill: #13b152;
+}
+
+.white-color {
+    fill: #ffffff;
+}
+
+.upi-color-1 {
+    fill: #0e8635;
+}
+
+.upi-color-1,
+.upi-color-2,
+.upi-color-3 {
+    fill-rule: evenodd;
+    stroke-width: 0px;
+}
+
+.upi-color-2 {
+    fill: #6e6f71;
+}
+
+.upi-color-3 {
+    fill: #e97208;
+}
+
+.bharat-qr0 {
+    fill: #f47920;
+}
+
+.bharat-qr1 {
+    fill: #00a651;
+}
+
+.bharat-qr2 {
+    fill: #273370;
+}
+
+.emandate0 {
+    fill: #1b3281;
+}
+
+.emandate1 {
+    fill: #008c44;
+}
+
+.emandate2 {
+    fill: #f47920;
+}
+
+.secondary-color2 {
+    fill: #a1c7f6;
+    /*fill-opacity: 0.3;*/
+}
+
+.stroke-color {
+    stroke: var(--color);
+}
+
+.st1-5 {
+    stroke-width: 1.5;
+    stroke-miterlimit: 10;
+}
+
+.st0-91 {
+    stroke-width: 0.9186;
+    stroke-miterlimit: 10;
+}
+
+.st0-9 {
+    stroke-width: 0.9;
+    stroke-miterlimit: 10;
+}
+
+.payrewards-poly {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-miterlimit: 10;
+}
+
+.banking-connect-icon {
+    fill: #3c67b1;
+}
+
+// .nbbl-1 {
+//     fill: #fab632;
+// }
+// .nbbl-2 {
+//     fill: #f27921;
+// }
+// .nbbl-3 {
+//     fill: #1b3280;
+// }
+// svg Icons
+.nbbl-1 {
+    fill: #3e67b1;
+}
+
+.nbbl-2 {
+    fill: #6d6e71;
+}
+
+.nbbl-3 {
+    fill: #f26529;
+}
+
+.otp-stop-color {
+    stop-color: var(--brand-color);
+}
+
+#svg-otp-icon {
+
+    .otp-icon-1,
+    .otp-icon-2 {
+        fill: #fff;
+    }
+
+    .otp-icon-3 {
+        fill: url(#svg-otp-icon-gradient);
+        opacity: 0.15;
+    }
+
+    .otp-icon-4,
+    .otp-icon-5 {
+        fill: var(--brand-color);
+    }
+
+    .otp-icon-2,
+    .otp-icon-5 {
+        stroke: var(--brand-color);
+        stroke-miterlimit: 10;
+    }
+
+    .otp-icon-5,
+    .otp-icon-6 {
+        opacity: 0.5;
+    }
+}
+
+.cc-st0 {
+    fill: #ffffff;
+}
+
+.cc-st1 {
+    fill: #ef4223;
+}
+
+.badge-check-circle {
+    fill: #fff;
+}
+
+.badge-check-tick {
+    fill: #11b67e;
+}
+
+.label-icon {
+    width: 30px;
+    top: auto;
+    right: auto;
+    left: 15px;
+    position: relative;
+    margin-top: 3px;
+
+    svg {
+        fill: #808080;
+    }
+}
+
+.name-icon {
+    svg {
+        width: 14px;
+    }
+}
+
+.email-icon {
+    svg {
+        width: 16px;
+    }
+}
+
+.location-icon {
+    svg {
+        width: 12px;
+    }
+}
+
+.highlight-fill {
+    fill: #c64e13;
+}
+
+#error-message-offer {
+    .error-message-offer-1 {
+        fill: #c64e13;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+    }
+
+    .error-message-offer-2 {
+        fill: #fff;
+    }
+}
+
+.searching-upi-1,
+.searching-upi-2,
+.searching-upi-3,
+.searching-upi-4,
+.searching-upi-5,
+.searching-upi-6,
+.searching-upi-7,
+.searching-upi-8 {
+    fill-rule: evenodd;
+}
+
+.searching-upi-2 {
+    opacity: 0.2;
+}
+
+.searching-upi-9,
+.searching-upi-10,
+.searching-upi-11 {
+    fill: #fff;
+}
+
+.searching-upi-3 {
+    fill: #0e8635;
+}
+
+.searching-upi-4,
+.searching-upi-10 {
+    opacity: 0.8;
+}
+
+.searching-upi-5 {
+    fill: #e97208;
+}
+
+.searching-upi-6 {
+    opacity: 0.4;
+}
+
+.searching-upi-7 {
+    opacity: 0.6;
+}
+
+.searching-upi-8 {
+    fill: #6e6f71;
+}
+
+.searching-upi-11 {
+    filter: url(#outer-glow-1);
+}
+
+.badge-check {
+    display: none;
+}
+
+.badge-check-tick {
+    fill: #11b67e;
+}
+
+.badge-check-circle {
+    fill: #fff;
+}
+
+.transaction-shape {
+    margin-bottom: 17px;
+    position: relative;
+    margin-left: 28px;
+    display: block;
+    width: 214px;
+    z-index: 2;
+    height: 131px;
+
+    svg {
+        width: 214px;
+    }
+}
+
+.trans-cls-1 {
+    fill-opacity: 0.4;
+}
+
+.trans-cls-2 {
+    fill-opacity: 0.2;
+    stroke: var(--color);
+    stroke-miterlimit: 10;
+    stroke-width: 3px;
+    stroke-opacity: 0.5;
+}
+
+.trans-cls-2,
+.trans-cls-3 {
+    stroke-miterlimit: 10;
+}
+
+.trans-cls-4,
+.trans-cls-5,
+.trans-cls-6 {
+    fill: var(--paymenttext-color, #ffffff);
+}
+
+.trans-cls-3 {
+    stroke: var(--paymenttext-color, #ffffff);
+}
+
+.trans-cls-3,
+.trans-cls-7 {
+    fill: none;
+}
+
+.trans-cls-5 {
+    fill-rule: evenodd;
+}
+
+.trans-cls-8 {
+    /*fill: #0947c4;*/
+}
+
+.trans-cls-6 {
+    opacity: 0.3;
+}
+
+.trans-cls-9 {
+    fill-opacity: 0.55;
+}
+
+.trans-cls-10 {
+    /*fill: #0947c4;*/
+}
+
+.trans-cls-11 {
+    // fill: #71a8ff;
+    fill-opacity: 0.55;
+}
+
+.trans-card-bg {
+    fill-opacity: 0.45;
+}
+
+.trans-shopping-trolly {
+    fill-opacity: 0.38;
+}
+
+.payment-artwork-shape {
+    height: 289px;
+    max-width: 100%;
+}
+
+.republic-day {
+    width: 272px;
+    display: block;
+    height: 144px;
+    position: absolute;
+    right: 30px;
+    top: 75px;
+    z-index: 1;
+
+    svg {
+        width: 128px;
+        display: block;
+    }
+
+    .republic-day-relative {
+        position: relative;
+        height: 100%;
+
+        .jet {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 139px;
+            height: 115px;
+            transform-origin: center top;
+            /*animation: 6s ease 0s infinite normal none running jet;*/
+            animation: jet 4s linear 5s infinite;
+            animation-delay: 8s;
+            opacity: 0;
+        }
+    }
+}
+
+.payment-footer-bg {
+    position: absolute;
+    width: 100%;
+    height: 207px;
+    bottom: 55px;
+    background: url(../svg/flag.svg) no-repeat;
+    overflow: hidden;
+    left: 0;
+
+    .moving-bg {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        animation: moving 2s forwards;
+        animation-direction: normal;
+        animation-delay: 3s;
+        background: var(--brand-color);
+    }
+}
+
+@keyframes jet {
+    0% {
+        left: 0;
+        top: 80px;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.5;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0;
+    }
+
+    100% {
+        left: 100%;
+        top: -100%;
+        opacity: 0;
+    }
+}
+
+@keyframes moving {
+    0% {
+        left: 0;
+        top: 0;
+    }
+
+    100% {
+        left: 100%;
+        top: 0;
+    }
+}
+
+/* Happy NEW year animtion  start*/
+.artwork-cls-3 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-2) !important;
+}
+
+.artwork-cls-4 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-10) !important;
+}
+
+.artwork-cls-5 {
+    isolation: isolate;
+    opacity: 0.3;
+}
+
+.artwork-cls-5,
+.artwork-cls-6,
+.artwork-cls-7 {
+    fill: var(--paymenttext-color, #ffffff);
+}
+
+.artwork-cls-8 {
+    stroke: var(--paymenttext-color, #ffffff);
+}
+
+.artwork-cls-8,
+.artwork-cls-9 {
+    fill: none;
+}
+
+.artwork-cls-8,
+.artwork-cls-10 {
+    stroke-miterlimit: 10;
+}
+
+.artwork-cls-7 {
+    fill-rule: evenodd;
+}
+
+.artwork-cls-11 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-4) !important;
+}
+
+.artwork-cls-12 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-3) !important;
+}
+
+.artwork-cls-13 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-5) !important;
+}
+
+.artwork-cls-14 {
+    fill: #d2ab67;
+}
+
+.artwork-cls-15 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-8) !important;
+}
+
+.artwork-cls-16 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-7) !important;
+}
+
+.artwork-cls-17 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-9) !important;
+}
+
+.artwork-cls-18 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient-6) !important;
+}
+
+.artwork-cls-10 {
+    fill: rgba(210, 171, 103, 0.2);
+    stroke: #c19857;
+    stroke-width: 3px;
+}
+
+.artwork-cls-19 {
+    fill-opacity: 1;
+    fill: url(#linear-gradient) !important;
+}
+
+.artwork-cls-20 {
+    fill-opacity: 1;
+    clip-path: url(#clippath) !important;
+}

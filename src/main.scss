@@ -1,0 +1,36 @@
+// Full JSP SCSS bundle
+@use './styles/shared/style' as *;
+
+// React-specific fixes only:
+
+// 1. JSP hides .main-template by default (jQuery toggles .active). Always show in React.
+.main-template {
+  display: block !important;
+}
+
+// 2. JSP hides UPI app grid on desktop. Always show in React.
+.upi-sec .main-body .inner .upi-content .pay-with-upi-m {
+  display: block !important;
+}
+
+// 3. JSP hides QR section on mobile. Always show in React.
+.upi-sec .pay-upi-qr {
+  display: flex !important;
+}
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+:root {
+  --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-family-base);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}

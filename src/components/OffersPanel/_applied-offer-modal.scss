@@ -1,0 +1,70 @@
+@use "../../styles/shared/mixins" as *;
+.apply-coupon-data {
+    text-align: center;
+    padding: 50px 10px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+    .apply-coupon-title {
+        i,
+        span {
+            display: inline-block;
+            vertical-align: middle;
+        }
+        i {
+            font-weight: normal;
+        }
+        span {
+            font-size: 16px;
+        }
+        .green-text {
+            color: #13b152;
+        }
+    }
+
+    .apply-coupon-banks {
+        margin-top: 26px;
+        img,
+        span {
+            display: block;
+            margin: 0 auto;
+            &.apply-cbank-title {
+                margin-top: 10px;
+                font-size: 14px;
+                color: #303843;
+            }
+        }
+        img {
+            width: 20px;
+        }
+    }
+    .app-discount {
+        margin-top: 12px;
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 14px;
+        position: relative;
+        padding: 8px 20px;
+        .coupon-code-bg {
+            background-color: var(--brand-color);
+            border: 1px solid #b6d4fa;
+            opacity: 0.05;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            border-radius: 14px;
+        }
+    }
+}
+.confetti {
+    position: absolute;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    display: none;
+}

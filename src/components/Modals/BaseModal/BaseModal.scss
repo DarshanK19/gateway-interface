@@ -1,0 +1,68 @@
+@use '../../../styles/variables' as *;
+
+.modal-overlay {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  &--panel {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  &--global {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.5);
+    padding: $space-6 $space-4;
+  }
+}
+
+.modal-overlay--panel .modal {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+
+  .modal-content {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+
+    .modal-header {
+      flex-shrink: 0 !important;
+    }
+
+    .modal-body {
+      flex: 1 1 auto !important;
+      overflow-y: auto !important;
+    }
+  }
+}
+
+.modal-overlay--global .modal {
+  position: relative;
+  width: min(100%, 28rem);
+  bottom: 0;
+  border-radius: $radius-3xl;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  line-height: 1;
+  font-size: 24px;
+}

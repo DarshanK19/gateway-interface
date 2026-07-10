@@ -1,0 +1,39 @@
+@use 'mixins' as *;
+
+.privacy-policy-sec {
+    height: 405px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    .applicant-details {
+        font-size: 12px;
+        line-height: 1.5;
+
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        strong {
+            font-weight: 600;
+
+            &.highlight {
+                display: block;
+                margin-bottom: 10px;
+            }
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 10px;
+
+            li {
+                list-style-type: disc;
+                margin-left: 20px;
+            }
+        }
+    }
+}

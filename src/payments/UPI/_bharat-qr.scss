@@ -1,0 +1,43 @@
+@use "../../styles/shared/mixins" as *;
+.qr-center {
+    text-align: center;
+
+    h6 {
+        font-size: 13px;
+        line-height: 20px;
+        margin: 0 0 20px;
+        font-weight: normal;
+    }
+
+    .qr-img {
+        margin-bottom: 37px;
+        img {
+            max-width: 170px;
+        }
+    }
+    .complete-payment-text {
+        margin-top: 0;
+        span {
+            font-size: 11px;
+            font-weight: 600;
+            color: #000000;
+        }
+    }
+}
+.otp-timer-sec {
+    text-align: center;
+}
+.otp-timer-sec {
+    .complete-payment-text {
+        font-size: 13px;
+        margin-top: 10px;
+        display: inline-block;
+
+        text-align: center;
+        line-height: 20px;
+        span {
+            font-weight: 600;
+            font-size: 13px;
+        }
+    }
+}

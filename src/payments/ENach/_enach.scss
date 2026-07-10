@@ -1,0 +1,249 @@
+@use "../../styles/shared/mixins" as *;
+.e-nach-sec {
+    .neft-bank-detail {
+        margin-top: 15px;
+        strong,
+        span {
+            padding: 14px 10px;
+            font-size: 13px;
+        }
+    }
+    .enach-note {
+        margin-top: 15px;
+        p {
+            font-size: 12px;
+            line-height: 20px;
+            margin-bottom: 0;
+            strong {
+                font-weight: 600;
+            }
+        }
+    }
+}
+.enach-bank-details-sec,
+.enach-form {
+    .neft-data-details {
+        h4 {
+            margin-bottom: 12px;
+        }
+    }
+    .form-select {
+        height: 50px;
+    }
+    .shipping-select,
+    .dropdown-select {
+        padding: 0;
+        border: none;
+        .form-select {
+            padding: 15px 15px 10px;
+        }
+        &.select-top {
+            > label {
+                opacity: 0;
+            }
+        }
+    }
+}
+.ifcs-code-form {
+    margin-top: 20px;
+}
+.ifsc-code-btn {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 8px 11px;
+    background: #eef5fe;
+    position: absolute;
+    right: 10px;
+    top: 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    .get-text {
+        font-size: 13px;
+        opacity: 0.85;
+        display: block;
+    }
+}
+.authentication-mode {
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+.bank-info-pay {
+    &.bank-ifsc-code {
+        margin-bottom: 18px;
+        font-size: 14px;
+        strong,
+        span {
+            padding: 14px 10px;
+            font-size: 13px;
+            padding: 18px 10px;
+        }
+    }
+}
+.get-ifcs-code {
+    display: none;
+}
+.ifcs-data-hide {
+    display: none;
+}
+.btn.ifcs-data-hide {
+    display: none;
+}
+
+.enach-popup {
+    .popup-content {
+        .enach-information-scroll {
+            height: 515px;
+            overflow: scroll;
+            @include lg {
+                height: 90vh;
+            }
+            .main-header {
+                height: var(--top);
+                padding: 0;
+                padding-left: var(--lr-space);
+                padding-right: var(--lr-space);
+                display: flex;
+                align-items: center;
+                -webkit-column-gap: 10px;
+                -moz-column-gap: 10px;
+                column-gap: 10px;
+                position: relative;
+            }
+            .title {
+                font-size: 17px;
+                text-transform: uppercase;
+                font-weight: 600;
+            }
+            .logo-enach {
+                margin-left: auto;
+            }
+
+            .enach-payment-detils-sec {
+                // display: none;
+            }
+        }
+    }
+}
+.enach-payment-detils-sec {
+    .logo-enach {
+        display: inline-flex;
+        margin-left: auto;
+        margin-right: 10px;
+        width: 100px;
+        position: relative;
+        top: -5px;
+    }
+    .enach-data-details {
+        h4 {
+            margin-bottom: 12px;
+        }
+    }
+    .customer-details {
+        margin-top: 5px;
+    }
+    .customer-details-list {
+        width: 100%;
+        display: flex;
+        position: relative;
+        border-right: 1px solid #dcdfe4;
+        border-top: 1px solid #dcdfe4;
+        border-left: 1px solid #dcdfe4;
+        border-radius: 0;
+        padding: 15px 16px;
+        font-size: 13px;
+        &:first-child {
+            border-radius: 6px 6px 0 0;
+        }
+        &:last-child {
+            border-bottom: 1px solid #dcdfe4;
+            border-radius: 0 0 6px 6px;
+        }
+        .paym-heading {
+            color: #707070;
+            max-width: 125px;
+            -ms-flex: 0 0 125px;
+            flex: 0 0 125px;
+            position: relative;
+            text-align: left;
+        }
+        .paym-desc {
+            color: #101010;
+            padding: 0 10px;
+        }
+        .account-type {
+            font-size: 12px;
+            color: #101010;
+            padding: 6px 7px;
+            background: #eef5fe;
+            display: inline-block;
+            position: absolute;
+            right: 0;
+            top: 6px;
+            border-radius: 4px;
+        }
+        .enach-bank-logo {
+            position: absolute;
+            right: 0;
+            top: 9px;
+        }
+    }
+    .payment-details-panel {
+        margin-top: 8px;
+        .enach-payment-cont {
+            width: 100%;
+            display: flex;
+            background: #eef5fe;
+            border-bottom: 2px solid #ffffff;
+            .each-bank-info-col {
+                padding: 6px 14px;
+                font-size: 12px;
+                text-align: left;
+                border-right: 2px solid #ffffff;
+                flex: 2;
+                strong {
+                    display: block;
+                    color: #707070;
+                    margin-bottom: 4px;
+                    font-weight: 600;
+                }
+                span {
+                    color: #101010;
+                }
+            }
+        }
+    }
+    .corporate-sec {
+        margin-top: 16px;
+        text-align: left;
+        margin-bottom: 14px;
+        h4 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        p {
+            font-size: 11px;
+            line-height: 17px;
+        }
+    }
+    .enach-btn-container {
+        .btn {
+            padding: 16px 10px;
+        }
+    }
+    .enach-checkbox {
+        margin-top: 16px;
+    }
+}
+
+// .billing-select,
+// .shipping-select,
+// .dropdown-select {
+//     padding: 0;
+//     border: none;
+//     .form-select {
+//         padding: 15px 15px 10px;
+//         border-radius: 6px;
+//     }
+// }

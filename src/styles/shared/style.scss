@@ -1,0 +1,659 @@
+@use "mixins" as *;
+@use "_normalize";
+@use "_custom-checkbox-radio";
+@use "_custom-timer";
+@use "_button";
+@use "_svg-assets";
+@use "_grid";
+@use "_form";
+@use "_modal";
+@use "_popup";
+@use "_overlay";
+@use "_loader";
+@use "../../steps/Result/response";
+@use "../../steps/Result/response-status-popup";
+@use "_ract-theme";
+// INFO SECTION
+
+@use "_info-section";
+
+// MAIN TEMPLATE
+@use "_main-template";
+@use "../../components/OffersPanel/coupons-component";
+@use "../../steps/Contact/customer";
+@use "../../steps/OTP/otp";
+@use "../../steps/shared/billing-shippings";
+@use "../../steps/PaymentSelection/payment-type";
+@use "_account-details";
+@use "_privacy-policy";
+@use "../../components/OffersPanel/coupon-discount";
+@use "../../steps/PaymentSelection/payment-options";
+@use "../../payments/Card/card";
+@use "../../payments/Netbanking/netbanking";
+@use "../../payments/Wallet/wallet";
+@use "../../payments/UPI/upi";
+@use "../../payments/EMI/emi";
+@use "../../payments/EMI/credit-card-emi";
+@use "../../payments/EMI/debit-card-emi";
+@use "../../payments/EMI/cardless-emi";
+@use "../../payments/EMI/emi-plan-bank";
+@use "../../payments/UPI/bharat-qr";
+@use "../../components/payment/NeftRtgsStep/neft-rtgs";
+@use "../../payments/ENach/enach";
+@use "../../components/OffersPanel/offer-panel";
+@use "../../components/OffersPanel/applied-offer-modal";
+@use "_save-card-international-modal";
+@use "_addition-modal";
+@use "../../payments/UPI/upi-details-modal";
+@use "../../payments/UPI/upi-searching-modal";
+@use "../../payments/Netbanking/netbanking-nbbl-details-modal";
+@use "../../steps/shared/country-modal";
+@use "../../payments/EMI/emi-kfs-modal";
+@use "../../payments/Netbanking/netbanking-nbbl-qr-popup";
+@use "../../payments/PayLater/pay-later";
+
+@use "_dialog-popup";
+@use "../../payments/UPI/upi-popup";
+@use "../../payments/Netbanking/bank-modal";
+@use "../../payments/ENach/enach-get-ifcs-modal";
+@use "../../payments/EMI/emi-not-available-modal";
+:root {
+    --brand-color: #0947c4;
+    --content-color: #4a515d;
+    --highlight-color: #13b152;
+    --font: "Inter", sans-serif;
+    --border: #dcdfe4;
+}
+
+*,
+::after,
+::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 10px;
+    line-height: 1;
+    scroll-behavior: smooth;
+    --scroll-width: 0.4rem;
+    --scroll-radius: 0;
+    --scroll-track: #f7fafc;
+    --scroll-thumb: #b2bac4;
+    @include scrollbar;
+}
+
+body {
+    font-family: var(--font);
+    font-weight: 400;
+    font-style: normal;
+    background: #f9fbfd;
+    font-size: 1.3rem;
+    overflow: hidden;
+    color: var(--content-color);
+}
+.no-login {
+    .account-link {
+        display: none;
+    }
+}
+a,
+a:hover,
+a:focus {
+    text-decoration: none;
+}
+//GLOBAL BUTTONS
+.btn {
+    text-align: center;
+    text-decoration: none;
+    outline: 0;
+    background: none;
+    border: 1px solid;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 15px;
+
+    &.btn-outline {
+        background-color: #ffffff;
+        border-color: var(--brand-color);
+        color: var(--brand-color);
+        svg {
+            fill: var(--brand-color);
+        }
+    }
+
+    &.btn-fill {
+        border-color: var(--page-pri-btn-bkg, var(--brand-color));
+        color: #fff;
+        background-color: var(--page-pri-btn-bkg, var(--brand-color));
+    }
+
+    &.btn-link {
+        color: var(--brand-color);
+        border: none;
+        font-size: 12px;
+        font-weight: 400;
+        padding: 0;
+    }
+
+    &.btn-block {
+        width: 100%;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    &.btn-loading-effect {
+        .btn-loader {
+            width: 15px;
+            height: 15px;
+            border: 2px solid #fff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 0.8s linear infinite;
+            transform-origin: 50% 50%;
+        }
+
+        &.btn-fill {
+            .btn-loader {
+                border: 2px solid #fff;
+                border-top: 2px solid transparent;
+            }
+        }
+        &.btn-outline {
+            .btn-loader {
+                border: 2px solid var(--brand-color);
+                border-top: 2px solid transparent;
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    }
+    &.pay-later-btn {
+        display: none;
+    }
+    &.action-btn {
+        display: none;
+        &.show-btn {
+            display: block;
+        }
+    }
+    &.pay-emi-card {
+        padding: 6px 10px;
+        height: 44px;
+        border-radius: 20px;
+        border: 0;
+    }
+    &.offers-btn {
+        padding: 6px 10px;
+        height: 44px;
+        border-radius: 20px;
+    }
+}
+.default-link {
+    color: #101010;
+    text-decoration: underline;
+}
+.btn-group {
+    width: 100%;
+    border-top: 1px solid transparent;
+    padding: 7px 12px;
+    margin-top: 12px;
+    margin-bottom: 0;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    .btn-panel {
+        font-size: 13px;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        span {
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .btn-icon {
+            width: 30px;
+            height: 30px;
+            position: relative;
+            z-index: 1;
+            padding: 5px 6px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            img {
+                max-width: 100%;
+            }
+            .hdfc-icon {
+                width: 15px;
+                height: 15px;
+            }
+        }
+        .arrow-right {
+            margin-left: auto;
+            margin-top: 1px;
+            margin-right: 5px;
+            .arrow-svg {
+                stroke-width: 1;
+                stroke: var(--brand-color);
+            }
+        }
+    }
+    &.card-emi-form {
+        padding: 15px;
+        overflow: hidden;
+        width: 100%;
+        border-radius: 6px;
+        border: none;
+        margin-top: 12px;
+        &.active {
+            .info-border {
+                border-radius: 6px;
+                border-color: var(--brand-color);
+            }
+        }
+    }
+    .card-btn-bg {
+        background-color: var(--brand-color);
+        opacity: 0.08;
+        display: block;
+    }
+}
+//Extra
+.paymenttext-color {
+    color: #ffffff;
+}
+.order-border {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+.border-top {
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+.primary-link {
+    color: var(--brand-color);
+}
+.primary-border {
+    border-color: var(--brand-color);
+}
+.hide-text {
+    font: inherit;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    height: 0;
+    overflow: hidden;
+    white-space: pre;
+}
+.green-text {
+    color: var(--highlight-color);
+}
+small {
+    font-size: inherit;
+}
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 10px;
+    // background: #f9fbfd;
+
+    @include lg {
+        padding: 0;
+        min-height: 100%;
+        // overflow: hidden;
+        position: relative;
+    }
+
+    .content {
+        --top: 58px;
+        --bottom: 70px;
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        // max-width: 725px;
+        max-width: 768px;
+        padding-top: var(--top);
+        padding-bottom: var(--bottom);
+        position: relative;
+        @include lg {
+            position: relative;
+            flex-direction: column;
+            max-width: 500px;
+            background: transparent;
+            padding-right: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-radius: 0;
+        }
+    }
+    .info-section {
+        position: relative;
+        // flex: 0 0 41.8%;
+        // max-width: 41.8%;
+        flex: 0 0 312px;
+        max-width: 312px;
+        min-height: 480px;
+        background: var(--brand-color);
+        border-radius: 10px 0 0 10px;
+
+        @include lg {
+            flex: 0 0 100%;
+            max-width: 100%;
+            border-radius: 0;
+            min-height: 1px;
+            border-radius: 0;
+        }
+        .overlay {
+            border-radius: 10px 0 0 10px;
+            @include lg {
+                border-radius: 0;
+            }
+        }
+    }
+    .main-section {
+        position: relative;
+        // z-index: 4;
+        // flex: 0 0 57.18%;
+        // max-width: 57.18%;
+        flex: 0 0 432px;
+        max-width: 432px;
+        min-height: 100%;
+        margin-top: calc(-1 * var(--top));
+        margin-bottom: calc(-1 * var(--bottom));
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 0 8px rgba(206, 208, 211, 0.5);
+        overflow: hidden;
+        //height: 596px;
+        @include lg {
+            flex: 1 0 100%;
+            max-width: 100%;
+            margin-top: 0;
+            margin-bottom: 0;
+            border-radius: 0;
+            box-shadow: none;
+            min-height: 100%;
+        }
+    }
+    .spacer {
+        flex: 0 0 25px;
+        max-width: 25px;
+        background: var(--brand-color);
+        border-radius: 0 10px 10px 0;
+        position: relative;
+        @include lg {
+            flex: 0 0 100%;
+            max-width: 100%;
+            border-radius: 0;
+            display: none;
+        }
+        .overlay {
+            border-radius: 0 10px 10px 0;
+        }
+    }
+}
+// .customer-content,
+// .otp-content,
+// .inners-content {
+//     // min-height: 453px;
+// }
+
+// .emi-content,
+// .inners-content {
+//     // min-height: 413px;
+// }
+.total-amount-values {
+    position: relative;
+    display: inline-block;
+    padding-right: 5px;
+    padding-top: 8px;
+    font-size: 17px;
+    .rupees-symbol {
+        font-size: inherit;
+    }
+    .pay-amount-input {
+        input {
+            background: none;
+            border: none;
+            font-size: 17px;
+            height: auto;
+            // color: #ffffff;
+            /* width: 73px; */
+            padding: 0;
+            text-align: left;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+    }
+    .apply-coupon-amount {
+        font-size: 13px;
+        opacity: 0.6;
+        display: none;
+        text-decoration: line-through;
+    }
+}
+
+.complete-payment-text {
+    font-size: 11px;
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 20px;
+}
+.sub-title {
+    font-size: 14px;
+    padding: 0 20px 10px;
+    font-weight: 600;
+    padding-bottom: 13px;
+}
+
+.brand-md {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    @include lg {
+        display: none;
+    }
+}
+.brand-xs {
+    display: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    @include lg {
+        display: block;
+    }
+}
+.arrow-right {
+    // position: absolute;
+    transition: 0.5s all;
+    .arrow-svg {
+        transition: 150ms cubic-bezier(0.215, 0.61, 0.355, 1);
+        transform: translateX(3px);
+        position: relative;
+        stroke-width: 1;
+        fill: none;
+        stroke: #ffffff;
+    }
+    .line-arrow {
+        opacity: 0;
+        -webkit-transition: opacity 150ms cubic-bezier(0.215, 0.61, 0.355, 1);
+        transition: opacity 150ms cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    .tip-arrow {
+        -webkit-transition: -webkit-transform 150ms cubic-bezier(0.215, 0.61, 0.355, 1);
+        transition: transform 150ms cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+}
+.arrow-animation,
+.payment-options {
+    &:hover {
+        .line-arrow {
+            opacity: 1;
+        }
+        .tip-arrow {
+            -webkit-transform: translateX(3px);
+            -ms-transform: translateX(3px);
+            transform: translateX(3px);
+        }
+    }
+}
+// common css start
+.paymenttext-color {
+    color: var(--paymenttext-color, #ffffff);
+}
+svg.paymenttext-color {
+    fill: var(--paymenttext-color, #ffffff);
+}
+
+.artwork-white {
+    fill: var(--paymenttext-color, #ffffff) !important;
+}
+
+// common css End
+
+.close-payment {
+    position: absolute;
+    right: 45px;
+    margin-top: -28px;
+    margin-right: 0;
+    font-size: 25px;
+    color: #191919;
+    transition: transform 0.25s;
+    text-align: center;
+    z-index: 3;
+    width: 17px;
+    height: 16px;
+    line-height: 13px;
+    text-decoration: none;
+    @include lg {
+        right: 10px;
+        margin-top: 10px;
+        color: #ffffff;
+        font-size: 22px;
+    }
+}
+.close-payment-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+.view-edit-gst {
+    font-size: 12px;
+    margin-left: auto;
+    cursor: pointer;
+    align-items: center;
+    font-weight: 600;
+    display: none;
+    @include md {
+        min-width: 55px;
+    }
+}
+.payment-option-list {
+    position: relative;
+    // margin-left: auto;
+    margin-right: 23px;
+
+    .icon-circle {
+        width: 23px;
+        height: 23px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #dcdfe4;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        // padding: 2px;
+        margin-left: -5px;
+        position: relative;
+        z-index: 1;
+        float: left;
+        img {
+            // max-width: 100%;
+            // object-fit: contain;
+            max-width: 13px;
+            max-height: 13px;
+        }
+    }
+    @include lg {
+        margin-right: 15px;
+    }
+}
+.highlight-data {
+    border-radius: 6px;
+    background-color: #fef7e8;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c64e13;
+    padding: 10px 16px;
+    margin-top: 9px;
+    line-height: 18px;
+    display: none;
+    svg {
+        display: inline-block;
+        position: relative;
+        top: 2px;
+        margin-right: 5px;
+    }
+}
+.app-web-view {
+    @include lg {
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .main-template {
+        .main-body {
+            .inner {
+                @include lg {
+                    height: auto !important;
+                    padding-bottom: 20px;
+                }
+            }
+        }
+        &.available-offer {
+            .main-body {
+                .inner {
+                    @include lg {
+                        height: auto !important;
+                        padding-bottom: 20px;
+                    }
+                }
+            }
+        }
+        .main-footer {
+            @include lg {
+                position: relative;
+            }
+        }
+    }
+    &.keyboard-open {
+        padding-bottom: 300px;
+    }
+}

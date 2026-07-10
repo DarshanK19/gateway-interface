@@ -1,0 +1,58 @@
+@use "../../styles/shared/mixins" as *;
+.payment-type-content {
+    .payment-types-list {
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 8px;
+        border-width: 1px;
+        border-style: solid;
+        border-color: #e4e4e4;
+        cursor: pointer;
+        position: relative;
+        transition: 0.3s all;
+        .payment-types-head {
+            display: flex;
+            label {
+                font-size: 13px;
+                font-weight: 600;
+            }
+            .pay-now-text {
+                font-size: 13px;
+                color: #818181;
+                margin-top: 10px;
+                font-weight: 600;
+                padding-left: 27px;
+                opacity: 0.8;
+            }
+            .angle-right {
+                margin-left: auto;
+                svg {
+                    fill: #101010;
+                }
+            }
+        }
+        .collapse {
+            display: none;
+            padding-left: 27px;
+            margin-top: 23px;
+            .form-group {
+                height: 46px;
+                margin-bottom: 0;
+            }
+            .minumum-amount {
+                font-size: 13px;
+                display: block;
+                margin-top: 10px;
+            }
+            .remaining-amount {
+                display: none;
+            }
+        }
+        &.active {
+            border-color: var(--brand-color);
+            .collapse {
+                display: block;
+            }
+        }
+    }
+}

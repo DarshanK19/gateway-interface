@@ -1,0 +1,78 @@
+@use "mixins" as *;
+.popup,
+.dialog-popup,
+.status-popup {
+    width: 100%;
+    max-width: 768px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    z-index: 990;
+    display: none;
+    height: 100%;
+    padding-right: 25px;
+    align-items: center;
+    justify-content: center;
+
+    @include lg {
+        max-width: 500px;
+        width: 100%;
+        padding-right: 0;
+        position: fixed;
+        height: 100vh;
+        overflow: auto;
+        top: auto;
+        bottom: 0;
+        z-index: 999;
+        overflow: hidden;
+    }
+
+    .popup-content {
+        position: relative;
+        flex: 0 0 432px;
+        max-width: 432px;
+        min-height: 608px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        margin-left: auto;
+        overflow: hidden;
+
+        @include lg {
+            flex: 1 0 auto;
+            max-width: 100%;
+            overflow-y: auto;
+            min-height: 100vh;
+            max-height: 100vh;
+            border-radius: 0;
+        }
+        .popup-information {
+            // position: relative;
+            // bottom: auto;
+            // transform: translateY(100%);
+            // transition: transform 0.3s ease-in-out;
+            position: absolute;
+            width: 100%;
+            bottom: 0%;
+            transition: 0.3s all;
+            &.active {
+                bottom: 0;
+            }
+            @include lg {
+                position: relative; // so it flows inside popup-content
+                flex: 1 1 auto;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch; // smooth scrolling on iOS
+                bottom: auto;
+                transition: none;
+            }
+        }
+    }
+    &.status-active {
+        display: flex;
+    }
+}
+.netbanking-nbbl-qr-popup-sec {
+    // align-items: flex-start;
+    // justify-content: normal;
+}

@@ -1,0 +1,140 @@
+// Utility form classes used by StepWrapper-based steps (Contact legacy, etc.)
+// JSP-style components use classes from the imported JSP SCSS bundle directly.
+@use '../../styles/variables' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  &__field { display: flex; flex-direction: column; }
+
+  &__label {
+    margin-bottom: $space-2;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-text-label;
+  }
+
+  &__input,
+  &__textarea,
+  &__select {
+    width: 100%;
+    border-radius: $radius-2xl;
+    border: 1px solid $color-border-md;
+    background: $color-surface;
+    padding: $space-3 $space-4;
+    font-size: $font-size-base;
+    color: $color-text-label;
+    outline: none;
+    transition: $transition-base;
+    box-sizing: border-box;
+    font-family: inherit;
+    &:focus { border-color: $color-text-muted; }
+  }
+
+  &__textarea { resize: vertical; }
+
+  &__grid-2 {
+    display: grid;
+    gap: $space-4;
+    @media (min-width: $bp-lg) { grid-template-columns: 1fr 1fr; }
+  }
+
+  &__checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    border-radius: $radius-2xl;
+    border: 1px solid $color-border;
+    background: $color-surface;
+    padding: $space-3 $space-4;
+  }
+
+  &__checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: $color-primary;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  &__checkbox-label {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-text-label;
+    cursor: pointer;
+  }
+
+  &__error {
+    font-size: $font-size-sm;
+    color: $color-error;
+    margin: 0;
+  }
+
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-2xl;
+    background: $color-primary;
+    padding: $space-3 $space-5;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-white;
+    border: none;
+    cursor: pointer;
+    transition: $transition-base;
+    align-self: flex-start;
+    &:hover:not(:disabled) { background: $color-primary-hover; }
+    &:disabled { cursor: not-allowed; background: $color-primary-disabled; }
+  }
+}
+
+.address-info-sec .address-info {
+  width: 100%;
+  background: #fff;
+  text-align: left;
+}
+
+.billing-info-sec .address-title button.edit-btn,
+.address-info-sec .address-title button.edit-btn {
+  float: right;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #101010;
+  line-height: 0;
+}
+
+.billing-info-sec .address-title button.edit-btn svg,
+.address-info-sec .address-title button.edit-btn svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+button.view-edit-gst {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.gst-information-modal .gstModalClose.close {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.main-template .main-footer .amount {
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 356 206.5">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        fill: none;
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-5 {
+        fill: #ff7a03;
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-7 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-3" width="356" height="206.5"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="128.76" y1="68.75" x2="456.26" y2="68.75" gradientTransform="translate(12.2 57.72) rotate(-8.35)" gradientUnits="userSpaceOnUse">
+      <stop offset=".29" stop-color="#51b800"/>
+      <stop offset=".41" stop-color="#4db200"/>
+      <stop offset=".57" stop-color="#45a100"/>
+      <stop offset=".75" stop-color="#378700"/>
+      <stop offset=".94" stop-color="#236100"/>
+      <stop offset="1" stop-color="#1d5500"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="-210.63" y1="-52.51" x2="116.86" y2="-52.51" gradientTransform="translate(-29.76 173.85) rotate(174.84) scale(.76 -1) skewX(-.9)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="-216.54" y1="-60.36" x2="72.09" y2="-60.36" gradientTransform="translate(-29.76 173.85) rotate(174.84) scale(.76 -1) skewX(-.9)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffa003"/>
+      <stop offset="1" stop-color="#ff7a03"/>
+    </linearGradient>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g class="cls-7">
+      <g>
+        <g>
+          <path class="cls-6" d="M161.89,190.86c82.95,1.55,256.52-80.11,302.05-197.21l-23.21-17c-98.55,177.43-225.97,205.2-278.84,214.21Z"/>
+          <path class="cls-2" d="M166.1,188.31c53.76,1.73,205.91-63.06,281.34-211.72l-31.47-1.54c-20.13,40.78-143.48,193.05-249.87,213.26Z"/>
+          <path class="cls-5" d="M155.48,187.83c54.14.93,185.17-55.9,260.49-212.78l-36.9-.44c-32.68,115.89-157.55,208.51-223.58,213.22Z"/>
+        </g>
+        <g>
+          <path class="cls-1" d="M133.88,191.41c-60.93,19.14-206.36-23.54-264.74-127.94l13.55-21.49C-7.03,193.89,92.93,193.87,133.88,191.41Z"/>
+          <path class="cls-2" d="M130.23,189.83c-39.34,13.1-165.39-17.68-252.51-146.48l22.91-8.18c23.48,35.46,146.75,157.58,229.59,154.66Z"/>
+          <path class="cls-4" d="M137.97,187.1c-39.78,12.41-148.56-15.12-237.33-151.94l27.16-8.27C-23.57,132.84,88.21,196.54,137.97,187.1Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

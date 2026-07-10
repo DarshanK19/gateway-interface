@@ -1,0 +1,494 @@
+@use "mixins" as *;
+.info-section {
+    .info-content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        .info-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            padding: 0 25px 0;
+            z-index: 4;
+            position: relative;
+            @include lg {
+                flex-direction: column;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .line {
+                display: block;
+                width: 100%;
+                border: none;
+                height: 1px;
+                background-color: rgba(255, 255, 255, 0.3);
+                margin: 0;
+            }
+            .arrow-right {
+                .arrow-svg {
+                    stroke-width: 1;
+                }
+            }
+            .brand-with-info {
+                .brand-section {
+                    display: flex;
+                    flex-direction: row;
+                    .brand-logo {
+                        width: 60px;
+                        height: 60px;
+                        flex: 0 0 60px;
+                        border: 1px solid #ececec;
+                        background-color: var(--page-header, #ffffff);
+                        border-radius: 6px;
+                        display: inline-grid;
+                        position: relative;
+                        align-items: center;
+                        img {
+                            display: block;
+                            width: 100%;
+                            height: 100%;
+                            object-fit: fill;
+                            border-radius: 6px;
+                        }
+                        .brand-logo-icon {
+                            display: none;
+                            max-width: 100%;
+                        }
+                        .brand-short-name {
+                            display: block;
+                        }
+                        span {
+                            justify-content: center;
+                            font-family: "Times New Roman", Times, serif;
+                            font-weight: 600;
+                            font-size: 20px;
+                            color: #434343;
+                            text-transform: uppercase;
+                            display: block;
+                            text-align: center;
+                            @include lg {
+                                margin-top: 0;
+                            }
+                        }
+                        @include lg {
+                            position: absolute;
+                            top: 5px;
+                            width: 75px;
+                            height: 75px;
+                            justify-content: center;
+                        }
+                    }
+                    .brand-name {
+                        font-weight: 600;
+                        font-size: 16px;
+                        text-transform: capitalize;
+                        line-height: 20px;
+                        text-align: left;
+                        padding-left: 10px;
+                        padding-top: 5px;
+                        min-width: 0;
+                        @include lg {
+                            margin-top: 0;
+                            font-size: 14px;
+                            padding-left: 85px;
+                        }
+                    }
+
+                    @include lg {
+                        flex-direction: row;
+                        align-items: flex-start;
+                        padding-left: 20px;
+                        padding-right: 0px;
+                    }
+                }
+                .info-with-marchant-param {
+                    .info-details {
+                        .order-section {
+                            font-size: 16px;
+                            line-height: 18px;
+                            padding-top: 12px;
+                            padding-bottom: 8px;
+                            font-weight: 600;
+                            word-break: break-all;
+                            @include lg {
+                                padding: 0;
+                                border-bottom: none;
+                                font-size: 11px;
+                            }
+                            .order-title {
+                                display: block;
+                                font-size: 13px;
+                                font-weight: 400;
+                                padding-bottom: 1px;
+                                @include lg {
+                                    padding-bottom: 0;
+                                    display: block;
+                                    &:after {
+                                        content: none;
+                                    }
+                                }
+                            }
+                            .order-number {
+                                display: block;
+                                line-height: 20px;
+                                word-break: break-all;
+                                font-size: 16px;
+                                font-weight: 600;
+                                @include lg {
+                                    font-size: 14px;
+                                    line-height: 16px;
+                                }
+                            }
+                        }
+                    }
+                    .merchant-param-section {
+                        font-size: 13px;
+                        line-height: 20px;
+                        font-weight: 400;
+                        display: flex;
+                        align-items: flex-start;
+                        column-gap: 8px;
+                        padding: 8px 0 0;
+                        position: relative;
+                        max-width: 100%;
+                        padding-right: 0;
+                        cursor: pointer;
+                        border-top: 1px solid rgba(255, 255, 255, 0.4);
+                        margin-top: 7px;
+                        > span:first-child {
+                            min-width: 0;
+                            overflow-wrap: anywhere;
+                            word-break: break-word;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            white-space: nowrap;
+                        }
+                        @include lg {
+                            border: 0;
+                            padding-top: 4px;
+                            margin-top: 0;
+                        }
+                        .arrow-right {
+                            position: static;
+                            margin-left: auto;
+                            flex: 0 0 auto;
+                        }
+                    }
+                    @include lg {
+                        padding-top: 10px;
+                        padding-left: 105px;
+                    }
+                }
+
+                @include lg {
+                    margin-bottom: 15px;
+                    min-height: 70px;
+                }
+            }
+
+            .offers-with-total-pay {
+                margin-top: 20px;
+                position: relative;
+                z-index: 2;
+                .promo-btn {
+                    font-size: 13px;
+                    font-weight: 400;
+                    position: relative;
+                    background: rgba(255, 255, 255, 0.15);
+                    padding: 9px 15px 9px 9px;
+                    border-radius: 6px;
+                    height: 44px;
+                    display: flex;
+                    align-items: center;
+                    .promo-icon {
+                        flex: 0 0 26px;
+                        max-width: 26px;
+                        height: 26px;
+                        border-radius: 50%;
+                        background-color: rgba(255, 255, 255, 0.4);
+                        align-items: center;
+                        margin-right: 9px;
+                        padding: 1px;
+                        position: relative;
+                        z-index: 2;
+                    }
+                    .promo-info-main {
+                        width: 100%;
+                        position: relative;
+                        z-index: 2;
+                    }
+                    .promo-info-offer {
+                        cursor: pointer;
+                        display: flex;
+                        transition: 0.5s all;
+                        .arrow-right {
+                            position: static;
+                            margin-left: auto;
+                        }
+                    }
+                    .promo-bg {
+                        display: none;
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        left: 0;
+                        border-radius: 6px;
+                        opacity: 1;
+                        background: rgba(0, 0, 0, 0.2);
+                        z-index: 1;
+                    }
+                    .promo-code {
+                        display: none;
+                    }
+                    .badge-check,
+                    .error-offer-icon {
+                        display: none;
+                    }
+
+                    .promo-close {
+                        margin-left: auto;
+                        font-size: 21px;
+                        line-height: 14px;
+                        color: #ffffff;
+                        z-index: 1;
+                        cursor: pointer;
+                    }
+                    &.applied {
+                        .promo-bg {
+                            display: block;
+                        }
+                        .promo-icon {
+                            background: #ffffff;
+                            padding: 1px;
+                        }
+                        .percent-icon {
+                            display: none;
+                        }
+                        .badge-check {
+                            display: block;
+                        }
+
+                        .promo-info-offer {
+                            display: none;
+                        }
+                        .promo-code {
+                            display: flex;
+                        }
+                        // .promo-info-main {
+                        //     display: none;
+                        // }
+                        &.error-offer-active {
+                            .promo-icon {
+                                background-color: transparent;
+                                padding: 0;
+                            }
+                            .badge-check {
+                                display: none;
+                            }
+                            .error-offer-icon {
+                                display: block;
+                                position: relative;
+                                top: 3px;
+                            }
+                        }
+                    }
+                    @include lg {
+                        border: none;
+                        background: rgba(0, 0, 0, 0.2);
+                        padding: 8px 20px 8px 20px;
+                        border-radius: 0;
+                    }
+                }
+                .total-payable-section {
+                    margin-top: 10px;
+                    background: rgba(255, 255, 255, 0.9);
+                    padding: 18px 13px;
+                    border-radius: 6px;
+                    height: auto;
+                    position: relative;
+                    cursor: pointer;
+                    z-index: 3;
+                    @include lg {
+                        display: none;
+                    }
+                    .total-payable {
+                        display: flex;
+                        width: 100%;
+                        float: none;
+                        margin-top: 0;
+                        font-size: 13px;
+                        font-weight: 400;
+                        justify-content: space-between;
+                        .arrow-right {
+                            position: absolute;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            right: 15px;
+                            .arrow-svg {
+                                stroke: #010e24;
+                                stroke-width: 1;
+                            }
+                        }
+                    }
+
+                    .total-amount-values {
+                        label {
+                            background: none;
+                            border: none;
+                            font-size: 18px;
+                            height: auto;
+                            color: #263855;
+                            padding: 0;
+                            text-align: left;
+                            font-weight: 600;
+                            position: relative;
+                            z-index: 1;
+                        }
+                    }
+                }
+                @include md {
+                    margin-top: 0;
+                }
+            }
+        }
+        @include lg {
+            flex-direction: column;
+        }
+    }
+}
+
+.info-footer {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 20px;
+    padding: 20px 25px 15px;
+    position: relative;
+    flex-direction: column;
+    z-index: 3;
+    @include lg {
+        display: none;
+    }
+    .power-check {
+        display: flex;
+        width: 100%;
+        justify-content: right;
+        margin-left: auto;
+        margin-bottom: 15px;
+        .power-by {
+            font-size: 11px;
+            color: var(--paymenttext-color, #ffffff);
+            gap: 7px;
+            span {
+                display: block;
+                text-align: right;
+            }
+            svg,
+            img {
+                width: 70px;
+                fill: var(--paymenttext-color, #ffffff);
+            }
+        }
+        .pcci-logo {
+            width: 42px;
+            margin-left: auto;
+            align-self: center;
+            position: relative;
+            top: 2px;
+            // background: url(../svg/pcci-w-logo.png) no-repeat;
+        }
+    }
+    .payment-artwork-shape {
+        position: absolute;
+        width: 100%;
+        bottom: 0;
+        left: 0; /*overflow: hidden;*/
+        z-index: 2;
+        height: 278px;
+        display: flex;
+        align-items: flex-end;
+        border-radius: 0 0 10px 10px; /* padding-bottom: 82px;*/
+        .shape-bottom-bg {
+            height: 17px;
+            width: 100%;
+            display: block;
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.18);
+            opacity: 1;
+            left: 0;
+            position: absolute;
+        }
+    }
+    &.footer-bottom {
+        padding: 10px 20px;
+        display: none;
+        @include lg {
+            display: flex;
+            align-items: center;
+        }
+        .power-by {
+            width: auto;
+            font-size: 12px;
+            color: #000000;
+            padding: 0;
+            span {
+                &:first-child {
+                    margin-right: 6px;
+                    opacity: 0.6;
+                }
+            }
+            svg {
+                width: 78px;
+                fill: #000000;
+            }
+        }
+        .pcci-logo {
+            width: 49px;
+            height: 18px;
+            background: url(../svg/pci_logo_footer.png) no-repeat;
+            opacity: 0.6;
+        }
+    }
+}
+.info-artwork-shape {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 1;
+    height: 250px;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 0 0 10px 10px;
+    .bg-artwork {
+        width: 100%;
+        position: absolute;
+    }
+    .bg-artwork-1 {
+        height: 240px;
+        clip-path: polygon(0 0%, 100% 54%, 100% 100%, 0% 100%);
+        background: rgba(0, 0, 0, 0.07);
+        z-index: 1;
+    }
+    .bg-artwork-2 {
+        height: 246px;
+        clip-path: polygon(0 27%, 100% 48%, 100% 100%, 0% 100%);
+        background: rgba(0, 0, 0, 0.15);
+        z-index: 2;
+    }
+    @include lg {
+        display: none;
+    }
+    .shape-bottom-bg {
+        height: 17px;
+        width: 100%;
+        display: block;
+        border-radius: 0;
+        background: rgba(255, 255, 255, 0.18);
+        opacity: 1;
+        left: 0;
+        position: absolute;
+    }
+}

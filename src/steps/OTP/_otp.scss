@@ -1,0 +1,152 @@
+@use "../../styles/shared/mixins" as *;
+
+.otp-container {
+  max-width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 30px;
+  text-align: center;
+
+  @include lg {
+    padding-top: 0;
+  }
+
+  .otp-icons {
+    display: block;
+    margin: auto;
+    margin-bottom: 10px;
+    text-align: center;
+
+    svg {
+      width: 80px;
+    }
+
+    .bank-otp-logo {
+      max-width: 192px;
+      margin: 0 auto 35px;
+    }
+  }
+
+  h5 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    color: #101010;
+    text-align: center;
+
+    strong {
+      font-weight: 600;
+      color: #101010;
+    }
+
+    a {
+      color: #101010;
+    }
+  }
+
+  .error {
+    text-align: center;
+  }
+
+  .opt-input-wrapper {
+    max-width: 312px;
+    margin: 0 auto;
+  }
+
+  .otp-input {
+    display: inline-block;
+    text-align: center;
+    margin-top: 37px;
+    width: 100%;
+    position: relative;
+    font-weight: normal;
+
+    @include lg {
+      margin-top: 10px;
+    }
+
+    input {
+      display: inline-block;
+      text-align: center;
+      margin: 0 4px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      outline: none;
+      border-width: 1px;
+      border-style: solid;
+      border-color: #dcdfe4;
+      -webkit-box-shadow: none;
+      box-shadow: none;
+      padding: 2px 5px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 6px;
+      font-family: "Open Sans", sans-serif;
+
+      &.focus-filed {
+        border-color: var(--brand-color);
+      }
+    }
+  }
+
+  .opt-btn-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding: 0 6px;
+
+    span {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    a,
+    button {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--brand-color, #101010);
+    }
+
+    .otp-timer-sec {
+      font-size: 13px;
+      display: inline-block;
+
+      strong {
+        font-weight: 600;
+      }
+    }
+
+    .resend-otp {
+      display: inline-block;
+    }
+  }
+}
+
+.verification-code-title,
+.complete-title {
+  display: none;
+}
+
+.emi-debit-bank-otp {
+  .otp-container {
+    .otp-icons {
+      .bank-otp-logo {
+        max-width: 192px;
+        margin: 0 auto 35px;
+      }
+    }
+
+    .otp-input {
+      @include lg {
+        margin-top: 30px;
+      }
+    }
+  }
+}

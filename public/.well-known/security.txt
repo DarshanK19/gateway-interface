@@ -1,0 +1,7 @@
+Contact: security@example.com
+Expires: 2027-04-09T00:00:00.000Z
+Preferred-Languages: en
+
+# Security Policy
+# Report security vulnerabilities to: security@example.com
+# Do not publicly disclose vulnerabilities until they are fixed

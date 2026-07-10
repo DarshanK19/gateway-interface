@@ -1,0 +1,23 @@
+// JSP payment styles are loaded via src/main.scss -> styles/shared/style.scss
+// Only React-specific overrides live here.
+@use '../../styles/variables' as *;
+@use '../Card/card';
+@use '../../styles/shared/_form';
+
+// Redirect / waiting boxes not in JSP
+.payment__redirect-box {
+  border: 1px solid #dcdfe4;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 12px;
+  text-align: center;
+
+  p { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #101010; }
+
+  .btn { min-width: 160px; }
+}
+
+.wallet-types,
+.address-info {
+  border: 0;
+}

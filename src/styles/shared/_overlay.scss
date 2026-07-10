@@ -1,0 +1,59 @@
+@use "mixins" as *;
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    border-radius: 0;
+    opacity: 0.5;
+    z-index: 4;
+    left: 0;
+    top: 0;
+    @include lg {
+        border-radius: 0;
+    }
+
+    &.info-overlay {
+    }
+    &.spacer-overlay {
+    }
+    &.main-overlay {
+        // display: block;
+        border-radius: 12px;
+        @include lg {
+            position: fixed;
+            top: 0;
+        }
+    }
+    &.message-overlay {
+    }
+    &.ple-overlay {
+    }
+}
+.zindex-big {
+    z-index: 1000;
+}
+.iframe {
+    .overlay {
+        z-index: 0;
+    }
+}
+.slide-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    border-radius: 12px;
+    opacity: 0.5;
+    z-index: 111;
+    left: 0;
+    top: 0;
+    @include lg {
+        border-radius: 0;
+    }
+    @include md {
+        position: fixed;
+    }
+}

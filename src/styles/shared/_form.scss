@@ -1,0 +1,461 @@
+@use "mixins" as *;
+input[type="text"],
+input[type="number"],
+input[type="tel"],
+textarea,
+input[type="password"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="date"],
+input[type="month"],
+input[type="time"],
+input[type="week"],
+input[type="checkbox"],
+input[type="email"],
+input[type="url"] {
+    font-family: "Open Sans", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+input:focus,
+textarea:focus,
+select:focus,
+select {
+    outline-offset: 0px;
+    outline: none;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    height: 50px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #dcdfe4;
+    transition: all 300ms;
+    border-radius: 6px;
+    .control-label {
+        font-size: 13px;
+        color: #101010;
+        font-weight: normal;
+        position: absolute;
+        pointer-events: none;
+        left: 15px;
+        top: 18px;
+        transition: 0.2s ease all;
+        -moz-transition: 0.2s ease all;
+        -webkit-transition: 0.2s ease all;
+    }
+    .control-error {
+        display: none;
+    }
+    .form-control {
+        font-size: 13px;
+        padding: 0;
+        display: block;
+        width: 100%;
+        height: 30px;
+        color: #101010;
+        background-color: transparent;
+        border: none;
+        outline: none;
+        margin-top: 0;
+        &:focus + .control-label,
+        &:not(:placeholder-shown) + .control-label {
+            top: 8px;
+            font-size: 11px;
+            color: #101010;
+            opacity: 0;
+        }
+    }
+
+    &.focused,
+    &.labelup,
+    &.active,
+    &.disabled {
+        .control-label {
+            top: 8px;
+            font-size: 11px;
+            color: #101010;
+            opacity: 0.6;
+        }
+    }
+    &.focus-filed {
+        border-color: var(--brand-color);
+    }
+    &.search-control {
+        padding-left: 42px;
+        position: relative;
+        .search-icon {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            img {
+                opacity: 0.8;
+                display: block;
+                margin: auto;
+            }
+        }
+        label {
+            left: 42px;
+            top: 16px;
+        }
+    }
+}
+
+.form-group .form-control::-webkit-input-placeholder {
+    font-size: 12px;
+    opacity: 0;
+}
+.form-group .form-control:focus::-webkit-input-placeholder {
+    opacity: 1;
+}
+
+/* Firefox < 19 */
+.form-group .form-control:-moz-placeholder {
+    font-size: 12px;
+    opacity: 0;
+}
+.form-group .form-control:focus:-moz-placeholder {
+    opacity: 1;
+}
+
+/* Firefox > 19 */
+.form-group .form-control::-moz-placeholder {
+    font-size: 12px;
+    opacity: 0;
+}
+.form-group .form-control:focus::-moz-placeholder {
+    opacity: 1;
+}
+
+/* Internet Explorer 10 */
+.form-group .form-control:-ms-input-placeholder {
+    font-size: 12px;
+    opacity: 0;
+}
+.form-group .form-control:focus:-ms-input-placeholder {
+    opacity: 1;
+}
+
+.input-group {
+    padding: 0;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+    .input-group-text {
+        z-index: 1;
+        align-items: center;
+        display: flex;
+
+        .label-icon {
+            width: 30px;
+            top: auto;
+            right: auto;
+            left: 15px;
+            position: relative;
+            margin-top: 3px;
+        }
+    }
+    .select-container {
+        padding: 17px 12px 15px 15px;
+        width: auto;
+        background-image: url(../svg/icons/angle-down.svg);
+
+        background-size: 13px;
+        background-position: right center;
+        background-repeat: no-repeat;
+        background-color: #fff;
+        -webkit-appearance: none;
+        appearance: none;
+        position: relative;
+        border-radius: 6px;
+        img {
+            width: 20px;
+            margin-right: 10px;
+        }
+        .selected-code {
+            font-size: 13px;
+            margin-right: 8px;
+        }
+        &.country-code-select {
+            padding-top: 0;
+            padding-bottom: 0;
+            display: flex;
+            align-items: center;
+            // gap: 10px;
+        }
+        @include md {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+    }
+    .input-group-filed {
+        display: flex;
+        position: relative;
+        padding: 0 15px;
+        align-items: center;
+        flex-grow: 1;
+        label {
+            margin-top: -1px;
+        }
+    }
+    &.mobile-label {
+        .input-group-text {
+            border-right: 1px solid #dcdfe4;
+            padding-right: 15px;
+            @include md {
+                padding-right: 10px;
+            }
+        }
+        @include md {
+            flex-wrap: nowrap;
+        }
+    }
+}
+$base-border: 1px solid #dcdfe4;
+$base-padding: 15px;
+
+.form-select-container {
+    margin: 0;
+    position: relative;
+    padding: $base-padding $base-padding 0;
+    height: 50px;
+    border: $base-border;
+    border-radius: 2px;
+    background: #fff url(../svg/template2/select-arrow.png) right no-repeat;
+
+    .form-select {
+        option {
+            padding: 5px 0;
+            font-size: 12px;
+        }
+    }
+}
+
+.billing-select,
+.shipping-select,
+.dropdown-select {
+    .form-select {
+        // margin: 0;
+        // position: relative;
+        // padding: 15px 15px 0;
+        // height: 50px;
+        // border-width: 1px;
+        // border-style: solid;
+        // border-color: #dcdfe4;
+        // background-image: url(../svg/select-arrow.png);
+        // background-position: right;
+        // background-repeat: no-repeat;
+        // background-color: #fff;
+        // -webkit-appearance: none;
+        // -moz-appearance: none;
+        // -ms-appearance: none;
+        // -o-appearance: none;
+        // appearance: none;
+        // border-radius: 2px;
+        // outline: none;
+    }
+    label {
+        background-color: #fff;
+        padding-bottom: 5px;
+        display: block;
+    }
+}
+.select-top {
+    .form-select {
+        border-color: var(--brand-color);
+    }
+    > .control-label {
+        top: 8px;
+        font-size: 11px;
+        opacity: 0.6;
+    }
+}
+/*   error css start */
+.error-text {
+    display: none;
+    opacity: 1;
+    transform: translateY(-10px);
+    color: #fff;
+    font-weight: normal;
+    position: absolute;
+    line-height: 16px;
+    padding: 6px 8px;
+    font-size: 11px;
+    background-color: #555;
+    box-shadow: rgba(0, 0, 0, 0.05) 1px 1px 2px 0;
+    z-index: 3;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    left: -1px;
+    top: 60%;
+    margin-top: 7px;
+    pointer-events: none !important;
+    &:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-width: 5px;
+        border-style: solid;
+        border-color: transparent transparent #555;
+        bottom: 100%;
+        left: 20px;
+        margin: 0 0 -1px -10px;
+    }
+}
+
+/*.floating-input:focus ~ .error-text, .floating-select:focus ~ .error-text, .focused .error-text,*/
+.invalid .error-text {
+    pointer-events: auto;
+    display: block;
+    opacity: 1;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+    -webkit-transition: 0.2s cubic-bezier(0.6, 1.6, 0.8, 1) transform, 0.2s ease-out opacity;
+    -o-transition: 0.2s cubic-bezier(0.6, 1.6, 0.8, 1) transform, 0.2s ease-out opacity;
+    transition: 0.2s cubic-bezier(0.6, 1.6, 0.8, 1) transform, 0.2s ease-out opacity;
+}
+// .elem-cvv-amex .error-text {
+//     width: 220px;
+//     left: auto;
+//     right: -10px;
+// }
+// .elem-cvv-amex .error-text:before {
+//     content: "It's a 4 digit code printed on the back of your card.";
+// }
+// .elem-cvv-amex .error-text:after {
+//     left: auto;
+//     right: 50px;
+// }
+// .elem-cvv .error-text {
+//     width: 200px;
+//     left: auto;
+//     right: -10px;
+// }
+// .elem-cvv .error-text:before {
+//     content: "It's a 3 digit code printed on the back of your card.";
+// }
+// .elem-cvv .error-text:after {
+//     left: auto;
+//     right: 50px;
+// }
+// .card_cvv ~ .error-text {
+//     padding-left: 60px;
+//     background-image: url(../svg/template2/cvv.png);
+//     -webkit-background-size: 44px 28px;
+//     background-size: 44px 28px;
+//     background-position: 10px center;
+//     background-repeat: no-repeat;
+// }
+.invalid:not(.focused),
+.invalid .floating-input {
+    color: #e80808;
+}
+.invalid,
+.invalid.labelup {
+    border-color: #e80808;
+}
+.error-message {
+    color: #e80808;
+}
+
+.reward-down-error {
+    margin-top: 10px;
+}
+.temporarily-down-error,
+.reward-down-error {
+    padding: 5px 0px;
+    font-size: 12px;
+    line-height: 17px;
+    color: #d13636;
+    margin-top: 7px;
+    display: none;
+}
+.save-card-error {
+    margin-top: 10px;
+}
+.card-top-error {
+    margin-top: 12px;
+}
+.form-select {
+    width: 100%;
+    background-image: url(../svg/icons/angle-down.svg);
+    background-repeat: no-repeat;
+    background-size: 13px;
+    background-position: right 15px center;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #dcdfe4;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    -ms-appearance: none;
+    -o-appearance: none;
+    appearance: none;
+    border-radius: 6px;
+    outline: none;
+}
+.account-value {
+    display: flex;
+    .check-radio {
+        margin-right: 24px;
+        label {
+            font-size: 13px;
+        }
+    }
+    &.enach-inline-radio {
+        margin-top: 5px;
+        padding-bottom: 16px;
+        .check-radio {
+            margin-right: 10px;
+            label {
+                font-size: 12px;
+            }
+        }
+    }
+}
+.disabled {
+    background-color: rgba(239, 239, 239, 0.3);
+    color: rgb(170, 170, 170);
+    border-color: rgba(118, 118, 118, 0.3);
+    .form-control {
+        color: rgb(170, 170, 170);
+        &:disabled {
+            color: rgb(170, 170, 170);
+        }
+    }
+}
+.select-country {
+    padding-top: 14px;
+    // top: -3px;
+    img {
+        width: 20px;
+    }
+    .selected-country-name {
+        position: relative;
+        font-size: 13px;
+        margin-top: -3px;
+    }
+}
+.address-label {
+    margin-top: 10px;
+}
+.error-spacer {
+    height: 15px;
+    width: 100%;
+}

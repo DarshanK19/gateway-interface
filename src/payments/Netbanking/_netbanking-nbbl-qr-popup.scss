@@ -1,0 +1,21 @@
+@use "../../styles/shared/mixins" as *;
+.netbanking-nbbl-qr-popup-sec {
+    .upi-popup-information {
+        .upi-logos {
+            height: 60px;
+        }
+        .upi-pay-waiting {
+            height: 370px;
+            .cancel-upi {
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+            .nbbl-logo {
+                margin-bottom: 0;
+            }
+        }
+    }
+    @include lg {
+        bottom: 0;
+    }
+}

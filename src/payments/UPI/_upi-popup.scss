@@ -1,0 +1,111 @@
+@use "../../styles/shared/mixins" as *;
+.upi-popup-information {
+    padding: 20px;
+    text-align: center;
+    min-height: 100%;
+    bottom: -100%;
+    .upi-pay-waiting {
+        position: relative;
+        .payment-payment-text {
+            font-size: 13px;
+            line-height: 20px;
+            color: #191919;
+        }
+        .nbblqr-img {
+            width: 180px;
+            height: 180px;
+            margin: 10px auto;
+            img {
+                width: 100%;
+            }
+        }
+        .upi-small-text {
+            font-size: 12px;
+            line-height: 17px;
+            opacity: 0.6;
+            margin-bottom: 24px;
+        }
+        .qr-code-timer {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .upi-powerd-by {
+            font-size: 12px;
+            span {
+                display: block;
+                text-align: center;
+                margin-bottom: 5px;
+                font-size: 10px;
+                font-weight: 600;
+            }
+            img {
+                width: 70px;
+            }
+        }
+        .cancel-upi {
+            left: 0;
+            right: 0;
+            bottom: 0;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 15px;
+            min-height: 30px;
+        }
+        .complete-payment-text {
+            .timer-count {
+                font-weight: 600;
+            }
+        }
+        .nbbl-logo {
+            display: block;
+            position: absolute;
+            font-size: 12px;
+            line-height: 17px;
+            width: 100%;
+            bottom: 0;
+        }
+        .upi-mobile-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 0;
+            right: 0;
+            margin: auto;
+            font-weight: 700;
+            font-size: 14px;
+        }
+    }
+    .upi-logos {
+        padding-bottom: 0;
+        margin-bottom: 17px;
+        border: none;
+        img {
+            max-width: 180px;
+            max-height: 60px;
+            display: block;
+            margin: auto;
+        }
+    }
+    .upi-pay-main {
+        padding-bottom: 20px;
+        margin-bottom: 21px;
+        border-bottom: 1px solid #dcdfe4;
+        .upi-pay-info {
+            font-size: 13px;
+            line-height: 20px;
+            strong {
+                display: block;
+                font-size: 15px;
+                font-weight: 600;
+            }
+        }
+        .payto-amount {
+            display: block;
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    }
+}

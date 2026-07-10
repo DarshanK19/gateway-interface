@@ -1,0 +1,746 @@
+@use "../../styles/shared/mixins" as *;
+.wallet-sec {
+    .wallet-offers-panel {
+        margin-left: 30px;
+        margin-right: 30px;
+    }
+
+    @include lg {
+        .wallet-offers-panel {
+            margin-left: 0;
+            margin-right: 0;
+        }
+    }
+
+    .wallet-types {
+        padding-left: 16px;
+        padding-right: 16px;
+        border: 0;
+        border-left: 1px solid #dcdfe4;
+        border-right: 1px solid #dcdfe4;
+        border-bottom: 1px solid #dcdfe4;
+        &:first-child,
+        &.first-child {
+            border-top: 1px solid #dcdfe4;
+            padding-top: 0;
+            padding-bottom: 0;
+            min-height: 52px;
+            border-radius: 6px 6px 0 0;
+        }
+        &:last-child {
+            border-radius: 0 0 6px 6px;
+        }
+        &.single-child {
+            border-radius: 6px;
+        }
+        .wallet-list {
+            padding-top: 5px;
+            cursor: pointer;
+            display: flex;
+            width: 100%;
+            align-items: center;
+            .wallet-radio {
+                cursor: pointer;
+                display: block;
+                width: 100%;
+                .check-radio {
+                    label {
+                        padding-top: 0;
+                        padding-bottom: 10px;
+                        padding-left: 27px;
+                        width: 100%;
+
+                        cursor: pointer;
+
+                        display: block;
+                        .title-heading {
+                            font-size: 14px;
+                            font-weight: 600;
+                            padding-left: 13px;
+                        }
+                        .radio-before {
+                            top: 50%;
+                            margin-top: -10px;
+                            left: auto;
+                            right: 12px;
+                        }
+                        .radio-before {
+                            top: 50%;
+                            margin-top: -10px;
+                            left: auto;
+                            right: 12px;
+                        }
+                    }
+                }
+            }
+        }
+
+        &.paytm-payment-logo {
+            .wallet-list label {
+                padding-left: 60px;
+            }
+        }
+        &:first-child {
+            .wallet-list {
+                .check-radio {
+                    label {
+                        .radio-before {
+                            margin-top: -14px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .wallet-field,
+    .field-pl-pay-reward {
+        margin-top: 7px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .field-pl-pay-reward {
+        // min-height: 100px;
+    }
+
+    .otp-proceed-wallet {
+        display: inline-flex;
+    }
+
+    .wallet-field,
+    .field-pl-pay-reward {
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .paylater-form {
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .field:last-child .form-group {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .wallet-btn-list {
+        margin: 0 20px;
+    }
+
+    .wallet-icons {
+        height: 52px;
+        background-repeat: no-repeat;
+        background-position: center left;
+    }
+}
+.wallet-field {
+    margin-top: 7px;
+    display: none;
+    width: 100%;
+    margin-bottom: 20px;
+
+    &.is-visible {
+        display: block;
+    }
+}
+// Wallet logos
+// @mixin wallet-logo($name, $size...) {
+//     .#{$name} {
+//         background-image: url(../../styles/svg/#{$name}.png);
+//         background-size: $size;
+//         background-repeat: no-repeat;
+//         background-position: left center;
+//     }
+// }
+
+// @include wallet-logo('flexipay', 78px 22px);
+// @include wallet-logo('lazypay', 100px 14px);
+// @include wallet-logo('simpl-pay', 75px 26px);
+// @include wallet-logo('m2p-pay', 30px 30px);
+// @include wallet-logo('paytm_2X', 34px 34px);
+// @include wallet-logo('airtel', 32px 32px);
+// @include wallet-logo('mobikwik_2X', 29px 21px);
+// @include wallet-logo('OlaMoney_2X', 31px 19px);
+// @include wallet-logo('jio_money_2X', 27px 27px);
+// @include wallet-logo('freecharge_2X', 26px 25px);
+// @include wallet-logo('go_card_2X', 27px 27px);
+// @include wallet-logo('ICICI_pockets_2X', 29px 29px);
+// @include wallet-logo('Itz_cash_card_2X', 30px 26px);
+// @include wallet-logo('money_on_mobile_2X', 27px 27px);
+// @include wallet-logo('pay_cash_card_2X', 16px 25px);
+// @include wallet-logo('mobile_wallet_2X', 27px 14px);
+// @include wallet-logo('vodafone_m_pesa_2X', 27px 30px);
+// @include wallet-logo('yes_bank_2X', 27px 32px);
+// @include wallet-logo('cc', 32px 32px);
+.flexipay-logo {
+    background: url(../../styles/svg/flexipay.png);
+    background-position: left center;
+    background-size: 78px 22px;
+    background-repeat: no-repeat;
+}
+.lazypay-logo {
+    background: url(../../styles/svg/lazypay.png);
+    background-position: left center;
+    background-size: 100px 14px;
+    background-repeat: no-repeat;
+}
+.simpl-pay-logo {
+    background: url(../../styles/svg/simpl-pay.png);
+    background-position: left center;
+    background-size: 75px 26px;
+    background-repeat: no-repeat;
+}
+.m2p-pay-logo {
+    background: url(../../styles/svg/m2p-pay.png);
+    background-position: left center;
+    background-size: 30px 30px;
+    background-repeat: no-repeat;
+}
+.paytm-logo-wallet {
+    background-image: url(../../styles/svg/wallet/paytm.svg);
+    background-size: 34px 34px;
+}
+.airtel-logo-wallet {
+    background-image: url(../../styles/svg/wallet/airtel.svg);
+    background-size: 32px 32px;
+}
+.mobikwik {
+    background-image: url(../../styles/svg/wallet/mobikwik.svg);
+    background-size: 29px 21px;
+    background-position: left center;
+}
+.olamoney {
+    background-image: url(../../styles/svg/wallet/OlaMoney.svg);
+    background-size: 31px 19px;
+}
+.jiomoney {
+    background-image: url(../../styles/svg/wallet/Jio-money.svg);
+    background-size: 27px 27px;
+}
+.freecharge {
+    background-image: url(../../styles/svg/wallet/freecharge.svg);
+    background-size: 26px 25px;
+}
+.go-card {
+    background-image: url(../../styles/svg/wallet/go-payments.svg);
+    background-size: 27px 27px;
+}
+.icici-pockets {
+    background-image: url(../../styles/svg/ICICI_pockets_2X.png);
+    background-size: 29px 29px;
+}
+.itz-cash-card {
+    background-image: url(../../styles/svg/Itz_cash_card_2X.png);
+    background-size: 30px 26px;
+}
+.money-on-mobile {
+    background-image: url(../../styles/svg/money_on_mobile_2X.png);
+    background-size: 27px 27px;
+}
+.paycash-card {
+    background-image: url(../../styles/svg/pay_cash_card_2X.png);
+    background-size: 16px 25px;
+}
+.the-mobile-wallet {
+    background-image: url(../../styles/svg/mobile_wallet_2X.png);
+    background-size: 27px 14px;
+}
+.vodafone-m-pesa {
+    background-image: url(../../styles/svg/vodafone_m_pesa_2X.png);
+    background-size: 27px 30px;
+}
+.yes-bank {
+    background-image: url(../../styles/svg/yes_bank_2X.png);
+    background-size: 27px 32px;
+}
+.Mobikwik {
+    background-image: url(../../styles/svg/mobikwik_2X.png);
+    background-size: 29px 21px;
+    background-position: left center;
+}
+.OlaMoney\(Postpaid-Wallet\) {
+    background-image: url(../../styles/svg/OlaMoney_2X.png);
+    background-size: 31px 19px;
+}
+.jioMoney {
+    background-image: url(../../styles/svg/jio_money_2X.png);
+    background-size: 27px 27px;
+}
+.Freecharge {
+    background-image: url(../../styles/svg/freecharge_2X.png);
+    background-size: 26px 25px;
+}
+.FreeCharge {
+    background-image: url(../../styles/svg/freecharge_2X.png);
+    background-size: 26px 25px;
+}
+.GoPayments {
+    background-image: url(../../styles/svg/go_card_2X.png);
+    background-size: 27px 27px;
+}
+.Pockets {
+    background-image: url(../../styles/svg/ICICI_pockets_2X.png);
+    background-size: 29px 29px;
+}
+.Itz {
+    background-image: url(../../styles/svg/Itz_cash_card_2X.png);
+    background-size: 30px 26px;
+}
+.Paytm {
+    background-image: url(../../styles/svg/paytm_2X.png);
+    background-size: 34px 34px;
+}
+.Airtel {
+    background-image: url(../../styles/svg/airtel.png);
+    background-size: 32px 32px;
+}
+.Money.on.Mobile {
+    background-image: url(../../styles/svg/money_on_mobile_2X.png);
+    background-size: 27px 27px;
+}
+.PayCash {
+    background-image: url(../../styles/svg/pay_cash_card_2X.png);
+    background-size: 16px 25px;
+}
+.The.Mobile.Wallet {
+    background-image: url(../../styles/svg/mobile_wallet_2X.png);
+    background-size: 27px 14px;
+}
+.Vodafone.M-Pesa {
+    background-image: url(../../styles/svg/vodafone_m_pesa_2X.png);
+    background-size: 27px 30px;
+}
+.YES.Bank {
+    background-image: url(../../styles/svg/yes_bank_2X.png);
+    background-size: 27px 32px;
+}
+.Avenues {
+    background-image: url(../../styles/svg/cc.png);
+    background-size: 32px 32px;
+}
+.Go.Card {
+    background-image: url(../../styles/svg/go_card_2X.png);
+    background-size: 27px 27px;
+}
+.paycash-card {
+    background-image: url(../../styles/svg/pay_cash_card_2X.png);
+    background-size: 16px 25px;
+}
+.the-mobile-wallet {
+    background-image: url(../../styles/svg/mobile_wallet_2X.png);
+    background-size: 27px 14px;
+}
+.pay-reward-logo {
+    height: 26px;
+    background: url("../../styles/svg/paywithrewards.png") no-repeat left center;
+    text-align: left;
+}
+
+.wallet-otp {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    .otp-container {
+        padding-top: 0;
+        .otp-wallet-img {
+            display: block;
+            margin: 0 auto 18px;
+            width: 31px;
+            height: 19px;
+        }
+        .opt-btn-group {
+            justify-content: center;
+        }
+        .otp-input {
+            margin-top: 20px;
+            @include lg {
+                margin-top: 10px;
+            }
+        }
+    }
+    @include lg {
+        height: auto;
+    }
+}
+
+.wallet-result-popup,
+.wallet-result-popup__content {
+    display: none !important;
+}
+
+.wallet-payment-result,
+.wallet-payment-result__content,
+.wallet-payment-status,
+.wallet-payment-status__content {
+    display: none !important;
+}
+
+.wallet-sec {
+    .payment-result,
+    .payment-result__content,
+    .payment-status,
+    .payment-status__content,
+    .payment-result-container,
+    .result-popup,
+    .result-popup__content,
+    .wallet-status-popup,
+    .wallet-status-card,
+    .wallet-result,
+    .wallet-result__content {
+        display: none !important;
+    }
+}
+
+.wallet-processing-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.response-status-container.payment-loader {
+    display: flex !important;
+}
+
+.response-status-container.payment-loader .response-status-loader {
+    bottom: 0 !important;
+}
+
+.response-status-action {
+    margin: 18px auto 0;
+    min-width: 130px;
+    display: inline-flex;
+}
+
+.thanks-popup-container {
+    display: flex;
+}
+
+.thanks-popup-container .go-back button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.wallet-processing-loader {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+    border: 3px solid #d9e4ff;
+    border-top-color: var(--brand-color);
+    border-radius: 50%;
+    animation: walletProcessingLoader 1s linear infinite;
+}
+
+@keyframes walletProcessingLoader {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.wallet-external-window {
+    position: fixed;
+    inset: 0;
+    z-index: 1003;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 18px 18px 150px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.wallet-external-page {
+    min-height: 100vh;
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.wallet-external-page {
+    .payment-banks-popup-container {
+        display: block !important;
+        width: min(726px, 100%);
+    }
+
+    .payment-banks-popup {
+        position: relative;
+        padding: 18px;
+        border-radius: 6px;
+        background: #ffffff;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    .response-popup-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #dcdfe4;
+    }
+
+    .brand-section {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .brand-logo img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+    }
+
+    .brand-logo span {
+        display: block;
+        margin-top: 4px;
+        font-size: 10px;
+        color: #787878;
+        text-align: center;
+    }
+
+    .brand-name {
+        max-width: 380px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 600;
+        color: #101010;
+    }
+
+    .response-paying {
+        text-align: right;
+        font-size: 14px;
+        font-weight: 700;
+        color: #101010;
+    }
+
+    .pay-heading {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: #787878;
+    }
+
+    .bank-loader-page {
+        min-height: 260px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .progress-icons {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .progress-circle {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(var(--brand-color) var(--progress), #e7ecf5 0deg);
+    }
+
+    .progress-circle-inner {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        background: #ffffff;
+    }
+
+    .upi-mobile-icon {
+        position: relative;
+        z-index: 1;
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+    }
+
+    h4 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #101010;
+    }
+
+    p {
+        margin: 0;
+        font-size: 13px;
+        color: #787878;
+    }
+}
+
+.wallet-external-window__content {
+    width: min(726px, 100%);
+    max-height: min(654px, calc(100vh - 36px));
+    overflow: auto;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+}
+
+.wallet-external-window {
+    .payment-banks-popup-container {
+        display: block !important;
+    }
+
+    .payment-banks-popup {
+        position: relative;
+        padding: 18px;
+    }
+
+    .response-popup-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #dcdfe4;
+    }
+
+    .brand-section {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .brand-logo img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+    }
+
+    .brand-logo span {
+        display: block;
+        margin-top: 4px;
+        font-size: 10px;
+        color: #787878;
+        text-align: center;
+    }
+
+    .brand-name {
+        max-width: 380px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 600;
+        color: #101010;
+    }
+
+    .response-paying {
+        text-align: right;
+        font-size: 14px;
+        font-weight: 700;
+        color: #101010;
+    }
+
+    .pay-heading {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: #787878;
+    }
+
+    .bank-loader-page {
+        min-height: 260px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .progress-icons {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .progress-circle {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(var(--brand-color) var(--progress), #e7ecf5 0deg);
+    }
+
+    .progress-circle-inner {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        background: #ffffff;
+    }
+
+    .upi-mobile-icon {
+        position: relative;
+        z-index: 1;
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+    }
+
+    h4 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #101010;
+    }
+
+    p {
+        margin: 0;
+        font-size: 13px;
+        color: #787878;
+    }
+}
+
+.wallet-external-window__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+
+    button {
+        padding: 10px;
+        border: 0;
+        border-radius: 5px;
+        color: #ffffff;
+        text-transform: uppercase;
+        font-size: 11px;
+        cursor: pointer;
+    }
+}
+
+.wallet-external-window__actions-page {
+    padding: 28px 18px;
+    text-align: center;
+
+    h4 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 700;
+        color: #101010;
+    }
+
+    p {
+        margin: 0 0 18px;
+        font-size: 14px;
+        line-height: 20px;
+        color: #5c5c5c;
+    }
+}

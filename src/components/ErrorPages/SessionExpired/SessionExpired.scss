@@ -1,0 +1,84 @@
+@use '../../../styles/shared/mixins' as *;
+
+.session-expired {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.session-expired.show-up {
+    display: block;
+}
+
+.session-expired .main-popup-relative {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.session-expired .full-loader {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    left: 0;
+}
+
+.session-expired .loader-data-main {
+    height: 244px;
+    text-align: center;
+    bottom: -100%;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    z-index: 1001;
+    background: #fff;
+    transition: bottom 0.4s ease-in-out;
+    // border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.session-expired.show-up .loader-data-main {
+    bottom: 0;
+}
+
+.session-expired .loader-data-main h4 {
+    font-size: 16px;
+    font-weight: 600;
+    padding-bottom: 10px;
+    padding-top: 20px;
+    color: #333;
+    margin: 0;
+}
+
+.session-expired .loader-data-main p {
+    font-size: 13px;
+    font-weight: 400;
+    padding-bottom: 10px;
+    color: #666;
+    margin: 0;
+}
+
+.session-expired .loader-data-main p a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.session-expired .loader-data-main h2 {
+    margin: 0;
+}
+
+.session-expired .loader-data-main h2 img {
+    // width: 50px;
+    height: auto;
+}

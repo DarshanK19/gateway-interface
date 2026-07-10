@@ -1,0 +1,62 @@
+@use '../../../styles/variables' as *;
+
+.info-section {
+  .info-content {
+    height: 100%;
+
+    @media (min-width: $bp-lg) {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  .timer-user-list {
+
+    .shipping-ico {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .shipping-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .promo-info-offer,
+  .total-payable-section {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .info-footer {
+    .payment-artwork-shape {
+      overflow: hidden;
+
+      .theme-artwork {
+        position: absolute;
+        right: 0;
+        bottom: 17px;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        z-index: 1;
+      }
+
+      .shape-bottom-bg {
+        z-index: 2;
+      }
+    }
+  }
+}

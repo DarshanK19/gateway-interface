@@ -1,0 +1,38 @@
+.pay-later-opt-container {
+    max-width: 400px;
+    .opt-link {
+        -webkit-box-pack: center;
+        -moz-box-pack: center;
+        -webkit-justify-content: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        margin: 20px auto 0px;
+    }
+}
+.pay-later-logo {
+    width: 100%;
+    height: 44px;
+    background-repeat: no-repeat;
+    background-position: top left;
+    &.flexipay {
+        background-image: url(../../styles/svg/flexipay.png);
+        background-position: top left;
+        background-size: 78px 22px;
+        background-position: top center;
+    }
+    &.lazypay {
+        background-image: url(../../styles/svg/lazypay.png);
+        background-position: top center;
+        background-size: 78px 11px;
+    }
+    &.simplpay {
+        background-image: url(../../styles/svg/simpl-pay.png);
+        background-position: top center;
+        background-size: 96px 33px;
+    }
+    &.m2p {
+        background-image: url(../../styles/svg/m2p-pay.png);
+        background-position: top center;
+        background-size: 30px 30px;
+    }
+}

@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36.9 38.68">
+  <defs>
+    <style>
+      .cls-1 {
+        mask: url(#mask-23);
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12 {
+        stroke-width: 0px;
+      }
+
+      .cls-13 {
+        mask: url(#mask-10);
+      }
+
+      .cls-14 {
+        mask: url(#mask-17);
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-15 {
+        mask: url(#mask-2);
+      }
+
+      .cls-16 {
+        mask: url(#mask-13);
+      }
+
+      .cls-17 {
+        mask: url(#mask-3);
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-18 {
+        mask: url(#mask-9);
+      }
+
+      .cls-19 {
+        mask: url(#mask-12);
+      }
+
+      .cls-20 {
+        mask: url(#mask-5);
+      }
+
+      .cls-5 {
+        fill: #d20a18;
+      }
+
+      .cls-21 {
+        mask: url(#mask-20);
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-22 {
+        mask: url(#mask-8);
+      }
+
+      .cls-7 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-23 {
+        mask: url(#mask-4);
+      }
+
+      .cls-8 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-24 {
+        mask: url(#mask-19);
+      }
+
+      .cls-25 {
+        mask: url(#mask-15);
+      }
+
+      .cls-26 {
+        mask: url(#mask-6);
+      }
+
+      .cls-27 {
+        mask: url(#mask-16);
+      }
+
+      .cls-9 {
+        fill: url(#linear-gradient-8);
+      }
+
+      .cls-28 {
+        mask: url(#mask-18);
+      }
+
+      .cls-10 {
+        fill: #e40521;
+      }
+
+      .cls-11 {
+        fill: #fff;
+      }
+
+      .cls-29 {
+        mask: url(#mask-1);
+      }
+
+      .cls-30 {
+        mask: url(#mask);
+      }
+
+      .cls-31 {
+        mask: url(#mask-22);
+      }
+
+      .cls-32 {
+        mask: url(#mask-7);
+      }
+
+      .cls-12 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-33 {
+        mask: url(#mask-14);
+      }
+
+      .cls-34 {
+        mask: url(#mask-21);
+      }
+
+      .cls-35 {
+        mask: url(#mask-11);
+      }
+    </style>
+    <mask id="mask" x="15.05" y="11.53" width="15.42" height="14.83" maskUnits="userSpaceOnUse">
+      <g id="mask5_45_4226" data-name="mask5 45 4226">
+        <path class="cls-11" d="M24.47,15.98l-1.71,2.96h-3.43l-1.71,2.97h6.86l3.43-5.93h-3.43Z"/>
+      </g>
+    </mask>
+    <mask id="mask-2" x="15.05" y="11.53" width="15.42" height="14.83" maskUnits="userSpaceOnUse">
+      <g id="mask5_45_4226-2" data-name="mask5 45 4226">
+        <path class="cls-11" d="M24.47,15.98l-1.71,2.96h-3.43l-1.71,2.97h6.86l3.43-5.93h-3.43Z"/>
+      </g>
+    </mask>
+    <mask id="mask-1" x="8.62" y="4.85" width="28.27" height="28.19" maskUnits="userSpaceOnUse">
+      <g id="mask4_45_4226-2" data-name="mask4 45 4226">
+        <g class="cls-15">
+          <path class="cls-11" d="M20.19,11.53l-5.14,8.9,10.28,5.93,5.14-8.9-10.28-5.93Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient" x1="20.19" y1="-1620.54" x2="25.34" y2="-1623.51" gradientTransform="translate(0 -1603.08) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a1a1a"/>
+      <stop offset=".14" stop-color="#222"/>
+      <stop offset=".37" stop-color="#3b3b3b"/>
+      <stop offset=".66" stop-color="#626262"/>
+      <stop offset="1" stop-color="#999"/>
+    </linearGradient>
+    <mask id="mask-4" x="15.05" y="11.53" width="15.42" height="14.83" maskUnits="userSpaceOnUse">
+      <g id="mask5_45_4226-3" data-name="mask5 45 4226">
+        <path class="cls-11" d="M24.47,15.98l-1.71,2.96h-3.43l-1.71,2.97h6.86l3.43-5.93h-3.43Z"/>
+      </g>
+    </mask>
+    <mask id="mask-6" x="15.05" y="11.53" width="15.42" height="14.83" maskUnits="userSpaceOnUse">
+      <g id="mask5_45_4226-4" data-name="mask5 45 4226">
+        <path class="cls-11" d="M24.47,15.98l-1.71,2.96h-3.43l-1.71,2.97h6.86l3.43-5.93h-3.43Z"/>
+      </g>
+    </mask>
+    <mask id="mask-5" x="8.62" y="4.85" width="28.27" height="28.19" maskUnits="userSpaceOnUse">
+      <g id="mask4_45_4226-4" data-name="mask4 45 4226">
+        <g class="cls-26">
+          <path class="cls-11" d="M20.19,11.53l-5.14,8.9,10.28,5.93,5.14-8.9-10.28-5.93Z"/>
+        </g>
+      </g>
+    </mask>
+    <mask id="mask-3" x="8.62" y="4.85" width="28.27" height="28.19" maskUnits="userSpaceOnUse">
+      <g id="mask3_45_4226-2" data-name="mask3 45 4226">
+        <g id="mask4_45_4226-3" data-name="mask4 45 4226">
+          <g class="cls-23">
+            <path class="cls-11" d="M20.19,11.53l-5.14,8.9,10.28,5.93,5.14-8.9-10.28-5.93Z"/>
+          </g>
+        </g>
+        <g class="cls-20">
+          <path class="cls-2" d="M18.91,4.85l17.99,10.38-10.28,17.81-17.99-10.39L18.91,4.85Z"/>
+        </g>
+      </g>
+    </mask>
+    <mask id="mask-7" x="15.05" y="11.53" width="15.42" height="14.83" maskUnits="userSpaceOnUse">
+      <g id="mask6_45_4226" data-name="mask6 45 4226">
+        <path class="cls-11" d="M24.47,15.98l-1.71,2.96h-3.43l-1.71,2.97h6.86l3.43-5.93h-3.43Z"/>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient-2" x1="20.19" y1="-1620.54" x2="25.34" y2="-1623.51" gradientTransform="translate(0 -1603.08) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e40521"/>
+      <stop offset="1" stop-color="#e40521"/>
+    </linearGradient>
+    <mask id="mask-8" x="9.55" y="7.94" width="16.13" height="16.07" maskUnits="userSpaceOnUse">
+      <g id="mask9_45_4226" data-name="mask9 45 4226">
+        <path class="cls-11" d="M12.48,13l1.72,2.98h3.42l1.72,2.96h3.43l-3.43-5.94h-6.85Z"/>
+      </g>
+    </mask>
+    <mask id="mask-10" x="9.55" y="7.94" width="16.13" height="16.07" maskUnits="userSpaceOnUse">
+      <g id="mask9_45_4226-2" data-name="mask9 45 4226">
+        <path class="cls-11" d="M12.48,13l1.72,2.98h3.42l1.72,2.96h3.43l-3.43-5.94h-6.85Z"/>
+      </g>
+    </mask>
+    <mask id="mask-9" x="1.64" y="0" width="31.95" height="31.95" maskUnits="userSpaceOnUse">
+      <g id="mask8_45_4226-2" data-name="mask8 45 4226">
+        <g class="cls-13">
+          <path class="cls-11" d="M16.73,7.94l-7.17,8.55,8.96,7.52,7.17-8.55-8.96-7.52Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient-3" x1="19.79" y1="-1616.46" x2="16.21" y2="-1620.74" xlink:href="#linear-gradient"/>
+    <mask id="mask-12" x="9.55" y="7.94" width="16.13" height="16.07" maskUnits="userSpaceOnUse">
+      <g id="mask9_45_4226-3" data-name="mask9 45 4226">
+        <path class="cls-11" d="M12.48,13l1.72,2.98h3.42l1.72,2.96h3.43l-3.43-5.94h-6.85Z"/>
+      </g>
+    </mask>
+    <mask id="mask-14" x="9.55" y="7.94" width="16.13" height="16.07" maskUnits="userSpaceOnUse">
+      <g id="mask9_45_4226-4" data-name="mask9 45 4226">
+        <path class="cls-11" d="M12.48,13l1.72,2.98h3.42l1.72,2.96h3.43l-3.43-5.94h-6.85Z"/>
+      </g>
+    </mask>
+    <mask id="mask-13" x="1.64" y="0" width="31.95" height="31.95" maskUnits="userSpaceOnUse">
+      <g id="mask8_45_4226-4" data-name="mask8 45 4226">
+        <g class="cls-33">
+          <path class="cls-11" d="M16.73,7.94l-7.17,8.55,8.96,7.52,7.17-8.55-8.96-7.52Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient-4" x1="19.79" y1="-1616.46" x2="16.21" y2="-1620.74" xlink:href="#linear-gradient"/>
+    <mask id="mask-11" x="1.64" y="0" width="31.95" height="31.95" maskUnits="userSpaceOnUse">
+      <g id="mask7_45_4226-2" data-name="mask7 45 4226">
+        <g id="mask8_45_4226-3" data-name="mask8 45 4226">
+          <g class="cls-19">
+            <path class="cls-11" d="M16.73,7.94l-7.17,8.55,8.96,7.52,7.17-8.55-8.96-7.52Z"/>
+          </g>
+        </g>
+        <g class="cls-16">
+          <path class="cls-12" d="M33.6,14.58l-14.58,17.37L1.64,17.37,16.22,0l17.38,14.58Z"/>
+        </g>
+      </g>
+    </mask>
+    <mask id="mask-15" x="9.55" y="7.94" width="16.13" height="16.07" maskUnits="userSpaceOnUse">
+      <g id="mask10_45_4226" data-name="mask10 45 4226">
+        <path class="cls-11" d="M12.48,13l1.72,2.98h3.42l1.72,2.96h3.43l-3.43-5.94h-6.85Z"/>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient-5" x1="19.79" y1="-1616.46" x2="16.21" y2="-1620.74" xlink:href="#linear-gradient-2"/>
+    <mask id="mask-16" x="8.34" y="13.45" width="16.84" height="16.93" maskUnits="userSpaceOnUse">
+      <g id="mask13_45_4226" data-name="mask13 45 4226">
+        <path class="cls-11" d="M14.19,21.91l3.43,5.94,1.71-2.98-1.71-2.96,1.71-2.97-1.72-2.96-3.43,5.93Z"/>
+      </g>
+    </mask>
+    <mask id="mask-18" x="8.34" y="13.45" width="16.84" height="16.93" maskUnits="userSpaceOnUse">
+      <g id="mask13_45_4226-2" data-name="mask13 45 4226">
+        <path class="cls-11" d="M14.19,21.91l3.43,5.94,1.71-2.98-1.71-2.96,1.71-2.97-1.72-2.96-3.43,5.93Z"/>
+      </g>
+    </mask>
+    <mask id="mask-17" x="0" y="5.15" width="33.52" height="33.53" maskUnits="userSpaceOnUse">
+      <g id="mask12_45_4226-2" data-name="mask12 45 4226">
+        <g class="cls-28">
+          <path class="cls-11" d="M16.31,13.45l-7.97,9.5,8.87,7.43,7.97-9.5-8.87-7.43Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient-6" x1="14.34" y1="-1622.96" x2="20.18" y2="-1627.87" xlink:href="#linear-gradient"/>
+    <mask id="mask-20" x="8.34" y="13.45" width="16.84" height="16.93" maskUnits="userSpaceOnUse">
+      <g id="mask13_45_4226-3" data-name="mask13 45 4226">
+        <path class="cls-11" d="M14.19,21.91l3.43,5.94,1.71-2.98-1.71-2.96,1.71-2.97-1.72-2.96-3.43,5.93Z"/>
+      </g>
+    </mask>
+    <mask id="mask-22" x="8.34" y="13.45" width="16.84" height="16.93" maskUnits="userSpaceOnUse">
+      <g id="mask13_45_4226-4" data-name="mask13 45 4226">
+        <path class="cls-11" d="M14.19,21.91l3.43,5.94,1.71-2.98-1.71-2.96,1.71-2.97-1.72-2.96-3.43,5.93Z"/>
+      </g>
+    </mask>
+    <mask id="mask-21" x="0" y="5.15" width="33.52" height="33.53" maskUnits="userSpaceOnUse">
+      <g id="mask12_45_4226-4" data-name="mask12 45 4226">
+        <g class="cls-31">
+          <path class="cls-11" d="M16.31,13.45l-7.97,9.5,8.87,7.43,7.97-9.5-8.87-7.43Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient-7" x1="14.34" y1="-1622.96" x2="20.18" y2="-1627.87" xlink:href="#linear-gradient"/>
+    <mask id="mask-19" x="0" y="5.15" width="33.52" height="33.53" maskUnits="userSpaceOnUse">
+      <g id="mask11_45_4226-2" data-name="mask11 45 4226">
+        <g id="mask12_45_4226-3" data-name="mask12 45 4226">
+          <g class="cls-21">
+            <path class="cls-11" d="M16.31,13.45l-7.97,9.5,8.87,7.43,7.97-9.5-8.87-7.43Z"/>
+          </g>
+        </g>
+        <g class="cls-34">
+          <path class="cls-7" d="M15.3,5.15l18.22,15.29-15.3,18.24L0,23.39,15.3,5.15Z"/>
+        </g>
+      </g>
+    </mask>
+    <mask id="mask-23" x="8.34" y="13.44" width="16.84" height="16.94" maskUnits="userSpaceOnUse">
+      <g id="mask14_45_4226" data-name="mask14 45 4226">
+        <path class="cls-11" d="M14.19,21.91l3.43,5.94,1.71-2.98-1.71-2.96,1.71-2.97-1.72-2.96-3.43,5.93Z"/>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient-8" x1="14.34" y1="-1622.96" x2="20.18" y2="-1627.87" xlink:href="#linear-gradient-2"/>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-11" d="M17.62,27.85l1.71-2.98,1.72,2.98h6.86l3.43-5.93-3.43-5.94h0-3.43l1.72-2.97-3.43-5.94h-6.86l-3.43,5.93,1.72,2.98h-3.44l-3.43,5.93h0l3.43,5.94h6.86Z"/>
+      <g id="mask3_45_4226" data-name="mask3 45 4226">
+        <g id="mask4_45_4226" data-name="mask4 45 4226">
+          <g class="cls-30">
+            <path class="cls-11" d="M20.19,11.53l-5.14,8.9,10.28,5.93,5.14-8.9-10.28-5.93Z"/>
+          </g>
+        </g>
+        <g class="cls-29">
+          <path class="cls-2" d="M18.91,4.85l17.99,10.38-10.28,17.81-17.99-10.39L18.91,4.85Z"/>
+        </g>
+      </g>
+      <g class="cls-17">
+        <g class="cls-32">
+          <path class="cls-6" d="M20.19,11.53l10.28,5.93-5.14,8.9-10.28-5.93,5.14-8.9Z"/>
+        </g>
+      </g>
+      <g id="mask7_45_4226" data-name="mask7 45 4226">
+        <g id="mask8_45_4226" data-name="mask8 45 4226">
+          <g class="cls-22">
+            <path class="cls-11" d="M16.73,7.94l-7.17,8.55,8.96,7.52,7.17-8.55-8.96-7.52Z"/>
+          </g>
+        </g>
+        <g class="cls-18">
+          <path class="cls-8" d="M33.6,14.58l-14.58,17.37L1.64,17.37,16.22,0l17.38,14.58Z"/>
+        </g>
+      </g>
+      <g class="cls-35">
+        <g class="cls-25">
+          <path class="cls-4" d="M25.68,15.46l-7.17,8.55-8.96-7.52,7.17-8.55,8.96,7.52Z"/>
+        </g>
+      </g>
+      <g id="mask11_45_4226" data-name="mask11 45 4226">
+        <g id="mask12_45_4226" data-name="mask12 45 4226">
+          <g class="cls-27">
+            <path class="cls-11" d="M16.31,13.45l-7.97,9.5,8.87,7.43,7.97-9.5-8.87-7.43Z"/>
+          </g>
+        </g>
+        <g class="cls-14">
+          <path class="cls-3" d="M15.3,5.15l18.22,15.29-15.3,18.24L0,23.39,15.3,5.15Z"/>
+        </g>
+      </g>
+      <g class="cls-24">
+        <g class="cls-1">
+          <path class="cls-9" d="M16.31,13.44l8.87,7.44-7.97,9.5-8.87-7.43,7.97-9.51Z"/>
+        </g>
+      </g>
+      <path class="cls-10" d="M27.9,27.85h-6.86l-3.43-5.94h6.86l3.43-5.93,3.43,5.93-3.43,5.94ZM14.19,21.91l3.43-5.93h-6.86l-3.43,5.93h0l3.43,5.94h6.86l-3.43-5.94ZM22.76,7.07l3.43,5.94-3.43,5.93-3.43-5.94h-6.86l3.42-5.93h6.86Z"/>
+      <path class="cls-5" d="M27.9,15.98l3.43,5.93-3.43,5.94-3.43-5.94,3.43-5.93ZM14.19,21.91h-6.86l3.43,5.94h6.86l-3.43-5.94ZM19.33,13l3.43,5.94,3.43-5.93-3.43-5.94-3.43,5.93Z"/>
+    </g>
+  </g>
+</svg>

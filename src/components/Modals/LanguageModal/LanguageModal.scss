@@ -1,0 +1,42 @@
+@use '../../../styles/shared/mixins' as *;
+
+.language-sec {
+    max-height: 520px;
+    overflow-y: scroll;
+    ul {
+        list-style: none;
+        border: 1px solid #dcdfe4;
+        border-radius: 5px;
+        background: #fff;
+        padding-top: 0px;
+        li {
+            width: 100%;
+            position: relative;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 17px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #dcdfe4;
+            &:first-child {
+                padding-top: 18px;
+            }
+            &.selected {
+                color: var(--brand-color);
+                &:after {
+                    content: "";
+                    position: absolute;
+                    right: 17px;
+                    width: 18px;
+                    height: 18px;
+                    margin-right: 0;
+                    background: url("/svg/icons/circle-check.svg") no-repeat right center;
+                }
+            }
+        }
+    }
+    @include md {
+        max-height: none;
+    }
+}

@@ -1,0 +1,99 @@
+@use "../../styles/shared/mixins" as *;
+.netbanking-nbbl-details-modal {
+    .modal-content {
+        .modal-header {
+            text-transform: uppercase;
+            align-items: center;
+            margin-bottom: 0;
+            strong {
+                font-weight: 600;
+
+                span {
+                    display: inline-block;
+                    vertical-align: middle;
+                }
+            }
+        }
+        .modal-body {
+            .netbanking-nbbl-options {
+                margin-top: 20px;
+                border: 1px solid #dcdfe4;
+                border-radius: 5px;
+                .nbbl-list {
+                    display: flex;
+                    flex-wrap: wrap;
+                    width: 100%;
+                    align-items: center;
+                    // padding-top: 15px;
+                    // padding-bottom: 14px;
+                    padding: 15px;
+                    cursor: pointer;
+                    border: 0;
+                    border-bottom: 1px solid #dcdfe4;
+                    &:first-child {
+                        padding-top: 5px;
+                        min-height: 1px;
+                        padding-bottom: 18px;
+                    }
+                    &:last-child {
+                        border-bottom: 0;
+                    }
+                    &.mo-visible {
+                        display: none;
+                    }
+                    .check-radio {
+                        label {
+                            font-weight: 600;
+                            font-size: 13px;
+                            cursor: pointer;
+                        }
+                    }
+                    .nbbl-note {
+                        display: none;
+                        border-width: 1px;
+                        border-style: solid;
+                        border-color: #ebdaa5;
+                        background: #fff3cd;
+                        padding: 5px 10px;
+                        font-size: 11px;
+                        line-height: 17px;
+                        color: #856404;
+                        font-weight: 600;
+                        margin-top: 20px;
+                    }
+                }
+            }
+        }
+        .modal-footer {
+            padding-left: 20px;
+            padding-right: 20px;
+            .btn {
+                height: 40px;
+            }
+        }
+    }
+    .netbanking-qr-popup {
+        display: none;
+    }
+    .nbbl-logo {
+        margin-top: 11px;
+        margin-bottom: 15px;
+       
+    }
+}
+.nbbl-logo {
+    width: 100%;
+    position: relative;
+    text-align: center;
+    display: block;
+    span,
+    svg {
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 3px;
+    }
+    svg {
+        position: relative;
+        top: 2px;
+    }
+}

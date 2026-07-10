@@ -1,0 +1,76 @@
+@use "../../../styles/shared/mixins" as *;
+.neft-data-details {
+    h4 {
+        font-size: 14px;
+        font-weight: 600;
+        padding-top: 0;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+    p {
+        font-size: 13px;
+        line-height: 20px;
+        margin-bottom: 10px;
+    }
+}
+.neft-bank-detail {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+.bank-info-pay {
+    width: 100%;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    background: #eef5fe;
+    border-bottom: 2px solid #ffffff;
+    strong,
+    span {
+        font-weight: normal;
+        padding: 8px 10px;
+        background: #eef5fe;
+    }
+    strong {
+        max-width: 121px;
+        -ms-flex: 0 0 121px;
+        flex: 0 0 121px;
+        position: relative;
+        border-right: 2px solid #ffffff;
+    }
+}
+.benficiary-details-list {
+    padding: 12px 0;
+    border-bottom: 1px solid #dfdfdf;
+    font-size: 14px;
+    color: #101010;
+    &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+    span {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #707070;
+    }
+}
+.pay-note {
+    border-top: 1px solid #dfdfdf;
+    padding-top: 6px;
+    p {
+        font-size: 12px;
+        line-height: 17px;
+        margin-bottom: 5px;
+        &:last-child {
+            margin-bottom: 0;
+        }
+        strong {
+            font-weight: 600;
+        }
+        a {
+            text-decoration: underline;
+        }
+    }
+}

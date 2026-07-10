@@ -1,0 +1,202 @@
+.bank-redirection-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+
+  .payment-banks-popup {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .seamless-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+
+    .merchant-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .mer-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        max-height: 36px;
+
+        img {
+          max-height: 24px;
+          max-width: 70px;
+          object-fit: contain;
+        }
+      }
+
+      .mer-store-name {
+        font-weight: 700;
+        font-size: 15px;
+        color: #0f172a;
+        letter-spacing: 0.3px;
+      }
+    }
+
+    .seamless-data {
+      text-align: right;
+
+      .payto-text {
+        display: flex;
+        flex-direction: column;
+
+        .pay-heading {
+          font-size: 11px;
+          color: #64748b;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          font-weight: 600;
+        }
+
+        .pay-amount {
+          font-size: 16px;
+          font-weight: 800;
+          color: #1e293b;
+        }
+      }
+    }
+  }
+
+  .bank-loader-page {
+    padding: 36px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .payment-details-data {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .progress-icons {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .progress-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+
+        .progress-bg {
+          fill: none;
+          stroke: #f1f5f9;
+          stroke-width: 6;
+        }
+
+        .progress-bar {
+          fill: none;
+          stroke: #2563eb;
+          stroke-width: 6;
+          stroke-linecap: round;
+          transition: stroke-dashoffset 0.05s linear;
+        }
+      }
+
+      .upi-mobile-icon {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        border-radius: 50%;
+        background: #ffffff;
+        padding: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        z-index: 2;
+
+        &.fallback-bank-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 26px;
+        }
+      }
+    }
+
+    h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+    }
+
+    .processing-text {
+      font-size: 14px;
+      color: #64748b;
+      margin: 0 0 32px 0;
+      line-height: 1.5;
+    }
+  }
+
+  .copy-text.response_footer {
+    width: 100%;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 16px;
+    display: flex;
+    justify-content: center;
+
+    .power-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+
+      .secured-logo {
+        height: 14px;
+        object-fit: contain;
+      }
+
+      .secured-text {
+        color: #64748b;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

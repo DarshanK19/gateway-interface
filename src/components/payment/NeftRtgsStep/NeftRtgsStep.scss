@@ -1,0 +1,456 @@
+.neft-rtgs-sec {
+  .main-header,
+  .main-footer,
+  .netbanking-content,
+  .netbanking-list ul,
+  .netbanking-select,
+  .select-banks,
+  .amount {
+    display: flex;
+    align-items: center;
+  }
+
+  .main-template,
+  .main-body,
+  .inner,
+  .inner-content,
+  .container {
+    width: 100%;
+  }
+
+  .main-header,
+  .main-footer {
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .main-header {
+    margin-bottom: 20px;
+  }
+
+  .back-icon {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #101010;
+    cursor: pointer;
+  }
+
+  .title {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 600;
+    color: #101010;
+  }
+
+  .sub-title {
+    display: block;
+    margin-bottom: 12px;
+    margin-top: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #101010;
+  }
+
+  .neft-rtgs-sub-title {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .netbanking-content {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .netbanking-list ul {
+    margin: 0 0 12px;
+    padding: 0;
+    gap: 0;
+    flex-wrap: wrap;
+    list-style: none;
+  }
+
+  .netbanking-list li {
+    width: 33.333%;
+    min-width: 140px;
+    position: relative;
+    padding: 0 0 0px;
+  }
+
+  .neft-bank-option {
+    width: 100%;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 8px;
+    border: 1px solid #dfdfdf;
+    border-radius: 4px;
+    background: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .neft-bank-option:hover,
+  .neft-bank-option.is-selected {
+    border-color: #0b69ff;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .bank-logo {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bank-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .bank-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: #101010;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .banking-list-after {
+    display: none;
+  }
+
+  .netbanking-select {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .select-banks {
+    min-height: 46px;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 12px;
+    border: 1px solid #dfdfdf;
+    border-radius: 4px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .select-banks.has-error {
+    border-color: #d93025;
+  }
+
+  .selected-bank-icon {
+    width: 22px;
+    height: 22px;
+    display: block !important;
+    object-fit: contain;
+    flex: 0 0 22px;
+  }
+
+  .selected-bank-icon-placeholder {
+    border-radius: 4px;
+    background: #eef5fe;
+    position: relative;
+  }
+
+  .selected-bank-icon-placeholder::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: #b9c8dc;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .selected-bank-name {
+    flex: 1;
+    color: #707070;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .select-banks .selected-bank-icon + .selected-bank-name {
+    color: #101010;
+  }
+
+  .select-banks-arrow {
+    color: #707070;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .error-text {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #d93025;
+    visibility: hidden;
+  }
+
+  .error-text.is-visible {
+    visibility: visible;
+  }
+
+  .main-footer {
+    margin-top: 18px;
+  }
+
+  .amount {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .amount-label {
+    font-size: 12px;
+    color: #6c7a90;
+  }
+
+  .amount-value {
+    font-size: 18px;
+    color: #101010;
+  }
+
+  .btn.btn-fill {
+    min-width: 140px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 4px;
+    background: #0b69ff;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sr-only {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+.neft-banks-modal {
+  width: 100%;
+  max-width: 100%;
+}
+
+.neft-banks-modal__search {
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.neft-banks-modal__search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #707070;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.neft-banks-modal__search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 38px;
+  border: 1px solid #dfdfdf;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  color: #101010;
+  outline: none;
+}
+
+.neft-banks-modal__search input:focus {
+  border-color: #0b69ff;
+}
+
+.neft-banks-modal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+}
+
+.neft-banks-modal__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #dfdfdf;
+  border-radius: 4px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.neft-banks-modal__item.is-selected {
+  border-color: #0b69ff;
+  background: #f5f9ff;
+}
+
+.neft-banks-modal__item-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+}
+
+.neft-banks-modal__item-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.neft-banks-modal__item-name {
+  font-size: 14px;
+  color: #101010;
+}
+
+.neft-banks-modal__empty {
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #707070;
+}
+
+.neft-data-details {
+  h4 {
+    margin-bottom: 5px;
+    padding-top: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+}
+
+.neft-bank-detail {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.bank-info-pay {
+  width: 100%;
+  display: flex;
+  background: #eef5fe;
+  border-bottom: 2px solid #ffffff;
+
+  strong,
+  span {
+    padding: 8px 10px;
+    font-weight: 400;
+    background: #eef5fe;
+  }
+
+  strong {
+    max-width: 121px;
+    flex: 0 0 121px;
+    position: relative;
+    border-right: 2px solid #ffffff;
+  }
+}
+
+.benficiary-details-list {
+  padding: 12px 0;
+  border-bottom: 1px solid #dfdfdf;
+  font-size: 14px;
+  color: #101010;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #707070;
+  }
+}
+
+.pay-note {
+  padding-top: 6px;
+  border-top: 1px solid #dfdfdf;
+
+  p {
+    margin-bottom: 5px;
+    font-size: 12px;
+    line-height: 17px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .neft-rtgs-sec {
+    .main-header,
+    .main-footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .netbanking-list li {
+      width: 50%;
+      min-width: auto;
+    }
+
+    .btn.btn-fill {
+      width: 100%;
+    }
+  }
+
+  .neft-banks-modal__list {
+    max-height: 50vh;
+  }
+}

@@ -1,0 +1,49 @@
+@use "../../styles/shared/mixins" as *;
+.bank-modal {
+    z-index: 111;
+    .modal-body {
+        margin-bottom: 20px;
+        height: auto;
+        @include lg {
+            height: 100%;
+        }
+    }
+    .search-box {
+        width: 100%;
+    }
+    .bank-list {
+        margin-top: 10px;
+        max-height: 368px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: #fff;
+        padding-top: 0px;
+        .bank-item {
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            border-bottom: 1px solid #dcdfe4;
+
+            img {
+                width: 22px;
+                display: block;
+                margin-right: 8px;
+            }
+
+            &:hover {
+                background: #f9f9f9;
+            }
+            &:last-child {
+                border-bottom-color: transparent;
+            }
+        }
+        @include md {
+            max-height: none;
+        }
+    }
+}

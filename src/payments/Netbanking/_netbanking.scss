@@ -1,0 +1,296 @@
+@use "../../styles/shared/mixins" as *;
+.netbanking-sec {
+    .netbanking-content {
+        padding-left: 5px;
+        padding-right: 5px;
+        // min-height: 414px;
+        .netbanking-list {
+            border-right: none;
+            border-bottom: none;
+            padding: 1px;
+            ul {
+                padding: 0;
+                margin: -0.5px;
+                list-style: none;
+                font-size: 0;
+                li {
+                    list-style: none;
+                    // width: 120px;
+                    width: 33.33%;
+                    height: 84px;
+                    background-color: #ffffff;
+                    text-align: center;
+                    position: relative;
+                    border: 1px solid #dcdfe4;
+                    cursor: pointer;
+                    margin: -0.5px;
+                    display: inline-block;
+                    z-index: 1;
+                    overflow: hidden;
+                    .banking-list-after {
+                        position: absolute;
+                        bottom: -1px;
+                        left: 0;
+                        width: 100%;
+                        height: 0;
+                        transition-delay: 0.2s;
+                        z-index: 1;
+                        opacity: 1;
+                    }
+                    &:hover,
+                    &.selected {
+                        z-index: 2;
+                        border-color: var(--brand-color);
+                        .banking-list-after {
+                            height: 3px;
+                            background-color: var(--brand-color);
+                        }
+                    }
+                    a {
+                        display: block;
+                        text-align: center;
+                        width: 100%;
+                        height: 100%;
+                        padding: 12px 10px;
+                        color: #101010;
+                        text-decoration: none;
+                        background-repeat: no-repeat;
+                        background-position: center 12px;
+                        .bank-logo {
+                            width: 100%;
+                            height: 40px;
+                            display: block;
+                            background-repeat: no-repeat;
+                        }
+                        .bank-text {
+                            display: block;
+                            font-size: 12px;
+                            text-align: center;
+                            text-transform: capitalize;
+                            color: #101010;
+                            margin-top: 7px;
+                            :before {
+                                font-size: 12px;
+                                text-align: center;
+                                text-transform: capitalize;
+                                color: #101010;
+                            }
+                        }
+                    }
+                    &:first-child {
+                        border-top-left-radius: 6px;
+                    }
+                    &:nth-child(3) {
+                        border-top-right-radius: 6px;
+                    }
+                    &:nth-child(4) {
+                        border-bottom-left-radius: 6px;
+                    }
+                    &:last-child {
+                        border-bottom-right-radius: 6px;
+                    }
+                }
+            }
+        }
+        .netbanking-select {
+            margin-top: 20px;
+        }
+        .netbanking-checkbox-main {
+            margin-top: 20px;
+            padding-bottom: 10px;
+        }
+    }
+}
+
+// Banks Logo
+.ICICIBank-logo,
+.ICICIBankCorporate-logo,
+.ICICI {
+    background-image: url(../../styles/svg/netbanking/ICICI.svg);
+    background-position: top center;
+    background-size: 32px 34px;
+}
+.HDFCBank-logo,
+.HDFCBankCorporateAccounts-logo,
+.HDFC {
+    background-image: url(../../styles/svg/netbanking/HDFC.svg);
+    background-position: top center;
+    background-size: 27px 35px;
+}
+.Citibank-logo,
+.Citibank {
+    background-image: url(../../styles/svg/netbanking/Citi.svg);
+    background-position: top center;
+    background-size: 46px 30px;
+}
+.AxisBank-logo,
+.AxisBankCorporate-logo,
+.Axis {
+    background-image: url(../../styles/svg/netbanking/Axis.svg);
+    background-position: top center;
+    background-size: 35px 30px;
+}
+.StateBankofIndia-logo,
+.State {
+    background-image: url(../../styles/svg/netbanking/SBI.svg);
+    background-position: top center;
+    background-size: 33px 33px;
+}
+.KotakMahindraBank-logo,
+.Kotak {
+    background-image: url(../../styles/svg/netbanking/Kotak.svg);
+    background-position: top center;
+    background-size: 36px 32px;
+}
+.BankofIndia-logo {
+    background-image: url(../../styles/svg/netbanking/BOI.svg);
+    background-position: top center;
+    background-size: 29px 35px;
+}
+.BankofBarodaRetail-logo {
+    background-image: url(../../styles/svg/netbanking/BOB.svg);
+    background-position: top center;
+    background-size: 38px 32px;
+}
+
+.PunjabNationalBank-logo {
+    background-image: url(../../styles/svg/netbanking/PNB.svg);
+    background-position: top center;
+    background-size: 32px 34px;
+}
+.CanaraBank-logo {
+    background-image: url(../../styles/svg/netbanking/Canara-Bank.svg);
+    background-position: top center;
+    background-size: 40px 32px;
+}
+.IndianBank-logo {
+    background-image: url(../../styles/svg/netbanking/indian-bank.svg);
+    background-position: top center;
+    background-size: 40px 35px;
+}
+.UnionBankofIndia-logo {
+    background-image: url(../../styles/svg/netbanking/UBI.svg);
+    background-position: top center;
+    background-size: 38px 32px;
+}
+.IDBIBank-logo {
+    background-image: url(../../styles/svg/netbanking/IDBI.svg);
+    background-position: top center;
+    background-size: 33px 32px;
+}
+.UnionBankofIndia .bank-text:before {
+    content: "UBI";
+}
+.CanaraBank .bank-text:before {
+    content: "Canara";
+}
+.BankofBarodaRetail .bank-text:before {
+    content: "BOB";
+}
+.PunjabNationalBankRetail .bank-text:before {
+    content: "PNB";
+}
+.PunjabNationalBank .bank-text:before {
+    content: "PNB";
+}
+.IndianBank .bank-text:before {
+    content: "Indian Bank";
+}
+.BankofIndia .bank-text:before {
+    content: "BOI";
+}
+.ICICIBank .bank-text:before {
+    content: "ICICI";
+}
+.ICICIBankCorporate .bank-text:before {
+    content: "ICICI Corporate";
+}
+.HDFCBank .bank-text:before {
+    content: "HDFC";
+}
+.HDFCBankCorporateAccounts .bank-text:before {
+    content: "HDFC Corporate";
+}
+.Citibank .bank-text:before {
+    content: "Citibank";
+}
+.AxisBank .bank-text:before {
+    content: "Axis";
+}
+.AxisBankCorporate .bank-text:before {
+    content: "Axis Corporate";
+}
+.StateBankofIndia .bank-text:before {
+    content: "SBI";
+}
+.KotakMahindraBank .bank-text:before {
+    content: "Kotak";
+}
+.IDBIBank .bank-text:before {
+    content: "IDBI";
+}
+.ICICIBank-logo .bank-text:before {
+    content: "ICICI";
+}
+.HDFCBank-logo .bank-text:before {
+    content: "HDFC";
+}
+.Citibank-logo .bank-text:before {
+    content: "Citibank";
+}
+.Boi-logo .bank-text:before {
+    content: "BOI";
+}
+.AxisBank-logo .bank-text:before {
+    content: "Axis";
+}
+.StateBankofIndia-logo .bank-text:before {
+    content: "SBI";
+}
+.KotakMahindraBank-logo .bank-text:before {
+    content: "Kotak";
+}
+.BankOfbaroda-logo .bank-text:before {
+    content: "BOB";
+}
+.PunjabNationalBank-logo .bank-text:before {
+    content: "PNB";
+}
+.Canara-logo .bank-text:before {
+    content: "Canara";
+}
+.IDBI-logo .bank-text:before {
+    content: "IDBI";
+}
+.IndianBank-logo .bank-text:before {
+    content: "IDBI";
+}
+.UnionBankofIndia .bank-text:before {
+    content: "UBI";
+}
+.RING-logo .bank-text:before {
+    content: "RING";
+}
+.TVS-logo .bank-text:before {
+    content: "TVS";
+}
+.CASHE-logo .bank-text:before {
+    content: "CASHE";
+}
+.netbanking-select {
+    position: relative;
+    .form-select {
+        width: 100%;
+    }
+    .select-banks {
+        gap: 0;
+        img {
+            display: none;
+            width: 20px;
+            margin-right: 8px;
+        }
+        .selected-bank-name {
+            font-size: 13px;
+        }
+    }
+}

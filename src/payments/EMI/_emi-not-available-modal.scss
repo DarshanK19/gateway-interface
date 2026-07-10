@@ -1,0 +1,33 @@
+.emi-not-available-modal {
+    .modal-content {
+        .modal-header {
+            background-color: transparent;
+            margin-bottom: 0;
+        }
+        .modal-body {
+            .emi-not-available-main {
+                padding: 0 20px 26px;
+                text-align: center;
+                span {
+                    display: block;
+                }
+                .na-description {
+                    margin: auto;
+                    margin-top: 13px;
+                    font-weight: 600;
+                    color: #f92c2c;
+                    line-height: 22px;
+                    max-width: 265px;
+                    font-size: 16px;
+                }
+                .select-another-plan-btn {
+                    margin-top: 25px;
+                    min-width: 195px;
+                    font-size: 15px;
+                    font-weight: 600;
+                    min-height: 40px;
+                }
+            }
+        }
+    }
+}

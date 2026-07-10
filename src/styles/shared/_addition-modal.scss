@@ -1,0 +1,17 @@
+@use 'mixins' as *;
+.addition-info-modal {
+    .addition-info-parm {
+        p {
+            font-size: 12px;
+            line-height: 20px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dcdfe4;
+        }
+        & :last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+    }
+}

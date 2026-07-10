@@ -1,0 +1,31 @@
+# Robots.txt for payment gateway checkout application
+# Allow search engines to crawl all public pages
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /*.env
+Disallow: /.git/
+
+# Allow Google Bot
+User-agent: Googlebot
+Allow: /
+
+# Allow Bing Bot
+User-agent: Bingbot
+Allow: /
+
+# Specific rules for other search engines
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Crawl delay (in seconds)
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://example.com/sitemap.xml

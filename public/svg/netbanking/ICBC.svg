@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #cb0202;
+        fill-rule: evenodd;
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" width="24" height="24"/>
+    </clipPath>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g class="cls-3">
+      <path class="cls-2" d="M12.49,16.61v1.84h5.98v-5.53h-3.68v-1.85h3.68v-5.53h-5.98v1.84h4.14v1.85h-3.69v5.53h3.69v1.85h-4.14ZM1.86,12C1.86,6.4,6.4,1.85,12,1.85s10.14,4.55,10.14,10.15-4.54,10.14-10.14,10.14S1.86,17.6,1.86,12ZM0,12C0,5.37,5.37,0,12,0s12,5.37,12,12-5.37,12-12,12S0,18.63,0,12ZM11.56,7.38v-1.85h-5.99v5.54h3.67v1.84h-3.67v5.54h5.99v-1.85h-4.15v-1.84h3.69v-5.54h-3.69v-1.84"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,724 @@
+.main-template.upi-sec {
+  .main-body {
+    .inner {
+      .upi-content {
+        .upi-qr-code-sec {
+          position: relative;
+          width: 100%;
+        }
+
+        .pay-with-upi-m {
+          display: none;
+
+          .pay-upi-list-m {
+            margin-top: 15px;
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-left: -5px;
+            margin-right: -5px;
+          }
+
+          .upi-app-list {
+            display: flex;
+            flex: 0 0 50%;
+            max-width: 50%;
+            margin-bottom: 10px;
+            padding: 0 6px;
+            box-sizing: border-box;
+          }
+
+          .upi-app-list-group {
+            display: flex;
+            width: 100%;
+            border: 1px solid #dcdfe4;
+            padding: 5px 10px;
+            align-items: center;
+            background: #fff;
+            text-align: left;
+            border-radius: 0;
+          }
+
+          .upi-icon-m,
+          .otherupi-icon-m {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            position: relative;
+            margin-right: 10px;
+            flex: 0 0 35px;
+          }
+
+          .upi-icon-m img,
+          .otherupi-icon-m img {
+            max-width: 100%;
+            max-height: 100%;
+            margin: auto;
+            display: block;
+          }
+
+          .cred-icon-m img {
+            max-width: 80%;
+            margin-top: 3px;
+          }
+
+          .upi-title {
+            display: block;
+            font-size: 13px;
+            line-height: 16px;
+            font-weight: 600;
+            color: #191919;
+            text-align: left;
+          }
+        }
+
+        .pay-upi-container {
+          position: relative;
+          z-index: 3;
+
+          .pay-with-text {
+            position: relative;
+            font-size: 14px;
+            color: #101010;
+            font-weight: 600;
+          }
+
+          .pay-upi-qr {
+            margin-top: 11px;
+            border: 1px solid #c6c5c6;
+            padding: 12px;
+            border-radius: 4px;
+            display: flex;
+            align-content: space-between;
+            background: #fff;
+            gap: 14px;
+          }
+
+          .upi-qr-code {
+            min-width: 137px;
+            min-height: 137px;
+            position: relative;
+            flex: 0 0 137px;
+            border-radius: 2px;
+            overflow: hidden;
+            background: #fff;
+          }
+
+          .upi-qr-code img {
+            width: 100%;
+            display: block;
+          }
+
+          .generate-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.8);
+            text-align: center;
+          }
+
+          .generate-btn {
+            padding: 8px 10px;
+            font-size: 12px;
+            color: #fff;
+            border-radius: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            margin: auto;
+            width: 108px;
+            height: 28px;
+            transform: translateY(-50%);
+            background: var(--brand-color, #0b68ff);
+            text-decoration: none;
+            border: 0;
+          }
+
+          .upi-qr-desc {
+            padding-left: 0;
+            flex: 1 1 auto;
+          }
+
+          .scan-pay-desic {
+            color: #2f2e2f;
+          }
+
+          .scan-pay-desic strong {
+            font-size: 14px;
+            font-weight: 600;
+            display: block;
+            padding-bottom: 3px;
+          }
+
+          .scan-pay-desic span {
+            font-size: 11px;
+            display: block;
+            line-height: 15px;
+          }
+
+          .pay-upi-list {
+            margin-top: 9px;
+          }
+
+          .pay-upi-list img {
+            margin-right: 7px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: 5px;
+          }
+
+          .pay-upi-list .gpay-icon,
+          .pay-upi-list .phonepay-icon,
+          .pay-upi-list .upi-icon,
+          .pay-upi-list .amazonpay-icon {
+            width: 28px;
+          }
+
+          .pay-upi-list .paytm-icon {
+            width: 44px;
+          }
+
+          .qr-count-show {
+            display: none;
+          }
+
+          .qr-count-show.is-visible {
+            display: block;
+          }
+
+          .upi-qr-desc p {
+            font-size: 11px;
+            color: #787878;
+            text-align: left;
+            margin: 2px 0 0;
+          }
+
+          .upi-qr-desc p span {
+            font-size: 11px;
+            font-weight: 600;
+            color: #000;
+          }
+
+          .cancel-qr {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+            display: inline-block;
+            text-decoration: none;
+            color: var(--brand-color, #0b68ff);
+            background: transparent;
+            border: 0;
+            padding: 0;
+          }
+        }
+
+        .or-heading {
+          margin-top: 20px;
+          margin-bottom: 20px;
+          position: relative;
+          text-align: center;
+        }
+
+        .or-heading h5 {
+          width: 28px;
+          height: 28px;
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: uppercase;
+          text-align: center;
+          background: #fff;
+          padding: 8px 0;
+          z-index: 1;
+          position: relative;
+          display: inline-block;
+          border-radius: 50%;
+          border: 1px solid #c6c5c6;
+          line-height: 12px;
+          margin: 0;
+        }
+
+        .or-heading .or-line {
+          display: block;
+          position: absolute;
+          top: 14px;
+          width: 100%;
+          height: 1px;
+          background: #dcdfe4;
+        }
+
+        .pay-through-upi-id {
+          margin-top: 14px;
+          padding: 0 5px;
+        }
+
+        .upi-top-data {
+          position: relative;
+          width: 100%;
+          display: flex;
+          margin-bottom: 11px;
+        }
+
+        .upi-top-data span {
+          font-size: 14px;
+          color: #101010;
+          font-weight: 600;
+        }
+
+        .upi-info-trigger {
+          margin-left: 5px;
+          align-self: center;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: transparent;
+          border: 0;
+          padding: 0;
+          color: #101010;
+          opacity: 0.8;
+          cursor: pointer;
+        }
+
+        .upi-info-trigger svg {
+          width: 14px;
+          height: 14px;
+        }
+
+        .upi-input .form-group {
+          position: relative;
+          padding: 7px 15px;
+          height: 40px;
+          margin-bottom: 3px;
+          border: 1px solid #dcdfe4;
+          border-radius: 4px;
+          background: #fff;
+          box-sizing: border-box;
+        }
+
+        .upi-input .form-control {
+          height: 25px;
+          margin-top: 0;
+          border: 0;
+          padding: 0;
+          width: 100%;
+          background: transparent;
+          box-shadow: none;
+        }
+
+        .upi-input .form-control:focus {
+          outline: none;
+          box-shadow: none;
+        }
+
+        .verified-action {
+          position: absolute;
+          right: 0;
+          top: 0;
+          padding: 13px 12px;
+          height: 40px;
+          align-items: center;
+          opacity: 1;
+          background-color: transparent;
+          border: none;
+          cursor: pointer;
+          outline: none;
+          font-size: 12px;
+          text-transform: uppercase;
+          font-weight: 600;
+          display: none;
+        }
+
+        .verified-action.is-visible {
+          display: flex;
+        }
+
+        .verified-action .verified {
+          display: inline-flex;
+          margin-right: 4px;
+        }
+
+        .verified-action .verified img {
+          width: 13px;
+        }
+
+        .verified-label {
+          cursor: pointer;
+          margin-top: 0;
+          color: #05c185;
+          background: transparent;
+          border: 0;
+          padding: 0;
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: uppercase;
+        }
+
+        .upi-label {
+          display: block;
+          font-size: 12px;
+          color: #05c185;
+          margin-top: 10px;
+        }
+
+        .upi-label.verified {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .upi-label.verified img {
+          width: 13px;
+        }
+      }
+    }
+  }
+
+  .disabled-data {
+    opacity: 0.3;
+    position: relative;
+    pointer-events: none;
+  }
+}
+
+.overlay.message-overlay {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background: rgba(0, 0, 0, 0.45) !important;
+  z-index: 1000;
+}
+
+.overlay.message-overlay.zindex-big {
+  z-index: 1001;
+}
+
+.upi-details-modal {
+  .upi-details-sec {
+    .container {
+      padding: 0;
+    }
+  }
+
+  .make-upi-payment-bg {
+    background: #f6f9ff;
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .make-upi-payment-bg p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: #101010;
+  }
+
+  .upi-artwork {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .upi-artwork svg {
+    width: 100%;
+    max-width: 228px;
+    height: auto;
+    display: block;
+  }
+}
+
+.popup.upi-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1002;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+
+  .popup-content {
+    width: 100%;
+    max-width: 376px;
+  }
+
+  .popup-information.upi-popup-information {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .upi-logos img {
+    max-width: 132px;
+    height: auto;
+    display: block;
+    margin: 0 auto 16px;
+  }
+
+  .upi-pay-main {
+    margin-bottom: 18px;
+  }
+
+  .upi-pay-info {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    color: #101010;
+  }
+
+  .upi-pay-info strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 18px;
+    line-height: 24px;
+    color: #000000;
+  }
+
+  .payto-amount {
+    margin-top: 12px;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  .payment-payment-text {
+    font-size: 14px;
+    line-height: 21px;
+    color: #101010;
+  }
+
+  .loader-icons {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .anloader {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid #d9e4ff;
+    border-top-color: var(--brand-color, #0b68ff);
+    animation: genLoader 1s linear infinite;
+  }
+
+  .timer-count {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .upi-small-text {
+    margin: 18px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: #5c5c5c;
+  }
+
+  .upi-powerd-by {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .powerdby-upi {
+    font-size: 12px;
+    color: #5c5c5c;
+  }
+
+  .powereby-upi-img {
+    height: 16px;
+    width: auto;
+    display: block;
+  }
+
+  .cancel-upi {
+    margin-top: 18px;
+    min-width: 180px;
+  }
+}
+
+.dialog-popup {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1002;
+  padding: 16px;
+  background: transparent !important;
+
+  .qr-code-popup {
+    z-index: 5;
+    max-width: 376px;
+    width: 100%;
+    min-height: 208px;
+    padding: 17px;
+    background: #ffffff;
+    text-align: center;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .qr-code-popup h5 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 12px;
+    line-height: 20px;
+    color: #000000;
+  }
+
+  .qr-code-popup p {
+    font-size: 14px;
+    color: #000000;
+    margin-top: 12px;
+    line-height: 18px;
+  }
+
+  .qr-code-expired {
+    display: none;
+    margin-top: 8px;
+  }
+
+  .qr-code-expired.is-visible {
+    display: block;
+  }
+
+  .qr-popup-container {
+    margin-top: 20px;
+    display: flex;
+    padding-left: 6px;
+    padding-right: 6px;
+    justify-content: center;
+  }
+
+  .qr-btn-row {
+    margin-left: -6px;
+    margin-right: -6px;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .qr-btn-col {
+    width: 50%;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .qr-popup-container button,
+  .qr-popup-container a {
+    font-size: 15px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 0 5px;
+    height: 37px;
+    line-height: 37px;
+    display: inline-flex;
+    width: 100%;
+    text-decoration: none;
+    font-weight: normal;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .close-qr-link {
+    background: #e3e3e3;
+    color: #000000;
+    border: 0;
+  }
+}
+
+.generate-btn {
+  .pretext {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preload {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    column-gap: 5px;
+
+    .gen-loader {
+      border: 2px solid #fff;
+      border-radius: 50%;
+      border-top: 2px solid var(--brand-color, #0b68ff);
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      animation: genLoader 1s linear infinite;
+    }
+  }
+}
+
+@keyframes genLoader {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .dialog-popup {
+    .qr-code-popup {
+      max-width: 90%;
+    }
+  }
+
+  .main-template.upi-sec {
+    .main-body {
+      .inner {
+        .upi-content {
+          .pay-upi-container {
+            .pay-with-text {
+              display: none !important;
+            }
+
+            .pay-upi-qr {
+              display: none !important;
+            }
+          }
+
+          .pay-with-upi-m {
+            display: flex !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) {
+  .main-template.upi-sec {
+    .main-body {
+      .inner {
+        .upi-content {
+          .pay-with-upi-m {
+            display: none !important;
+          }
+
+          .pay-upi-container {
+            .pay-with-text {
+              display: block !important;
+            }
+
+            .pay-upi-qr {
+              display: flex !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}

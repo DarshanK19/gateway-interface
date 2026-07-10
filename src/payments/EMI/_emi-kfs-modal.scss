@@ -1,0 +1,32 @@
+@use "../../styles/shared/mixins" as *;
+.kfs-modal {
+    .download-kfs-details {
+        text-align: center;
+        p {
+            margin-top: 0px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 20px;
+        }
+        button,
+        a {
+            font-weight: 500;
+            padding: 10px 15px;
+        }
+    }
+    .agree-data {
+        margin-top: 30px;
+        .checkbox {
+            label {
+                font-size: 12px;
+                line-height: 14px;
+                margin-bottom: 12px;
+                display: inline-block;
+            }
+        }
+    }
+    .kfs-btn {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}

@@ -1,0 +1,205 @@
+@use "../../styles/shared/mixins" as *;
+
+.available-offer {
+  .offers-panel {
+    display: flex;
+    justify-content: space-between;
+
+    .offers-btn {
+      font-size: 13px;
+      padding: 12px 6px;
+      text-transform: none;
+      position: relative;
+      height: 40px;
+      border-radius: 22px;
+      align-items: center;
+      display: flex;
+      cursor: pointer;
+      font-weight: 500;
+      overflow: hidden;
+      border: none;
+
+      .add-card-btn-bg {
+        opacity: 0.08;
+      }
+
+      &.offer-panel-discount {
+        max-width: 306px;
+        flex: 0 0 306px;
+
+        &.promo-bg-active {
+          background-color: rgba(17, 182, 26, 0.15);
+          border: 1px solid rgb(17, 182, 126);
+
+          .btn-text {
+            color: rgb(74, 81, 93);
+          }
+
+          .add-card-btn-bg {
+            display: none;
+          }
+
+          .offer-badge {
+            margin-left: auto;
+          }
+
+          .badge-check {
+            display: block;
+            position: relative;
+          }
+        }
+
+        @include md {
+          max-width: 70%;
+          flex: 0 0 70%;
+        }
+
+        @include xs {
+          max-width: 60%;
+          flex: 0 0 60%;
+        }
+      }
+
+      .badge-check {
+        display: none;
+      }
+
+      &.offer-view-all {
+        display: inline-flex;
+        padding-right: 1px;
+        margin-left: 16px;
+        border-color: var(--brand-color);
+
+        @include md {
+          max-width: 120px;
+          flex: 0 0 120px;
+        }
+
+        @include xs {
+          max-width: 110px;
+          flex: 0 0 110px;
+          margin-left: 10px;
+        }
+      }
+
+      .offers-btn-border-add {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        border: 1px solid #000;
+        border-color: var(--brand-color);
+        border-radius: 35px;
+        opacity: 0.4;
+      }
+
+      .offer-view-all-btn {
+        justify-content: center;
+        align-items: center;
+        font-size: 12px;
+        padding: 1px 6px;
+        background-color: #ffffff;
+        display: flex;
+        width: 70px;
+        height: 38px;
+        border-radius: 35px;
+        z-index: 2;
+        margin-left: 8px;
+      }
+    }
+
+    .btn-text {
+      max-width: 200px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12px;
+
+      @include md {
+        max-width: 160px;
+      }
+
+      @include xs {
+        max-width: 100px;
+      }
+    }
+
+    @include xs {
+      // margin-left: var(--lr-space);
+      // margin-right: var(--lr-space);
+    }
+  }
+}
+
+.offer-remove-modal {
+  .modal-content {
+    .modal-header {
+      align-items: center;
+      display: flex;
+      padding-top: 5px;
+      padding-bottom: 5px;
+      height: 57px;
+      margin-bottom: 0;
+
+      .offer-panel-title {
+        display: inline-flex;
+        align-items: center;
+
+        .btn-icon {
+          width: 30px;
+          height: 30px;
+          position: relative;
+          z-index: 1;
+          padding: 5px 6px;
+          border-radius: 50%;
+          background-color: rgb(255, 255, 255);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          img.hdfc-icon {
+            width: 15px;
+            height: 15px;
+          }
+        }
+
+        .btn-text {
+          margin-left: 10px;
+        }
+      }
+    }
+
+    .modal-body {
+      height: auto;
+      padding: 20px 0;
+      margin-bottom: 0;
+
+      .coupon-data-title {
+        margin-bottom: 0;
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+
+      .coupon-data {
+        margin-top: 0;
+      }
+    }
+
+    .modal-footer {
+      padding-top: 0;
+
+      .remove-btn-group {
+        text-align: center;
+        padding-bottom: 10px;
+        justify-content: center;
+
+        .btn {
+          min-height: 46px;
+          min-width: 150px;
+          padding: 6px 15px;
+        }
+      }
+    }
+  }
+}

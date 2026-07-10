@@ -1,0 +1,72 @@
+.confirmation-popup {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    max-width: 376px;
+    height: 208px;
+    padding: 17px;
+    background: #ffffff;
+    text-align: center;
+    border-radius: 4px;
+}
+.dialog-popup.active .confirmation-popup {
+    display: block;
+}
+.confirmation-popup h5 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 12px;
+    line-height: 20px;
+    color: #000000;
+}
+.confirmation-popup p {
+    font-size: 14px;
+    color: #000000;
+    margin-top: 12px;
+    line-height: 18px;
+}
+.confirmation-popup-container {
+    margin-top: 30px;
+    display: flex;
+    padding-left: 6px;
+    padding-right: 6px;
+    justify-content: center;
+}
+.confirmation-popup-container button {
+    font-size: 15px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 0 5px;
+    height: 35px;
+    line-height: 35px;
+    display: block;
+    width: 100%;
+    opacity: 1;
+    border: none;
+    cursor: pointer;
+}
+.close-confirmation-link {
+    background: #e3e3e3;
+    color: #000000;
+}
+.confirmation-popup-container .confirmation-btn-row {
+    margin-left: -6px;
+    margin-right: -6px;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+.confirmation-popup-container .confirmation-btn-col {
+    width: 50%;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+.confirmation-payment {
+    max-width: 300px;
+    margin: auto;
+}

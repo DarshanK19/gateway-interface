@@ -1,0 +1,68 @@
+@use "mixins" as *;
+.save-card-international-modal {
+    .modal-content {
+        .modal-header {
+            margin-bottom: 0;
+            border: none;
+        }
+    }
+
+    .ddc-data {
+        margin-top: 35px;
+        .ddc-data-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .ddc-info {
+            background: #f5f5f5;
+            padding: 15px 15px;
+            border-radius: 4px;
+            margin-top: 13px;
+        }
+        .rate-fees {
+            font-size: 12px;
+            color: #303843;
+            margin-top: 18px;
+            small {
+                font-size: 11px;
+            }
+        }
+    }
+    .save-ccv {
+        position: relative;
+        .save-cvv-input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #dcdfe4;
+            border-top-color: transparent;
+            padding: 14px 18px 14px 10px;
+            border-radius: 0 0 6px 6px;
+            height: auto;
+            font-family: "ccavenues";
+            color: #101010;
+        }
+        label {
+            font-size: 13px;
+            color: #101010;
+            font-weight: normal;
+            position: absolute;
+            pointer-events: none;
+            left: 10px;
+            transition: 0.2s ease all;
+            -moz-transition: 0.2s ease all;
+            -webkit-transition: 0.2s ease all;
+            top: 16px;
+        }
+    }
+    .save-cvv-input:focus + label,
+    .save-card-box .labelup > label {
+        opacity: 0;
+    }
+    .cards-list {
+        margin-top: 20px;
+        .save-card-data {
+            border-radius: 6px 6px 0 0;
+        }
+    }
+}

@@ -1,0 +1,418 @@
+@use "../../styles/shared/mixins" as *;
+@use "3ds-loader" as *;
+.card-sec {
+    .sub-title {
+        font-size: 14px;
+        padding: 0 20px 10px;
+        font-weight: 600;
+    }
+}
+.save-card-content {
+    .card-details-list {
+        padding-top: 8px;
+        .save-card-box {
+            position: relative;
+            // margin-bottom: 15px;
+            &.first-child {
+                .save-card-data {
+                    border-radius: 6px 6px 0 0;
+                }
+            }
+            &.last-child {
+                .save-card-data {
+                    border-radius: 0 0 6px 6px;
+                }
+            }
+        }
+    }
+}
+
+.save-card-data {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid transparent;
+    border-color: #dcdfe4;
+    background: #fff;
+    /* border-radius: 6px; */
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    margin: -1px 0;
+    padding: 14px 12px;
+    text-align: left;
+    font: inherit;
+
+    .save-card-info {
+        display: flex;
+        align-items: center;
+        .save-card-number {
+            font-size: 13px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            .card-bank-icon {
+                width: 20px;
+                height: 20px;
+                display: inline-flex;
+                align-items: center;
+                margin-right: 10px;
+                img {
+                    max-width: 100%;
+                }
+            }
+            .space-number {
+                display: inline-block;
+                width: 8px;
+            }
+            .dot {
+                list-style: none;
+                display: inline-block;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                margin: 0 2px;
+                background-color: #101010;
+                &:last-child {
+                    margin-right: 6px;
+                }
+                &.primary-bg {
+                    background-color: var(--brand-color);
+                }
+            }
+        }
+        .save-card-logo {
+            margin-left: auto;
+            margin-top: -2px;
+            margin-right: 16px;
+            &.master-card-l {
+                img {
+                    width: 27px;
+                    height: 17px;
+                    max-width: 100%;
+                }
+            }
+            &.visa-card-l {
+                img {
+                    width: 30px;
+                    height: 10px;
+                }
+            }
+        }
+        .save-delete-icon {
+            width: 10px;
+            margin-top: 0;
+            cursor: pointer;
+            svg {
+                fill: #101010;
+                fill-opacity: 0.7;
+            }
+        }
+        .card-check {
+            position: absolute;
+            right: 14px;
+            width: 16px;
+            height: 16px;
+            margin-right: 0;
+            background: url("/checkout/svg/icons/circle-uncheck.svg") no-repeat right center;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+    &:first-child {
+        margin-top: 0;
+    }
+    &.active-card, &.save-card-active {
+        border-color: var(--brand-color);
+        z-index: 2;
+        position: relative;
+        .pay-emi-card {
+            display: flex;
+        }
+        .card-check {
+            background: url("/checkout/svg/icons/circle-check-solid.svg") no-repeat right center;
+        }
+    }
+    .pay-emi-card {
+        .save-card-emi {
+            .emi-icon {
+                width: 19px;
+                background-color: transparent;
+                padding: 0;
+                border-radius: 0;
+            }
+        }
+    }
+}
+.emi-save-card-data {
+    .save-card-box {
+        position: relative;
+        margin-bottom: 12px;
+        .save-card-data {
+            .save-card-info {
+                .save-card-logo {
+                    margin-top: 0;
+                    margin-right: 30px;
+                }
+            }
+        }
+    }
+    .btn {
+        &.add-cards {
+            margin-top: 25px;
+        }
+    }
+}
+.btn {
+    &.add-cards {
+        min-height: 40px;
+        margin-top: 8px;
+        display: flex;
+        flex: 0 0 100%;
+        font-size: 13px;
+        border-style: solid;
+        padding: 12px 10px;
+        height: 44px;
+        position: relative;
+        border-radius: 6px;
+        margin-bottom: 13px;
+        justify-content: flex-start;
+        span {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            &.add-icon {
+                width: 25px;
+
+                position: relative;
+                justify-content: center;
+                align-items: center;
+                margin-right: 8px;
+                svg {
+                    width: 18px;
+                    display: block;
+                    margin-top: 1px;
+                }
+            }
+            &.save-card-icon {
+                width: 24px;
+                height: 21px;
+                margin-right: 8px;
+            }
+            &.save-card-title {
+                font-weight: 400;
+            }
+            &.arrow-right {
+                margin-left: auto;
+                margin-right: 5px;
+                .arrow-svg {
+                    stroke: var(--brand-color);
+                }
+            }
+        }
+        .card-btn-bg {
+            background-color: var(--brand-color);
+            opacity: 0.05;
+            display: block;
+        }
+    }
+    &.add-new-cards {
+        margin-top: 18px;
+    }
+    &.add-card-outline {
+        border-width: 1px;
+        border-style: dashed;
+        border-color: rgba(0, 10, 26, 40%);
+    }
+}
+.info-bg,
+.info-border,
+.btn-light-bg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0.05;
+}
+.info-border {
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
+    z-index: 0;
+    opacity: 0.5;
+}
+.info-bg {
+    background: var(--brand-color);
+}
+.card-list,
+.card_icon {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 15px;
+    width: 38px;
+    height: 50px;
+    z-index: 1;
+    background-image: url(/checkout/svg/cards/credit-card.svg);
+    background-size: 40px 27px;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+.elem-cvv .cvv_icon {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 15px;
+    width: 38px;
+    height: 50px;
+    z-index: 1;
+    background-image: url(/checkout/svg/cards/cvv.svg);
+    background-size: 36px 24px;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+.card .card_icon.visa,
+.card-list.visa {
+    background-image: url(/checkout/svg/cards/visa.svg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 33px 11px;
+}
+.card .card_icon.amex,
+.card-list.amex {
+    background-image: url(/checkout/svg/cards/AMEX.svg);
+    background-repeat: no-repeat;
+    background-position: center 14px;
+}
+.card .card_icon.diners,
+.card-list.diners {
+    background-image: url(/checkout/svg/cards/diners.svg);
+    background-repeat: no-repeat;
+    background-position: center 17px;
+}
+.card .card_icon.mastercard,
+.card-list.mastercard {
+    top: 8px;
+    background-image: url(/checkout/svg/cards/mastercard.svg);
+    background-repeat: no-repeat;
+    background-position: center 5px;
+    background-size: 34px 21px;
+}
+.card .card_icon.rupay,
+.card-list.rupay {
+    width: 56px;
+    background-image: url(/checkout/svg/cards/rupay.svg);
+    background-repeat: no-repeat;
+    background-position: center 15px;
+}
+.card .card_icon.mswipe {
+    width: 56px;
+    background-image: url(/checkout/svg/cards/mswipe.svg);
+    background-repeat: no-repeat;
+    background-position: center 15px;
+}
+.pay-emi-card {
+    width: 100%;
+    border-top: 1px solid transparent;
+    padding: 7px 12px;
+    margin-top: 12px;
+    margin-bottom: 0;
+    display: none;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    .save-card-emi {
+        font-size: 13px;
+        width: 100%;
+        position: relative;
+        font-weight: 600;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        span {
+            display: inline-block;
+            vertical-align: middle;
+            font-weight: 400;
+        }
+        .emi-icon {
+            width: 32px;
+            height: 32px;
+            position: relative;
+            z-index: 1;
+            padding: 5px 6px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            display: flex;
+            img {
+                max-width: 100%;
+            }
+        }
+        .arrow-right {
+            margin-left: auto;
+            margin-top: 1px;
+            margin-right: 5px;
+            .arrow-svg {
+                stroke-width: 1;
+                stroke: var(--brand-color);
+            }
+        }
+    }
+    &.card-emi-form {
+        padding: 15px;
+        overflow: hidden;
+        width: 100%;
+        border-radius: 6px;
+        border: none;
+        margin-top: 12px;
+        &.active {
+            .info-border {
+                border-radius: 6px;
+                border-color: var(--brand-color);
+            }
+        }
+    }
+    .card-btn-bg {
+        background-color: var(--brand-color);
+        opacity: 0.08;
+        display: block;
+    }
+}
+
+.highlight-data {
+    border-radius: 6px;
+    background-color: #fef7e8;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c64e13;
+    padding: 10px 16px;
+    margin-top: 9px;
+    line-height: 18px;
+    display: block; 
+    svg {
+        display: inline-block;
+        position: relative;
+        top: 2px;
+        margin-right: 5px;
+    }
+}
+
+.temporarily-down-error,
+.reward-down-error {
+    padding: 5px 0px;
+    font-size: 12px;
+    line-height: 17px;
+    color: #d13636;
+    margin-top: 7px;
+    display: block;
+}
+
+.card-top-error {
+    margin-top: 12px;
+}
+
+.card-form-content {
+    .sub-title {
+        padding-left: 0;
+    }
+}

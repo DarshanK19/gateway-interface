@@ -1,0 +1,83 @@
+@use "../../styles/shared/mixins" as *;
+.emi-main-sec.emi-plan-bank {
+    .main-body {
+        .inner {
+            height: 453px;
+            @include lg {
+                height: auto;
+            }
+        }
+    }
+}
+
+.bank-tenure {
+    margin-bottom: 20px;
+    // background: #f3f7ff;
+    border-radius: 4px;
+    padding: 12px 10px;
+    display: table;
+    width: 100%;
+    position: relative;
+    .bank-tehure-td {
+        display: table-cell;
+        padding: 0 10px;
+        font-size: 12px;
+        span,
+        strong {
+            display: block;
+        }
+        span {
+            color: #6c7076;
+        }
+        strong {
+            color: #303843;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .btn {
+            &.you-save-btn {
+                margin-left: 2px;
+                margin-right: 2px;
+                display: inline-block;
+                margin-top: -2px;
+                padding: 3px 3px;
+                border-width: 1px;
+                border-style: solid;
+                font-size: 9px;
+                border-radius: 4px;
+            }
+        }
+    }
+    .bank-tenure-bg {
+        background-color: var(--brand-color);
+        z-index: -1;
+    }
+}
+.emi-with-card-form {
+    display: none;
+}
+.emi-with-scard {
+    margin-bottom: 20px;
+    border-radius: 6px;
+    margin-top: 0;
+    border: 0;
+    &.bank-option-list {
+        .bank-option-heading {
+            padding-left: 0;
+            padding-right: 0;
+            .change-plan {
+                font-size: 12px;
+            }
+        }
+        .bank-emi-desc {
+            .change-plan {
+                font-size: 12px;
+                font-weight: normal;
+                text-decoration: none;
+            }
+        }
+    }
+    &:first-child {
+        border-top: 0;
+    }
+}

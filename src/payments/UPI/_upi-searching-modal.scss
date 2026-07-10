@@ -1,0 +1,125 @@
+@use "../../styles/shared/mixins" as *;
+.upi-searching-modal {
+    .modal-content {
+        .modal-header {
+            background-color: transparent;
+        }
+        .modal-body {
+            .upi-searching-inside {
+                height: 340px;
+                .upi-app-content {
+                    display: none;
+                    padding: 30px 0 20px;
+                    max-width: 315px;
+                    margin: auto;
+                    text-align: center;
+                    font-weight: 600;
+                    .upi-alert {
+                        background-color: #fff2d0;
+                        padding: 16px 18px 16px 12px;
+                        border-radius: 6px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 25px;
+                        color: #101010;
+                        .upi-alert-logo {
+                            /* width: 34px; */
+                            width: 53px;
+                            margin-right: 12px;
+                            margin-left: 0;
+                            img {
+                                width: 100%;
+                            }
+                        }
+                        .upi-alert-title {
+                            font-size: 16px;
+                            line-height: 20px;
+                            text-align: left;
+                        }
+                    }
+                    .upi-payment-info {
+                        font-size: 18px;
+                        strong {
+                            font-weight: bold;
+                        }
+                        .info-to-text {
+                            margin-top: 10px;
+                            font-size: 14px;
+                            line-height: 20px;
+                            display: block;
+                        }
+                    }
+                    .info-problems {
+                        display: block;
+                        margin-top: 30px;
+                    }
+                    .alt-method {
+                        margin-top: 10px;
+                        margin-bottom: 10px;
+                        display: inline-block;
+                        font-weight: 600;
+                        color: #007bff;
+                        text-decoration: none;
+                        font-size: 14px;
+                    }
+                }
+                .searching-content {
+                    display: block;
+                    .searching-title {
+                        padding-top: 0;
+                        h5 {
+                            font-size: 16px;
+                            font-weight: 600;
+                            background-color: #efefef;
+                            text-align: center;
+                            border-radius: 8px;
+                            padding: 18px 10px;
+                        }
+                    }
+                    .searching-artwork {
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        bottom: -40px;
+                        margin: auto;
+                        width: 250px;
+                        svg {
+                            margin: auto;
+                            display: block;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .circle-animation {
+        animation: fadePulse 1.5s infinite ease-in-out;
+        will-change: opacity;
+    }
+    .circle-animation-1 {
+        animation-delay: 0s;
+    }
+    .circle-animation-4 {
+        animation-delay: 0.15s;
+    }
+    .circle-animation-7 {
+        animation-delay: 0.3s;
+    }
+    .circle-animation-6 {
+        animation-delay: 0.45s;
+    }
+    .circle-animation-2 {
+        animation-delay: 0.6s;
+    }
+}
+@keyframes fadePulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}

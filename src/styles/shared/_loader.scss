@@ -1,0 +1,150 @@
+@use 'mixins' as *;
+.full-loader {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(35, 35, 35, 0.5);
+    z-index: 999;
+    position: absolute;
+    display: none;
+}
+.proccesing-loader-error {
+    bottom: -100%;
+    background: none;
+}
+
+.loader-data {
+    width: 100%;
+
+    h5 {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #101010;
+        text-align: center;
+        font-weight: normal;
+    }
+    h6 {
+        font-size: 12px;
+        margin-top: 20px;
+        padding: 0;
+        text-align: center;
+        font-weight: normal;
+        a {
+            display: inline-block;
+            margin: 0px 4px;
+        }
+    }
+}
+
+.loader-data-main {
+    background: #ffffff;
+    height: 263px;
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    text-align: center;
+    padding: 30px 43px;
+    .loader-icons {
+        margin-top: 30px;
+    }
+}
+.netbanking-loaders {
+    .loader-data-main {
+        height: 320px;
+    }
+}
+.error-data {
+    h4 {
+        font-weight: 600;
+        color: #101010;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+    h5 {
+        font-weight: normal;
+        padding-top: 20px;
+        margin-top: 0;
+        color: #101010;
+        font-size: 13px;
+        line-height: 20px;
+        margin-bottom: 15px;
+        font-weight: normal;
+    }
+    .btn {
+        width: auto;
+        padding: 10px 15px;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        margin: auto;
+        display: block;
+        border-radius: 4px;
+    }
+    a {
+        text-decoration: none;
+    }
+    p {
+        font-size: 14px;
+    }
+    .upi-app-not-found {
+        .loader-icons {
+            img {
+                display: block;
+                margin: auto;
+            }
+        }
+
+        h6 {
+            .btn {
+                display: inline-block;
+            }
+        }
+    }
+}
+.loader-icons {
+    position: relative;
+    height: 64px;
+    width: 64px;
+    margin: 20px auto;
+}
+.another-btn {
+    font-size: 13px;
+    text-align: center;
+    background: #f2f2f2;
+    border-radius: 4px;
+    padding: 11px 15px;
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    color: #101010;
+}
+
+.anloader {
+    border-radius: 50%;
+    border-width: 4px;
+    border: solid;
+    border-color: rgba(21, 114, 231, 0.25);
+    width: 64px;
+    height: 64px;
+    -webkit-animation: spin 0.9s linear infinite;
+    animation: spin 0.9s linear infinite;
+}
+.anloader {
+    border-top-color: var(--brand-color);
+}
+@-webkit-keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+    }
+}
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}

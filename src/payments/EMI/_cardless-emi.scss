@@ -1,0 +1,107 @@
+@use "../../styles/shared/mixins" as *;
+.cardless-emi {
+    .main-body {
+        .inner {
+            height: 397px;
+            @include lg {
+                height: auto;
+            }
+        }
+    }
+    .btn {
+        &.insta-cred-pay-btn {
+            display: none;
+        }
+    }
+    .cardless-plans {
+        .cardless-option-list {
+            border-width: 1px;
+            border-style: solid;
+            border-color: #e4e4e4;
+            border-top: 0;
+            transition: 0.3s all;
+            position: relative;
+            .cardless-option-heading {
+                display: flex;
+                align-items: center;
+                height: auto;
+                padding: 16px;
+                position: relative;
+                cursor: pointer;
+                background: #ffffff;
+                .cardless-logo {
+                    max-width: 19px;
+                    height: 21px;
+                    padding-top: 2px;
+                    background: #ffffff;
+                    border-radius: 50%;
+                    display: flex;
+                    flex: 0 0 19px;
+                    justify-content: center;
+                    align-items: center;
+                    img {
+                        width: 19px;
+                        height: auto;
+                    }
+                }
+                .cardless-emi-desc {
+                    padding-left: 18px;
+                    flex: auto;
+                }
+                &:after {
+                    content: "";
+                    position: absolute;
+                    right: 15px;
+                    width: 16px;
+                    height: 16px;
+                    margin-right: 0;
+                    background: url("/checkout/svg/icons/circle-uncheck.svg") no-repeat right center;
+                    top: 50%;
+                    transform: translateY(-50%);
+                }
+            }
+            .cardless-banks-tenure {
+                display: none;
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            &:first-child {
+                border-top: 1px solid #e4e4e4;
+                border-radius: 6px 6px 0 0;
+                .cardless-option-heading {
+                    border-radius: 6px 6px 0 0;
+                }
+            }
+            &:last-child {
+                border-radius: 0 0 6px 6px;
+                .cardless-option-heading {
+                    border-radius: 0 0 6px 6px;
+                }
+            }
+            &.cardless-option-active {
+                .cardless-option-heading {
+                    &:after {
+                        background: url("/checkout/svg/icons/circle-check-solid.svg") no-repeat right center;
+                    }
+                }
+            }
+        }
+    }
+}
+.action-btn {
+    display: none;
+}
+.insta-emi-bank-tenure {
+    padding-top: 10px;
+}
+.insta-cred-title {
+    padding: 10px 0;
+}
+.show-emi {
+    display: block;
+}
+.hide-emi,
+.insteademi-plan,
+.insta-emi-tenure-list {
+    display: none;
+}
