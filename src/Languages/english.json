@@ -103,7 +103,10 @@
   "address_requires_letters": "Only numbers and special characters not allowed",
   "zip_max_length": "Zip code cannot exceed 15 characters",
   "valid_zip_format": "Only letters, numbers, spaces, and hyphens are allowed.",
+  "zip_numeric_india": "Alphabets and symbols are not allowed.",
+  "zip_length_india": "Zip code must be exactly 6 digits.",
   "zip_min_length": "Zip code must be at least 2 characters.",
   "zip_invalid_hyphen": "Please enter a valid zip",
-  "deliver_to_this_address": "Deliver to this address"
+  "deliver_to_this_address": "Deliver to this address",
+  "invalid_zip_code": "Please enter a valid zip code"
 }

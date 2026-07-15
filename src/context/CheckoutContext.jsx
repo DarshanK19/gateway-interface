@@ -47,6 +47,7 @@ const createCheckoutStore = (sessionId) =>
     timer: { expiresAt: null, remaining: null },
     modal: { type: null, props: {} },
     zipCache: {},
+    invalidZipCache: {},
 
     sessionData: null,
     selectedPaymentMethod: null,
@@ -65,8 +66,14 @@ const createCheckoutStore = (sessionId) =>
           ...(data || {}),
           ...mergeTrackingFields(state.sessionData, data),
         };
+
         if (typeof window !== 'undefined') {
           window.__CHECKOUT_SESSION_DATA__ = merged;
+        }
+
+        // Ensure settingEditPopulatedData sticks if it was 'N'
+        if (state.sessionData?.settingEditPopulatedData === 'N') {
+          merged.settingEditPopulatedData = 'N';
         }
         const nextExpiresAt = state.timer.expiresAt ?? null;
         const nextStep = data?.state || state.currentStep || 'CONTACT';
@@ -114,6 +121,7 @@ const createCheckoutStore = (sessionId) =>
     setError: (error) => set({ error }),
     setActiveCardDetails: (details) => set({ activeCardDetails: details }),
     setZipCache: (zip, data) => set((state) => ({ zipCache: { ...state.zipCache, [zip]: data } })),
+    setInvalidZipCache: (zip, isInvalid) => set((state) => ({ invalidZipCache: { ...state.invalidZipCache, [zip]: isInvalid } })),
     clearError: () => set({ error: null }),
     setPaymentError: (error) => set((state) => ({
       error,
@@ -125,9 +133,15 @@ const createCheckoutStore = (sessionId) =>
     }),
     updateSession: (newData) => set((state) => {
       const trackingFields = mergeTrackingFields(state.sessionData, newData);
+      
+      const mergedSessionData = { ...state.sessionData, ...newData, ...trackingFields };
+      if (state.sessionData?.settingEditPopulatedData === 'N') {
+        mergedSessionData.settingEditPopulatedData = 'N';
+      }
+
       return {
         session: { ...state.session, ...newData, ...trackingFields },
-        sessionData: { ...state.sessionData, ...newData, ...trackingFields }
+        sessionData: mergedSessionData
       };
     }),
     updatePricing: (pricing) => set({ pricing }),
@@ -147,6 +161,7 @@ const createCheckoutStore = (sessionId) =>
         timer: { expiresAt: null, remaining: null },
         modal: { type: null, props: {} },
         zipCache: {},
+        invalidZipCache: {},
         sessionData: null,
         selectedPaymentMethod: null,
         activeCardDetails: null,

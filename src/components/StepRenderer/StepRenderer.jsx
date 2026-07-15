@@ -7,7 +7,6 @@ import Shipping from '../../steps/Shipping/Shipping';
 import PaymentSelection from '../../steps/PaymentSelection/PaymentSelection';
 import Result from '../../steps/Result/Result';
 import UPI from '../../payments/UPI/UPI';
-import BankRedirectionLoader from '../BankRedirectionLoader/BankRedirectionLoader';
 import { getPreviousCheckoutStep } from '../../utils/checkoutStepRules';
 import './StepRenderer.scss';
 
@@ -56,10 +55,6 @@ export default function StepRenderer({ sessionId }) {
   const sessionData = store((state) => state.sessionData);
   const setSessionData = store((state) => state.setSessionData);
   const currentStep = store((state) => state.currentStep) || 'CONTACT';
-
-  if (sessionData?.actionUrl && (sessionData?.formFields || sessionData?.loaderPage)) {
-    return <BankRedirectionLoader redirectData={sessionData} />;
-  }
 
   const StepComponent = stepComponents[currentStep] || Contact;
   const handleStepBack = () => {

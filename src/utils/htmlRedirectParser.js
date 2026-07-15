@@ -150,14 +150,6 @@ export function extractRedirectFromHtml(htmlOrUrl, fallbackData = {}) {
       isHtmlRedirect: true,
     };
 
-    console.group('🔍 [DEBUGGER] 2. htmlRedirectParser Extracted Object');
-    console.log('Parsed HTML Form Action:', actionUrl);
-    console.log('Is 3DS Challenge Step-Up?', isChallenge);
-    console.log('Extracted Token (creq/JWT):', resultObj.token);
-    console.log('All Form Fields:', formFields);
-    console.groupEnd();
-    debugger; // PAUSE HERE TO INSPECT PARSED HTML DATA
-
     return resultObj;
   } catch (err) {
     console.error('[htmlRedirectParser] Failed to parse HTML redirect response:', err);

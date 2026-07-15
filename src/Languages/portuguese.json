@@ -101,6 +101,9 @@
   "address_requires_letters": "Números e caracteres especiais não são permitidos",
   "zip_max_length": "O código postal não pode exceder 15 caracteres",
   "valid_zip_format": "São permitidos apenas letras, números, espaços e hífens.",
+  "zip_numeric_india": "Alfabetos e símbolos não são permitidos.",
+  "zip_length_india": "O código postal deve ter exatamente 6 dígitos.",
   "zip_min_length": "O código postal deve ter pelo menos 2 caracteres.",
-  "zip_invalid_hyphen": "Insira um código postal válido"  
+  "zip_invalid_hyphen": "Insira um código postal válido",
+  "invalid_zip_code": "Insira um código postal válido"
 }

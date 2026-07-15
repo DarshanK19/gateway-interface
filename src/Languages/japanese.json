@@ -101,6 +101,9 @@
   "address_requires_letters": "数字や特殊文字は許可されていません",
   "zip_max_length": "郵便番号は15文字を超えることはできません",
   "valid_zip_format": "文字、数字、スペース、ハイフンのみ許可されています。",
+  "zip_numeric_india": "アルファベットと記号は許可されていません。",
+  "zip_length_india": "郵便番号は正確に6桁である必要があります。",
   "zip_min_length": "郵便番号は少なくとも2文字必要です。",
-  "zip_invalid_hyphen": "有効な郵便番号を入力してください"
+  "zip_invalid_hyphen": "有効な郵便番号を入力してください",
+  "invalid_zip_code": "有効な郵便番号を入力してください"
 }

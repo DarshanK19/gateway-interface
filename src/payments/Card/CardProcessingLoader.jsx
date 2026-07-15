@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useCheckoutStore } from '../../context/CheckoutContext';
 import { formatAmount, getCurrencySymbol } from '../../utils/currencyFormatter';
-import BankRedirectionLoader from '../../components/BankRedirectionLoader/BankRedirectionLoader';
 
 export default function CardProcessingLoader({
   cardFlowStep,
@@ -42,17 +41,47 @@ export default function CardProcessingLoader({
     return null;
   }
 
-  if (cardFlowStep === 'bank-page' && challengeArtifact && !challengeArtifact.isChallenge && !challengeArtifact.creq && !challengeArtifact.jwt && !challengeArtifact.token && (challengeArtifact.actionUrl || challengeArtifact.loaderPage || challengeArtifact.formFields)) {
-    return <BankRedirectionLoader redirectData={challengeArtifact} />;
-  }
-
   const pickFirst = (...vals) => vals.find((v) => v !== undefined && v !== null && v !== '');
+
+  const renderHiddenInputs = (formFields, fallbackItem) => {
+    if (Array.isArray(formFields) && formFields.length > 0) {
+      return formFields.map((field, idx) => {
+        const key = field.name || field.key || String(idx);
+        const val = field.value ?? '';
+        return <input key={key || idx} type="hidden" name={key} value={val} />;
+      });
+    }
+    if (formFields && typeof formFields === 'object' && !Array.isArray(formFields) && Object.keys(formFields).length > 0) {
+      return Object.entries(formFields).map(([key, val]) => (
+        <input key={key} type="hidden" name={key} value={val ?? ''} />
+      ));
+    }
+    if (fallbackItem) {
+      let name = fallbackItem.provider === 'MPGS' || fallbackItem.type === 'CREQ' ? 'creq' : 'JWT';
+      if (fallbackItem.isDdc) {
+        name = fallbackItem.provider === 'CYBS' ? 'JWT' : 'threeDSMethodData';
+      }
+      const val = fallbackItem.token || fallbackItem.jwt || fallbackItem.creq || fallbackItem.threeDSMethodData || '';
+      if (val) return <input type="hidden" name={name} value={val} />;
+    }
+    return null;
+  };
+
+  const isTopLevelRedirect =
+    cardFlowStep === 'bank-page' &&
+    challengeArtifact &&
+    !challengeArtifact.isChallenge &&
+    !challengeArtifact.creq &&
+    !challengeArtifact.jwt &&
+    !challengeArtifact.token &&
+    (challengeArtifact.actionUrl || challengeArtifact.formFields || challengeArtifact.loaderPage);
 
   const merchantProfile = ddcArtifact?.displayData || ddcArtifact?.context?.merchantProfile || challengeArtifact?.displayData || challengeArtifact?.context?.merchantProfile || {};
   const brandColor = merchantProfile.pageForm || '#10498B';
 
   // Prioritize clean 3-letter ISO code (INR, USD) over HTML entity strings (&#8377;)
   const rawCurrencyCode = pickFirst(
+    challengeArtifact?.loaderPage?.currency,
     merchantProfile.currency,
     ddcArtifact?.currency,
     challengeArtifact?.currency,
@@ -63,6 +92,7 @@ export default function CardProcessingLoader({
   const displayCurrencyHtml = getCurrencySymbol(rawCurrencyCode || 'INR');
 
   const rawAmount = pickFirst(
+    challengeArtifact?.loaderPage?.amount,
     merchantProfile.amount,
     formattedAmount,
     ddcArtifact?.amount,
@@ -84,6 +114,7 @@ export default function CardProcessingLoader({
   const displayAmount = rawAmount !== '' && rawAmount !== null && rawAmount !== undefined ? formatAmount(rawAmount, rawCurrencyCode || 'INR') : '';
 
   const merchantLogo = pickFirst(
+    challengeArtifact?.loaderPage?.merchantLogo,
     merchantProfile.logoUrl,
     merchantProfile.logo,
     ddcArtifact?.logoUrl,
@@ -97,6 +128,8 @@ export default function CardProcessingLoader({
   );
 
   const webStoreName = pickFirst(
+    challengeArtifact?.loaderPage?.merchantName,
+    challengeArtifact?.loaderPage?.merchantWebStorename,
     merchantProfile.storeName,
     merchantProfile.merchantName,
     merchantProfile.merchantWebStorename,
@@ -136,27 +169,26 @@ export default function CardProcessingLoader({
             ref={(formNode) => {
               if (formNode && !formNode.dataset.submitted) {
                 formNode.dataset.submitted = 'true';
-                const paramName = ddcArtifact.provider === 'CYBS' ? 'JWT' : 'threeDSMethodData';
-                console.log(`[3DS UI - DDC] Auto-submitting hidden profiling form to ${ddcArtifact.url}`, {
-                  provider: ddcArtifact.provider,
-                  referenceId: ddcArtifact.referenceId,
-                  paramName,
-                  jwtLength: (ddcArtifact.threeDSMethodData || ddcArtifact.jwt || ddcArtifact.token || '').length,
-                });
                 formNode.submit();
               }
             }}
           >
-            <input
-              type="hidden"
-              name={ddcArtifact.provider === 'CYBS' ? 'JWT' : 'threeDSMethodData'}
-              value={ddcArtifact.threeDSMethodData || ddcArtifact.jwt || ddcArtifact.token || ''}
-            />
+            {renderHiddenInputs(ddcArtifact.formFields, {
+              provider: ddcArtifact.provider,
+              token: ddcArtifact.threeDSMethodData || ddcArtifact.jwt || ddcArtifact.token || '',
+              isDdc: true,
+            }) || (
+              <input
+                type="hidden"
+                name={ddcArtifact.provider === 'CYBS' ? 'JWT' : 'threeDSMethodData'}
+                value={ddcArtifact.threeDSMethodData || ddcArtifact.jwt || ddcArtifact.token || ''}
+              />
+            )}
           </form>
         </div>
       )}
 
-      {cardFlowStep === 'bank-page' ? (
+      {cardFlowStep === 'bank-page' && !isTopLevelRedirect ? (
         <div
           className="response-status-container payment-loader active"
           role="dialog"
@@ -198,30 +230,14 @@ export default function CardProcessingLoader({
                 ref={(formNode) => {
                   if (formNode && !formNode.dataset.submitted) {
                     formNode.dataset.submitted = 'true';
-                    const paramName = challengeArtifact.provider === 'MPGS' ? 'creq' : (challengeArtifact.provider === 'CYBS' ? 'JWT' : Object.keys(challengeArtifact.formFields || {})[0] || 'creq');
-                    const paramValue = challengeArtifact.token || challengeArtifact.jwt || challengeArtifact.creq || (challengeArtifact.formFields ? challengeArtifact.formFields[paramName] : '') || '';
-                    console.group('🔍 [DEBUGGER] 3. Auto-Submitting Challenge Form into Modal Iframe');
-                    console.log('Target URL (Bank ACS):', challengeArtifact.url || challengeArtifact.actionUrl);
-                    console.log('Form Target Attribute:', formNode.getAttribute('target'));
-                    console.log('Parameter Name:', paramName);
-                    console.log('Parameter Value (token):', paramValue);
-                    console.groupEnd();
-                    debugger; // PAUSE HERE RIGHT BEFORE FORM SUBMITS TO BANK ACS
-                    formNode.submit();
+                    window.__lastFormNode = formNode;
+                    setTimeout(() => {
+                      formNode.submit();
+                    }, 50);
                   }
                 }}
               >
-                {challengeArtifact.formFields && Object.keys(challengeArtifact.formFields).length > 0 ? (
-                  Object.entries(challengeArtifact.formFields).map(([key, val]) => (
-                    <input key={key} type="hidden" name={key} value={val || ''} />
-                  ))
-                ) : (
-                  <input
-                    type="hidden"
-                    name={challengeArtifact.provider === 'MPGS' ? 'creq' : 'JWT'}
-                    value={challengeArtifact.token || challengeArtifact.jwt || challengeArtifact.creq || ''}
-                  />
-                )}
+                {renderHiddenInputs(challengeArtifact.formFields, challengeArtifact)}
               </form>
             </>
           ) : (
@@ -261,12 +277,12 @@ export default function CardProcessingLoader({
 
             <div className="bank-loader-page">
               <h4>
-                {cardFlowStep === 'ddc-profiling' ? 'Securing your payment...' : 'Loading Bank Page...'}
+                {challengeArtifact?.loaderPage?.heading || (cardFlowStep === 'ddc-profiling' ? 'Securing your payment...' : 'Loading Bank Page...')}
               </h4>
               <p>
-                {cardFlowStep === 'ddc-profiling'
+                {challengeArtifact?.loaderPage?.subHeading || (cardFlowStep === 'ddc-profiling'
                   ? 'Please wait while we verify your device security.'
-                  : 'Please wait while we redirect you to your bank page.'}
+                  : 'Please wait while we redirect you to your bank page.')}
               </p>
 
               <div id="progressCircle" style={{ '--progress': `${progress}deg` }}></div>
@@ -274,10 +290,36 @@ export default function CardProcessingLoader({
 
             <div className="copy-text response_footer">
               <div className="power-main">
-                <span>Secured by</span>
-                <img src="/checkout/images/cc-logo.png" alt="CCAvenue" style={{ height: '20px' }} />
+                <span>{challengeArtifact?.loaderPage?.footerText || 'Secured by'}</span>
+                {challengeArtifact?.loaderPage?.securedByLogo ? (
+                  <img src={challengeArtifact.loaderPage.securedByLogo} alt="Secured by" style={{ height: '20px', marginLeft: '6px' }} />
+                ) : (
+                  <img src="/checkout/images/cc-logo.png" alt="CCAvenue" style={{ height: '20px', marginLeft: '6px' }} />
+                )}
               </div>
             </div>
+
+            {/* Hidden Form for Top-Level Bank Redirection (INHOUSE / Common Loader) */}
+            {isTopLevelRedirect && challengeArtifact?.actionUrl && (
+              <form
+                id="top-level-redirect-form"
+                action={challengeArtifact.actionUrl}
+                method={challengeArtifact.method || 'POST'}
+                target="_top"
+                ref={(formNode) => {
+                  if (formNode && !formNode.dataset.submitted) {
+                    formNode.dataset.submitted = 'true';
+                    window.__lastFormNode = formNode;
+                    setTimeout(() => {
+                      formNode.submit();
+                    }, 50);
+                  }
+                }}
+                style={{ display: 'none' }}
+              >
+                {renderHiddenInputs(challengeArtifact.formFields, challengeArtifact)}
+              </form>
+            )}
 
           </div>
         </div>

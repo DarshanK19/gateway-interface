@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect, useRef } from 'react';
+import { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useCheckoutStore } from '../../context/CheckoutContext';
 import CheckoutHeader from '../../components/CheckoutHeader/CheckoutHeader';
@@ -14,6 +14,7 @@ import GstInformationModal from './GstInformationModal';
 import {
   createBlankAddress,
   getAddressFromSession,
+  getOneClickBillingAddresses,
   getSelectedAddress,
   hasOneClickCustomerAddress,
   hasOneClickVerifiedCustomer,
@@ -27,32 +28,47 @@ import { client } from '../../api/client';
 import { useLabels } from '../../hooks/useLabels';
 import '../shared/steps.scss';
 
-export default function Billing({ onBack }) {
+export default function Billing() {
   const store = useCheckoutStore();
   const { getLabel } = useLabels();
   const setSessionData = store((state) => state.setSessionData);
   const sessionData = store((state) => state.sessionData);
   const zipCache = store((state) => state.zipCache);
   const setZipCache = store((state) => state.setZipCache);
-  const countries = sessionData?.countryList?.length ? sessionData.countryList : [];
-  const defaultCountry = countries.length > 0
-    ? getCountryDisplay(countries.find((c) => c.code === 'IN' || c.dialCode === '+91') || countries[0])
-    : getCountryDisplay();
+  const invalidZipCache = store((state) => state.invalidZipCache);
+  const setInvalidZipCache = store((state) => state.setInvalidZipCache);
+  const countries = useMemo(() => sessionData?.countryList?.length ? sessionData.countryList : [], [sessionData?.countryList]);
+  const contactCountryCode = sessionData?.country_code || sessionData?.contact?.country_code;
+  const defaultCountry = useMemo(() => {
+    return countries.length > 0
+      ? getCountryDisplay(
+        (contactCountryCode && countries.find((c) => c.dialCode === contactCountryCode || c.code === contactCountryCode)) ||
+        countries.find((c) => c.code === 'IN' || c.dialCode === '+91') ||
+        countries[0]
+      )
+      : getCountryDisplay();
+  }, [countries, contactCountryCode]);
 
   const initialAddresses = useMemo(() => {
-    let addresses = [...(sessionData?.customBillingAddresses || [])];
+    let addresses = [];
 
     if (hasOneClickCustomerAddress(sessionData)) {
-      const apiAddress = getAddressFromSession(
-        { ...sessionData, billing: null },
+      const apiAddresses = getOneClickBillingAddresses(
+        sessionData,
         createBlankAddress(defaultCountry)
       );
-      if (!addresses.some(a => a.id === apiAddress.id)) {
-        addresses.push({ ...apiAddress, selected: false });
-      }
+      apiAddresses.forEach(apiAddress => {
+        if (!addresses.some(a => a.id === apiAddress.id)) {
+          addresses.push({ ...apiAddress, selected: false });
+        }
+      });
     }
 
-    if (sessionData?.billing) {
+    if (sessionData?.customBillingAddresses?.length) {
+      addresses = [...addresses, ...sessionData.customBillingAddresses];
+    }
+
+    if (sessionData?.billing || sessionData?.billName) {
       const sessionAddress = getAddressFromSession(
         sessionData,
         createBlankAddress(defaultCountry)
@@ -76,7 +92,9 @@ export default function Billing({ onBack }) {
         sessionAddress.gstRequired = sessionGstRequired;
         sessionAddress.gstDetails = sessionGstDetails;
 
-        addresses = [...addresses.map((a) => ({ ...a, selected: false })), { ...sessionAddress, selected: true }];
+        if (addresses.length === 0) {
+          addresses = [{ ...sessionAddress, selected: true }];
+        }
       }
       return addresses;
     }
@@ -100,8 +118,15 @@ export default function Billing({ onBack }) {
         phone: normalizeMobile(initialAddresses[0].phone),
       };
     }
-    return createBlankAddress(defaultCountry);
-  }, [isVerified, initialAddresses, defaultCountry]);
+    const blank = createBlankAddress(defaultCountry);
+
+    // Auto-populate from contact for guest users or verified users with no addresses
+    if ((!isVerified || initialAddresses.length === 0) && sessionData?.contact) {
+      blank.phone = sessionData.contact.phone || blank.phone;
+      blank.email = sessionData.contact.email?.toLowerCase() || blank.email;
+    }
+    return blank;
+  }, [isVerified, initialAddresses, defaultCountry, sessionData?.contact]);
 
   const [addresses, setAddresses] = useState(initialAddresses);
   const [selectedAddressId, setSelectedAddressId] = useState(selectedInitialAddress?.id || '');
@@ -116,7 +141,33 @@ export default function Billing({ onBack }) {
   const [countryPickerType, setCountryPickerType] = useState(null);
   const [countrySearch, setCountrySearch] = useState('');
   const [error, setError] = useState('');
-  const [autoFetchedFields, setAutoFetchedFields] = useState({});
+  const calculateAutoFetchedFields = useCallback((address) => {
+    const fields = {};
+    if ((!isVerified || initialAddresses.length === 0) && sessionData?.contact) {
+      if (sessionData.contact.phone) fields.phone = true;
+      if (sessionData.contact.email) fields.email = true;
+      fields.countryCodeButton = true;
+    }
+    
+    // Disable populated fields if settingEditPopulatedData is 'N'
+    if (sessionData?.settingEditPopulatedData === 'N') {
+      const isFlatBilling = Boolean(sessionData?.billName || sessionData?.billAddress || sessionData?.billZip);
+      if (sessionData?.billing || isFlatBilling) {
+        if (address?.name) fields.name = true;
+        if (address?.address) fields.address = true;
+        if (address?.city) fields.city = true;
+        if (address?.state) fields.state = true;
+        if (address?.zip) fields.zip = true;
+        if (address?.country) fields.country = true;
+        if (address?.countryCode) fields.countryCodeButton = true;
+        if (address?.email) fields.email = true;
+        if (address?.phone) fields.phone = true;
+      }
+    }
+    return fields;
+  }, [isVerified, initialAddresses.length, sessionData]);
+
+  const [autoFetchedFields, setAutoFetchedFields] = useState(() => calculateAutoFetchedFields(defaultModalAddress));
   const {
     clearErrors,
     formState: { errors: modalErrors, isSubmitted },
@@ -127,11 +178,31 @@ export default function Billing({ onBack }) {
     setValue,
     trigger,
     setError: setFormError,
+    getFieldState,
   } = useForm({
     defaultValues: defaultModalAddress,
     mode: 'onSubmit',
     reValidateMode: 'onChange',
   });
+
+  // Sync state when sessionData is loaded asynchronously after mount
+  useEffect(() => {
+    setAddresses(initialAddresses);
+    if (!isVerified || initialAddresses.length === 0) {
+      setModalAddress(defaultModalAddress);
+      reset(defaultModalAddress);
+      setAutoFetchedFields((prev) => ({
+        ...prev,
+        ...calculateAutoFetchedFields(defaultModalAddress)
+      }));
+    }
+    
+    // Also update selectedAddressId if needed
+    const newSelected = getSelectedAddress(initialAddresses);
+    if (newSelected) {
+      setSelectedAddressId(newSelected.id);
+    }
+  }, [initialAddresses, defaultModalAddress, isVerified, reset, calculateAutoFetchedFields]);
 
   const selectedAddress =
     addresses.find((address) => address.id === selectedAddressId) ||
@@ -199,7 +270,16 @@ export default function Billing({ onBack }) {
     }),
     zip: register('zip', {
       required: 'enter_zip',
-      validate: validateZipField,
+      validate: (value) => {
+        const fieldError = validateZipField(value, getValues('country') || defaultCountry.name);
+        if (fieldError !== true) return fieldError;
+
+        const currentCountryName = getValues('country') || defaultCountry.name;
+        if (currentCountryName === 'India' && invalidZipCache[value]) {
+          return 'invalid_zip_code';
+        }
+        return true;
+      },
     }),
     city: register('city', {
       required: 'enter_city',
@@ -223,14 +303,16 @@ export default function Billing({ onBack }) {
   };
 
   const openAddModal = () => {
-    const blankAddress = createBlankAddress(defaultCountry);
+    const blankAddress = { ...defaultModalAddress };
+    const newAutoFetchedFields = {};
     blankAddress.gstRequired = false;
     blankAddress.gstDetails = null;
     setError('');
-    setAutoFetchedFields({});
+    setAutoFetchedFields(newAutoFetchedFields);
     setModalAddress(blankAddress);
     reset(blankAddress);
     setModalMode('add');
+    fetchedZipRef.current = null;
   };
 
   const openEditModal = (address) => {
@@ -238,11 +320,20 @@ export default function Billing({ onBack }) {
       ...address,
       phone: normalizeMobile(address.phone),
     };
+    const newAutoFetchedFields = {};
+    // DO NOT auto-fetch and disable phone/email when editing an existing address
+    // We only want this in AddNewBillingAddressForm
+    // if (sessionData?.contact) {
+    //   if (sessionData.contact.phone) newAutoFetchedFields.phone = true;
+    //   if (sessionData.contact.email) newAutoFetchedFields.email = true;
+    //   newAutoFetchedFields.countryCodeButton = true;
+    // }
     setError('');
-    setAutoFetchedFields({});
+    setAutoFetchedFields(newAutoFetchedFields);
     setModalAddress(editableAddress);
     reset(editableAddress);
     setModalMode('edit');
+    fetchedZipRef.current = null;
 
     const initialZip = editableAddress.zip;
     const initialCountryCode = editableAddress.countryCode || defaultCountry.dialCode;
@@ -258,6 +349,7 @@ export default function Billing({ onBack }) {
     setError('');
     setAutoFetchedFields({});
     reset(createBlankAddress(defaultCountry));
+    fetchedZipRef.current = null;
   };
 
   const openCountryPicker = (type) => {
@@ -312,6 +404,9 @@ export default function Billing({ onBack }) {
     }));
     setValue(field, value, { shouldDirty: true, shouldTouch: true, shouldValidate: true });
     clearErrors(field === 'countryCode' ? 'phone' : 'country');
+    if (field === 'country') {
+      trigger('zip');
+    }
     closeCountryPicker();
   };
 
@@ -319,11 +414,16 @@ export default function Billing({ onBack }) {
 
   const handleZipFetch = async (zipValue) => {
     if (fetchedZipRef.current === zipValue) return;
-    
+
     // Check global session cache first
     if (zipCache[zipValue]) {
       fetchedZipRef.current = zipValue;
       processZipInfo(zipCache[zipValue], zipValue);
+      return;
+    }
+
+    if (invalidZipCache[zipValue]) {
+      fetchedZipRef.current = zipValue;
       return;
     }
 
@@ -336,7 +436,15 @@ export default function Billing({ onBack }) {
       if (response?.success && response?.data) {
         const info = response.data;
         setZipCache(zipValue, info);
+        setInvalidZipCache(zipValue, false);
         processZipInfo(info, zipValue);
+        clearErrors('zip');
+      } else {
+        setInvalidZipCache(zipValue, true);
+        const { isTouched } = getFieldState('zip');
+        if (isTouched || isSubmitted) {
+          trigger('zip');
+        }
       }
     } catch (error) {
       console.error('Failed to fetch zip info:', error);
@@ -362,17 +470,22 @@ export default function Billing({ onBack }) {
       }
       newFetchedFields.country = true;
     }
-    setAutoFetchedFields(newFetchedFields);
+    setAutoFetchedFields((prev) => ({
+      ...prev,
+      ...newFetchedFields,
+      zip: prev.zip === true ? true : zipValue
+    }));
   };
 
   useEffect(() => {
     const initialZip = defaultModalAddress?.zip;
-    const initialCountryCode = defaultModalAddress?.countryCode || defaultCountry.dialCode;
-    if (initialZip && initialZip.length === 6 && /^\d+$/.test(initialZip) && (initialCountryCode === '+91' || initialCountryCode === 'IN')) {
-      handleZipFetch(initialZip);
+    const initialCountryName = defaultModalAddress?.country || defaultCountry.name;
+    if (initialZip && initialZip.length === 6 && /^\d+$/.test(initialZip) && initialCountryName === 'India') {
+      if (fetchedZipRef.current !== initialZip) {
+        handleZipFetch(initialZip);
+      }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [defaultModalAddress?.zip, defaultModalAddress?.country]);
 
   const handleModalAddressFieldChange = async (field, value, maxLengthError) => {
     setModalAddress((currentAddress) => ({ ...currentAddress, [field]: value }));
@@ -390,10 +503,15 @@ export default function Billing({ onBack }) {
 
     if (field === 'zip') {
       if (autoFetchedFields.zip && autoFetchedFields.zip !== value) {
-        setAutoFetchedFields({});
+        setAutoFetchedFields((prev) => ({
+          ...(prev.phone ? { phone: true } : {}),
+          ...(prev.email ? { email: true } : {}),
+          ...(prev.countryCodeButton ? { countryCodeButton: true } : {}),
+        }));
+        fetchedZipRef.current = null;
       }
-      const currentCountryCode = getValues('countryCode') || defaultCountry.dialCode;
-      if (value && value.length === 6 && /^\d+$/.test(value) && (currentCountryCode === '+91' || currentCountryCode === 'IN')) {
+      const currentCountryName = getValues('country') || defaultCountry.name;
+      if (value && value.length === 6 && /^\d+$/.test(value) && currentCountryName === 'India') {
         if (autoFetchedFields.zip !== value) {
           await handleZipFetch(value);
         }
@@ -417,6 +535,7 @@ export default function Billing({ onBack }) {
     if (modalErrors[field]?.type === 'manual') {
       clearErrors(field);
     }
+    trigger(field);
   };
 
 
@@ -438,7 +557,14 @@ export default function Billing({ onBack }) {
       return;
     }
 
-    const addressDialCode = countries.find(c => c.code === normalizedAddress.countryCode)?.dialCode || defaultCountry.dialCode;
+    const currentCountryName = normalizedAddress.country || defaultCountry.name;
+    if (currentCountryName === 'India' && invalidZipCache[normalizedAddress.zip]) {
+      setError('invalid_zip_code');
+      setFormError('zip', { type: 'manual', message: 'invalid_zip_code' });
+      return;
+    }
+
+    const addressDialCode = countries.find(c => c.code === normalizedAddress.countryCode || c.dialCode === normalizedAddress.countryCode)?.dialCode || defaultCountry.dialCode;
 
     if (modalMode === 'add') {
       const nextAddress = {
@@ -457,7 +583,7 @@ export default function Billing({ onBack }) {
       setAddresses((currentAddresses) => [...currentAddresses, nextAddress]);
       setSelectedAddressId(nextAddress.id);
 
-      if (!hasOneClickVerifiedCustomer(updatedSessionData)) {
+      if (!hasOneClickVerifiedCustomer(updatedSessionData) || addresses.length === 0) {
         proceedToNextStep(nextAddress, updatedSessionData);
       }
     }
@@ -484,7 +610,7 @@ export default function Billing({ onBack }) {
       );
       setSelectedAddressId(nextAddress.id);
 
-      if (!hasOneClickVerifiedCustomer(updatedSessionData)) {
+      if (!hasOneClickVerifiedCustomer(updatedSessionData) || addresses.length === 0) {
         proceedToNextStep(nextAddress, updatedSessionData);
       }
     }
@@ -524,6 +650,12 @@ export default function Billing({ onBack }) {
       return;
     }
 
+    const currentCountryName = selectedAddress.country || defaultCountry.name;
+    if (currentCountryName === 'India' && invalidZipCache[selectedAddress.zip]) {
+      setError('invalid_zip_code');
+      return;
+    }
+
     proceedToNextStep(selectedAddress);
   };
 
@@ -531,10 +663,12 @@ export default function Billing({ onBack }) {
   const formId = 'billing-step-form';
   const modalFormId = 'billing-address-modal-form';
 
-  if (!isVerified) {
+  if (!isVerified || addresses.length === 0) {
     return (
       <form id={modalFormId} onSubmit={handleModalSubmit(saveModalAddress, handleModalInvalid)} noValidate>
         <AddNewBillingAddressForm
+          showGst={sessionData?.settingEnableGst === 'Y'}
+          contactCountryCode={sessionData?.country_code}
           countries={countries}
           address={modalAddress}
           defaultCountry={defaultCountry}
@@ -551,7 +685,6 @@ export default function Billing({ onBack }) {
           onOpenCountryCode={() => openCountryPicker('code')}
           onOpenCountryName={() => openCountryPicker('name')}
           autoFetchedFields={autoFetchedFields}
-          onBack={onBack}
           amount={formattedAmount}
           formId={modalFormId}
           onFieldBlur={handleModalFieldBlur}
@@ -577,7 +710,7 @@ export default function Billing({ onBack }) {
 
   return (
     <div className="main-template billing-information-sec" id="billing-information">
-      <CheckoutHeader title={getLabel('addresses')} onBack={onBack} />
+      <CheckoutHeader title={getLabel('addresses')} />
 
       <div className="main-body">
         <div className="inner">
@@ -598,7 +731,7 @@ export default function Billing({ onBack }) {
                   </div>
 
                   {sessionData?.settingShippingInformation !== 'N' && (
-                    <div className="checkbox shipping-checkbox">
+                    <div className="checkbox shipping-checkbox shipping-address-checkbox">
                       <input
                         type="checkbox"
                         id="shipping-address"
@@ -615,10 +748,11 @@ export default function Billing({ onBack }) {
                   )}
 
                   <BillingAddressList
+                    showGst={sessionData?.settingEnableGst === 'Y'}
                     addresses={addresses}
                     selectedAddressId={selectedAddressId}
                     contactPhone={sessionData?.contact?.phone ? formatPhone(sessionData.contact.phone, sessionData.contact.country_code) : undefined}
-                    contactEmail={sessionData?.contact?.email}
+                    contactEmail={sessionData?.contact?.email?.toLowerCase()}
                     onSelectAddress={setSelectedAddressId}
                     onEditAddress={openEditModal}
                     onGstRequiredChange={(checked, addressId) => handleGstRequiredChange(checked, 'list', addressId)}
@@ -660,11 +794,13 @@ export default function Billing({ onBack }) {
       >
         <form id={modalFormId} onSubmit={handleModalSubmit(saveModalAddress, handleModalInvalid)} noValidate>
           <BillingAddressForm
+            showGst={sessionData?.settingEnableGst === 'Y'}
+            contactCountryCode={sessionData?.country_code}
             countries={countries}
             address={modalAddress}
             defaultCountry={defaultCountry}
             diffShipping={diffShipping}
-            showShippingCheckbox={sessionData?.settingShippingInformation !== 'N'}
+            showShippingCheckbox={false}
             gstRequired={Boolean(modalAddress.gstRequired)}
             registrations={billingRegistrations}
             errors={modalErrors}

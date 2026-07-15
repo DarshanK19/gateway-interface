@@ -230,46 +230,6 @@ export const verifyOneClickCustomer = async (payload) => {
   const response = await client.post(ONECLICK_VERIFY_PATH, payload);
   logOneClickDebug('verify API response', response);
   return unwrapOneClickResponse(response);
-
-
-  // MOCK DATA FOR LOCAL TESTING
-  // console.log('MOCKING verifyOneClickCustomer response for testing');
-  // return new Promise(resolve => setTimeout(() => resolve({
-  //   customerDTO: {
-  //     customerId: 12345,
-  //     customerName: 'Mock User',
-  //     customerEmail: 'mock.user@example.com',
-  //     customerMobile: '9999999999',
-  //     customerMobileIsdCode: '91',
-  //     addrId: 'mock-addr-1',
-  //     addrAddress: '123 Mock Street, Unit 4B',
-  //     addrCity: 'Mumbai',
-  //     addrState: 'Maharashtra',
-  //     addrZip: '400001',
-  //     addrCountry: 'India'
-  //   },
-  //   customerDTO:[],
-  //   custShipAddrList: [
-  //     {
-  //       addrId: 'mock-ship-1',
-  //       addrCustomerName: 'Mock User',
-  //       addrPhone: '9999999999',
-  //       addrAddress: '456 Delivery Avenue',
-  //       addrCity: 'Mumbai',
-  //       addrState: 'Maharashtra',
-  //       addrZip: '400001',
-  //       addrCountry: 'India',
-  //       addrDefault: 'Y'
-  //     }
-  //   ]
-    
-  // }), 1000));
-
-
-
-
-
-
 };
 
 

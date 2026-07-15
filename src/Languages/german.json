@@ -101,6 +101,9 @@
   "address_requires_letters": "Zahlen und Sonderzeichen sind nicht erlaubt",
   "zip_max_length": "Postleitzahl darf 15 Zeichen nicht überschreiten",
   "valid_zip_format": "Nur Buchstaben, Zahlen, Leerzeichen und Bindestriche erlaubt.",
+  "zip_numeric_india": "Alphabete und Symbole sind nicht erlaubt.",
+  "zip_length_india": "Die Postleitzahl muss genau 6 Ziffern lang sein.",
   "zip_min_length": "Postleitzahl muss mindestens 2 Zeichen lang sein.",
-  "zip_invalid_hyphen": "Bitte geben Sie eine gültige Postleitzahl ein"
+  "zip_invalid_hyphen": "Bitte geben Sie eine gültige Postleitzahl ein",
+  "invalid_zip_code": "Bitte geben Sie eine gültige Postleitzahl ein"
 }

@@ -81,6 +81,11 @@ export default function AddNewShippingAddressForm({
     onAddressFieldChange(field, value, maxLengthError);
   };
 
+  const isFieldDisabled = (key) => {
+    if (key === 'zip') return autoFetchedFields.zip === true;
+    return Boolean(autoFetchedFields[key]);
+  };
+
   const getCountryName = (country) => {
     if (!country) return '';
     const label = getLabel(`${country.name}.name`);
@@ -94,8 +99,8 @@ export default function AddNewShippingAddressForm({
   };
 
   const selectedCountryCode =
-    countries.find((country) => country.code === address.countryCode) ||
-    countries.find((country) => country.code === defaultCountry.code) ||
+    countries.find((country) => country.code === address.countryCode || country.dialCode === address.countryCode) ||
+    countries.find((country) => country.code === defaultCountry.code || country.dialCode === defaultCountry.dialCode) ||
     countries[0];
   const selectedCountryName = countries.find((country) => country.name === address.country);
 
@@ -148,7 +153,7 @@ export default function AddNewShippingAddressForm({
                             </div>
                           </div>
                         ) : field.icon ? (
-                          <div className={`form-group input-group${address[field.key] ? ' active' : ''}${field.key === 'address' ? ' address-label' : ''}${fieldError ? ' invalid' : ''}`}>
+                          <div className={`form-group input-group${address[field.key] ? ' active' : ''}${field.key === 'address' ? ' address-label' : ''}${fieldError ? ' invalid' : ''}${isFieldDisabled(field.key) ? ' disabled' : ''}`}>
                             <div className="input-group-text">
                               <span className={`label-icon ${field.icon}-icon`}>
                                 <FieldIcon icon={field.icon} />
@@ -168,7 +173,7 @@ export default function AddNewShippingAddressForm({
                                 value={address[field.key]}
                                 onChange={setAddressField(field.key)}
                                 onFocus={field.key === 'city' || field.key === 'state' ? onCityFocus : undefined}
-                                readOnly={field.key !== 'zip' && autoFetchedFields[field.key]}
+                                readOnly={isFieldDisabled(field.key)}
                                 aria-invalid={Boolean(fieldError)}
                                 aria-describedby={fieldError ? `shipping-${field.key}-error` : undefined}
                               />
@@ -177,7 +182,7 @@ export default function AddNewShippingAddressForm({
                             </div>
                           </div>
                         ) : (
-                          <div className={`form-group${address[field.key] ? ' active' : ''}${fieldError ? ' invalid' : ''}${field.key !== 'zip' && autoFetchedFields[field.key] ? ' disabled' : ''}`}>
+                          <div className={`form-group${address[field.key] ? ' active' : ''}${fieldError ? ' invalid' : ''}${isFieldDisabled(field.key) ? ' disabled' : ''}`}>
                             <input
                               type={field.type}
                               className="form-control"
@@ -191,7 +196,7 @@ export default function AddNewShippingAddressForm({
                               value={address[field.key]}
                               onChange={setAddressField(field.key)}
                               onFocus={field.key === 'city' || field.key === 'state' ? onCityFocus : undefined}
-                              readOnly={field.key !== 'zip' && autoFetchedFields[field.key]}
+                              readOnly={isFieldDisabled(field.key)}
                               aria-invalid={Boolean(fieldError)}
                               aria-describedby={fieldError ? `shipping-${field.key}-error` : undefined}
                             />

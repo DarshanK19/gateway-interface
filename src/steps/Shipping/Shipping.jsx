@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect, useRef } from 'react';
+import { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useCheckoutStore } from '../../context/CheckoutContext';
 import CheckoutHeader from '../../components/CheckoutHeader/CheckoutHeader';
@@ -49,7 +49,8 @@ const formatPhone = (phone, countryCode) => {
 const getOneClickShippingAddresses = (sessionData, defaultCountry) => {
   const verifiedCustomer = sessionData?.oneClickVerifiedCustomer || {};
   const shippingAddresses = verifiedCustomer.custShipAddrList;
-  const customer = getOneClickCustomerDTO(sessionData);
+  let customer = getOneClickCustomerDTO(sessionData);
+  if (Array.isArray(customer)) customer = customer[0];
 
   if (!Array.isArray(shippingAddresses) || shippingAddresses.length === 0) {
     return [];
@@ -61,27 +62,31 @@ const getOneClickShippingAddresses = (sessionData, defaultCountry) => {
     defaultCountry.dialCode;
   const email = sessionData?.contact?.email || customer?.customerEmail || '';
 
-  return shippingAddresses.map((address, index) =>
-    normalizeSavedAddress(
+  return shippingAddresses.map((address, index) => {
+    const addressCountryCode = normalizeCountryCode(address.customerMobileIsdCode) || normalizeCountryCode(address.addrMobileIsdCode);
+    const resolvedCountryCode = addressCountryCode || countryCode;
+
+    return normalizeSavedAddress(
       {
         id: address.addrId ?? `oneclick-shipping-${index}`,
         name: address.addrCustomerName || customer?.customerName || '',
-        phone: formatPhone(address.addrPhone || customer?.customerMobile, countryCode),
+        phone: formatPhone(address.addrPhone || customer?.customerMobile, resolvedCountryCode),
         email,
         address: address.addrAddress || '',
         city: address.addrCity || '',
         zip: address.addrZip || '',
         country: address.addrCountry || defaultCountry.name,
-        countryCode,
+        countryCode: resolvedCountryCode,
         selected: address.addrDefault === 'Y' || index === 0,
       },
       defaultCountry
-    )
-  );
+    );
+  });
 };
 
 const getCustomerDTOAddress = (sessionData, defaultCountry) => {
-  const customer = getOneClickCustomerDTO(sessionData);
+  let customer = getOneClickCustomerDTO(sessionData);
+  if (Array.isArray(customer)) customer = customer[0];
   if (!customer) return null;
 
   const countryCode =
@@ -107,24 +112,85 @@ const getCustomerDTOAddress = (sessionData, defaultCountry) => {
 };
 
 const getAddressFromSession = (sessionData, fallbackAddress, defaultCountry) => {
-  if (!sessionData?.shipping && !sessionData?.contact) {
+  const isFlatShipping = Boolean(sessionData?.shipName || sessionData?.shipAddress || sessionData?.shipZip);
+  if (!sessionData?.shipping && !sessionData?.contact && !isFlatShipping) {
     return normalizeSavedAddress(fallbackAddress, defaultCountry);
   }
 
-  const shipping = sessionData?.shipping || {};
+  const shipping = sessionData?.shipping || (isFlatShipping ? {
+    address_id: sessionData.shipId || 'session-shipping',
+    first_name: sessionData.shipName?.split(' ')[0] || '',
+    last_name: sessionData.shipName?.split(' ').slice(1).join(' ') || '',
+    address: sessionData.shipAddress || '',
+    city: sessionData.shipCity || '',
+    state: sessionData.shipState || '',
+    postal_code: sessionData.shipZip || '',
+    country: sessionData.shipCountry || '',
+    email: sessionData.shipEmail || '',
+    phone: sessionData.shipTel || '',
+    country_code: sessionData.shipCountryCode || '',
+  } : {});
   const firstName = shipping.first_name || '';
   const lastName = shipping.last_name || '';
 
-  const shippingCountryCode = shipping.country_code || sessionData?.contact?.country_code || defaultCountry.dialCode;
+  let customerArray = getOneClickCustomerDTO(sessionData);
+  let customer = null;
+  let isApiAddress = false;
+
+  if (customerArray) {
+    if (!Array.isArray(customerArray)) {
+      customerArray = [customerArray];
+    }
+    
+    const shippingId = String(shipping.address_id);
+    
+    customer = customerArray.find((c, index) => {
+      // The API doesn't always provide ship-specific ISD codes natively, 
+      // but it does provide a list of addresses in custShipAddrList.
+      // We just need the primary customer object for its global mobile details as a fallback.
+      return true; 
+    });
+
+    // Check if the shipping ID belongs to custShipAddrList
+    const verifiedCustomer = sessionData?.oneClickVerifiedCustomer || {};
+    const shippingAddresses = verifiedCustomer.custShipAddrList || [];
+    const matchedShipApi = shippingAddresses.find((a, index) => {
+      const expectedId = a.addrId ? String(a.addrId) : `oneclick-shipping-${index}`;
+      return expectedId === shippingId;
+    });
+
+    if (matchedShipApi) {
+      isApiAddress = true;
+    }
+  }
+
+  let shippingCountryCode;
+  if (isApiAddress) {
+    shippingCountryCode = normalizeCountryCode(customer?.customerMobileIsdCode) || '';
+  } else {
+    shippingCountryCode = shipping.country_code || sessionData?.contact?.country_code || defaultCountry.dialCode;
+  }
+
+  let phone;
+  if (isApiAddress) {
+    phone = customer?.addrPhone || customer?.customerMobile || '';
+  } else {
+    phone = shipping.phone || sessionData?.contact?.phone || fallbackAddress.phone;
+  }
+  
+  let email;
+  if (isApiAddress) {
+    email = customer?.customerEmail || '';
+  } else {
+    email = shipping.email || sessionData?.contact?.email || fallbackAddress.email;
+  }
 
   return {
     ...normalizeSavedAddress(fallbackAddress, defaultCountry),
     id: shipping.address_id || shipping.id || fallbackAddress?.id || 'session-shipping',
     name: `${firstName} ${lastName}`.trim() || fallbackAddress.name,
-    phone: shipping.phone ? formatPhone(shipping.phone, shippingCountryCode) :
-      sessionData?.contact?.phone ? formatPhone(sessionData.contact.phone, sessionData.contact.country_code || defaultCountry.dialCode) :
-        fallbackAddress.phone,
-    email: shipping.email || sessionData?.contact?.email || fallbackAddress.email,
+    phone: formatPhone(phone, shippingCountryCode),
+    email: email,
     address: shipping.address || fallbackAddress.address,
     zip: shipping.postal_code || fallbackAddress.zip,
     city: shipping.city || fallbackAddress.city,
@@ -159,10 +225,19 @@ export default function Shipping({ onBack }) {
   const sessionData = store((state) => state.sessionData);
   const zipCache = store((state) => state.zipCache);
   const setZipCache = store((state) => state.setZipCache);
-  const countries = sessionData?.countryList?.length ? sessionData.countryList : [];
-  const defaultCountry = countries.length > 0
-    ? getCountryDisplay(countries.find((c) => c.code === 'IN' || c.dialCode === '+91') || countries[0])
-    : getCountryDisplay();
+  const invalidZipCache = store((state) => state.invalidZipCache);
+  const setInvalidZipCache = store((state) => state.setInvalidZipCache);
+  const countries = useMemo(() => sessionData?.countryList?.length ? sessionData.countryList : [], [sessionData?.countryList]);
+  const contactCountryCode = sessionData?.country_code || sessionData?.contact?.country_code;
+  const defaultCountry = useMemo(() => {
+    return countries.length > 0
+      ? getCountryDisplay(
+        (contactCountryCode && countries.find((c) => c.dialCode === contactCountryCode || c.code === contactCountryCode)) ||
+        countries.find((c) => c.code === 'IN' || c.dialCode === '+91') ||
+        countries[0]
+      )
+      : getCountryDisplay();
+  }, [countries, contactCountryCode]);
 
   const initialAddresses = useMemo(() => {
     const oneClickShippingAddresses = getOneClickShippingAddresses(sessionData, defaultCountry);
@@ -172,7 +247,7 @@ export default function Shipping({ onBack }) {
       addresses = [...addresses, ...sessionData.customShippingAddresses];
     }
 
-    if (sessionData?.shipping) {
+    if (sessionData?.shipping || sessionData?.shipName) {
       const sessionAddress = getAddressFromSession(
         sessionData,
         createBlankAddress(defaultCountry),
@@ -183,7 +258,9 @@ export default function Shipping({ onBack }) {
       if (existingIndex >= 0) {
         addresses = addresses.map((a) => ({ ...a, selected: a.id === sessionAddress.id }));
       } else {
-        addresses = [...addresses.map((a) => ({ ...a, selected: false })), { ...sessionAddress, selected: true }];
+        if (addresses.length === 0) {
+          addresses = [{ ...sessionAddress, selected: true }];
+        }
       }
       return addresses;
     }
@@ -209,8 +286,13 @@ export default function Shipping({ onBack }) {
         phone: normalizeMobile(initialAddresses[0].phone),
       };
     }
-    return createBlankAddress(defaultCountry);
-  }, [isVerified, initialAddresses, defaultCountry]);
+    const blank = createBlankAddress(defaultCountry);
+    // Auto-populate from contact for guest users or verified users with no addresses
+    if ((!isVerified || initialAddresses.length === 0) && sessionData?.contact) {
+      blank.phone = sessionData.contact.phone || blank.phone;
+    }
+    return blank;
+  }, [isVerified, initialAddresses, defaultCountry, sessionData?.contact]);
 
   const [addresses, setAddresses] = useState(initialAddresses);
   const [selectedAddressId, setSelectedAddressId] = useState(selectedInitialAddress?.id || '');
@@ -222,7 +304,31 @@ export default function Shipping({ onBack }) {
   const [countryPickerType, setCountryPickerType] = useState(null);
   const [countrySearch, setCountrySearch] = useState('');
   const [error, setError] = useState('');
-  const [autoFetchedFields, setAutoFetchedFields] = useState({});
+  const calculateAutoFetchedFields = useCallback((address) => {
+    const fields = {};
+    if ((!isVerified || initialAddresses.length === 0) && sessionData?.contact) {
+      if (sessionData.contact.phone) fields.phone = true;
+    }
+    
+    // Disable populated fields if settingEditPopulatedData is 'N'
+    if (sessionData?.settingEditPopulatedData === 'N') {
+      const isFlatShipping = Boolean(sessionData?.shipName || sessionData?.shipAddress || sessionData?.shipZip);
+      if (sessionData?.shipping || isFlatShipping) {
+        if (address?.name) fields.name = true;
+        if (address?.address) fields.address = true;
+        if (address?.city) fields.city = true;
+        if (address?.state) fields.state = true;
+        if (address?.zip) fields.zip = true;
+        if (address?.country) fields.country = true;
+        if (address?.countryCode) fields.countryCodeButton = true;
+        if (address?.email) fields.email = true;
+        if (address?.phone) fields.phone = true;
+      }
+    }
+    return fields;
+  }, [isVerified, initialAddresses.length, sessionData]);
+
+  const [autoFetchedFields, setAutoFetchedFields] = useState(() => calculateAutoFetchedFields(defaultModalAddress));
   const {
     clearErrors,
     formState: { errors: modalErrors, isSubmitted },
@@ -233,11 +339,30 @@ export default function Shipping({ onBack }) {
     setValue,
     trigger,
     setError: setFormError,
+    getFieldState,
   } = useForm({
     defaultValues: defaultModalAddress,
     mode: 'onSubmit',
     reValidateMode: 'onChange',
   });
+
+  // Sync state when sessionData is loaded asynchronously after mount
+  useEffect(() => {
+    setAddresses(initialAddresses);
+    if (!isVerified || initialAddresses.length === 0) {
+      setModalAddress(defaultModalAddress);
+      reset(defaultModalAddress);
+      setAutoFetchedFields((prev) => ({
+        ...prev,
+        ...calculateAutoFetchedFields(defaultModalAddress)
+      }));
+    }
+    
+    const newSelected = getSelectedAddress(initialAddresses);
+    if (newSelected) {
+      setSelectedAddressId(newSelected.id);
+    }
+  }, [initialAddresses, defaultModalAddress, isVerified, reset, calculateAutoFetchedFields]);
 
   const selectedAddress =
     addresses.find((address) => address.id === selectedAddressId) ||
@@ -278,7 +403,16 @@ export default function Shipping({ onBack }) {
     }),
     zip: register('zip', {
       required: 'enter_zip',
-      validate: validateZipField,
+      validate: (value) => {
+        const fieldError = validateZipField(value, getValues('country') || defaultCountry.name);
+        if (fieldError !== true) return fieldError;
+
+        const currentCountryName = getValues('country') || defaultCountry.name;
+        if (currentCountryName === 'India' && invalidZipCache[value]) {
+          return 'invalid_zip_code';
+        }
+        return true;
+      },
     }),
     city: register('city', {
       required: 'enter_city',
@@ -302,12 +436,13 @@ export default function Shipping({ onBack }) {
   };
 
   const openAddModal = () => {
-    const blankAddress = createBlankAddress(defaultCountry);
+    const blankAddress = { ...defaultModalAddress };
     setError('');
     setAutoFetchedFields({});
     setModalAddress(blankAddress);
     reset(blankAddress);
     setModalMode('add');
+    fetchedZipRef.current = null;
   };
 
   const openEditModal = (address) => {
@@ -320,6 +455,7 @@ export default function Shipping({ onBack }) {
     setModalAddress(editableAddress);
     reset(editableAddress);
     setModalMode('edit');
+    fetchedZipRef.current = null;
 
     const initialZip = editableAddress.zip;
     const initialCountryCode = editableAddress.countryCode || defaultCountry.dialCode;
@@ -335,6 +471,7 @@ export default function Shipping({ onBack }) {
     setError('');
     setAutoFetchedFields({});
     reset(createBlankAddress(defaultCountry));
+    fetchedZipRef.current = null;
   };
 
   const openCountryPicker = (type) => {
@@ -356,6 +493,9 @@ export default function Shipping({ onBack }) {
     }));
     setValue(field, value, { shouldDirty: true, shouldTouch: true, shouldValidate: true });
     clearErrors(field === 'countryCode' ? 'phone' : 'country');
+    if (field === 'country') {
+      trigger('zip');
+    }
     closeCountryPicker();
   };
 
@@ -371,6 +511,11 @@ export default function Shipping({ onBack }) {
       return;
     }
 
+    if (invalidZipCache[zipValue]) {
+      fetchedZipRef.current = zipValue;
+      return;
+    }
+
     fetchedZipRef.current = zipValue;
     try {
       const response = await client.post(
@@ -380,7 +525,15 @@ export default function Shipping({ onBack }) {
       if (response?.success && response?.data) {
         const info = response.data;
         setZipCache(zipValue, info);
+        setInvalidZipCache(zipValue, false);
         processZipInfo(info, zipValue);
+        clearErrors('zip');
+      } else {
+        setInvalidZipCache(zipValue, true);
+        const { isTouched } = getFieldState('zip');
+        if (isTouched || isSubmitted) {
+          trigger('zip');
+        }
       }
     } catch (error) {
       console.error('Failed to fetch zip info:', error);
@@ -406,17 +559,22 @@ export default function Shipping({ onBack }) {
       }
       newFetchedFields.country = true;
     }
-    setAutoFetchedFields(newFetchedFields);
+    setAutoFetchedFields((prev) => ({
+      ...prev,
+      ...newFetchedFields,
+      zip: prev.zip === true ? true : zipValue
+    }));
   };
 
   useEffect(() => {
     const initialZip = defaultModalAddress?.zip;
-    const initialCountryCode = defaultModalAddress?.countryCode || defaultCountry.dialCode;
-    if (initialZip && initialZip.length === 6 && /^\d+$/.test(initialZip) && (initialCountryCode === '+91' || initialCountryCode === 'IN')) {
-      handleZipFetch(initialZip);
+    const initialCountryName = defaultModalAddress?.country || defaultCountry.name;
+    if (initialZip && initialZip.length === 6 && /^\d+$/.test(initialZip) && initialCountryName === 'India') {
+      if (fetchedZipRef.current !== initialZip) {
+        handleZipFetch(initialZip);
+      }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [defaultModalAddress?.zip, defaultModalAddress?.country]);
 
   const handleModalAddressFieldChange = async (field, value, maxLengthError) => {
     setModalAddress((currentAddress) => ({ ...currentAddress, [field]: value }));
@@ -435,9 +593,10 @@ export default function Shipping({ onBack }) {
     if (field === 'zip') {
       if (autoFetchedFields.zip && autoFetchedFields.zip !== value) {
         setAutoFetchedFields({});
+        fetchedZipRef.current = null;
       }
-      const currentCountryCode = getValues('countryCode') || defaultCountry.dialCode;
-      if (value && value.length === 6 && /^\d+$/.test(value) && (currentCountryCode === '+91' || currentCountryCode === 'IN')) {
+      const currentCountryName = getValues('country') || defaultCountry.name;
+      if (value && value.length === 6 && /^\d+$/.test(value) && currentCountryName === 'India') {
         if (autoFetchedFields.zip !== value) {
           await handleZipFetch(value);
         }
@@ -461,6 +620,7 @@ export default function Shipping({ onBack }) {
     if (modalErrors[field]?.type === 'manual') {
       clearErrors(field);
     }
+    trigger(field);
   };
 
 
@@ -477,7 +637,14 @@ export default function Shipping({ onBack }) {
       return;
     }
 
-    const addressDialCode = countries.find(c => c.code === normalizedAddress.countryCode)?.dialCode || defaultCountry.dialCode;
+    const currentCountryName = normalizedAddress.country || defaultCountry.name;
+    if (currentCountryName === 'India' && invalidZipCache[normalizedAddress.zip]) {
+      setError('invalid_zip_code');
+      setFormError('zip', { type: 'manual', message: 'invalid_zip_code' });
+      return;
+    }
+
+    const addressDialCode = countries.find(c => c.code === normalizedAddress.countryCode || c.dialCode === normalizedAddress.countryCode)?.dialCode || defaultCountry.dialCode;
 
     const nextAddress = {
       ...normalizedAddress,
@@ -500,7 +667,7 @@ export default function Shipping({ onBack }) {
       setAddresses((currentAddresses) => [...currentAddresses, addedAddress]);
       setSelectedAddressId(addedAddress.id);
 
-      if (!hasOneClickVerifiedCustomer(updatedSessionData)) {
+      if (!hasOneClickVerifiedCustomer(updatedSessionData) || addresses.length === 0) {
         proceedToNextStep(addedAddress, updatedSessionData);
       }
     }
@@ -521,7 +688,7 @@ export default function Shipping({ onBack }) {
       );
       setSelectedAddressId(nextAddress.id);
 
-      if (!hasOneClickVerifiedCustomer(updatedSessionData)) {
+      if (!hasOneClickVerifiedCustomer(updatedSessionData) || addresses.length === 0) {
         proceedToNextStep(nextAddress, updatedSessionData);
       }
     }
@@ -555,6 +722,12 @@ export default function Shipping({ onBack }) {
       return;
     }
 
+    const currentCountryName = selectedAddress.country || defaultCountry.name;
+    if (currentCountryName === 'India' && invalidZipCache[selectedAddress.zip]) {
+      setError('invalid_zip_code');
+      return;
+    }
+
     proceedToNextStep(selectedAddress);
   };
 
@@ -562,7 +735,7 @@ export default function Shipping({ onBack }) {
   const formId = 'shipping-step-form';
   const modalFormId = 'shipping-address-modal-form';
 
-  if (!isVerified) {
+  if (!isVerified || addresses.length === 0) {
     return (
       <form id={modalFormId} onSubmit={handleModalSubmit(saveModalAddress, handleModalInvalid)} noValidate>
         <AddNewShippingAddressForm

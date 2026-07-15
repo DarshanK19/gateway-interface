@@ -42,11 +42,10 @@ const getCheckoutRequestId = () => {
 };
 
 const getCheckoutTrackingId = () => {
-  const params = new URLSearchParams(window.location.search);
   return (
-    params.get('trackingId') ||
-    params.get('tracking_id') ||
-    params.get('session_id') ||
+    new URLSearchParams(window.location.search).get('trackingId') ||
+    new URLSearchParams(window.location.search).get('tracking_id') ||
+    new URLSearchParams(window.location.search).get('session_id') ||
     ''
   );
 };

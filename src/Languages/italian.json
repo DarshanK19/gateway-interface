@@ -101,6 +101,9 @@
   "address_requires_letters": "Non sono ammessi numeri e caratteri speciali",
   "zip_max_length": "Il CAP non può superare i 15 caratteri",
   "valid_zip_format": "Sono ammesse solo lettere, numeri, spazi e trattini.",
+  "zip_numeric_india": "Alfabeti e simboli non sono consentiti.",
+  "zip_length_india": "Il codice postale deve essere di esattamente 6 cifre.",
   "zip_min_length": "Il CAP deve contenere almeno 2 caratteri.",
-  "zip_invalid_hyphen": "Inserisci un CAP valido"
+  "zip_invalid_hyphen": "Inserisci un CAP valido",
+  "invalid_zip_code": "Inserisci un CAP valido"
 }

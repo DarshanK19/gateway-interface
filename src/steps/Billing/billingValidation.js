@@ -32,10 +32,16 @@ export const validateMobile = (mobile, countryCode) => {
   return true;
 };
 
-export const validateZipField = (value) => {
+export const validateZipField = (value, countryContext = '') => {
   const trimmed = String(value || '').trim();
   if (trimmed.length < 2) return 'zip_min_length';
   if (trimmed.startsWith('-') || trimmed.endsWith('-') || /--/.test(trimmed)) return 'zip_invalid_hyphen';
+  
+  if (countryContext === 'India' || countryContext === '+91' || countryContext === 'IN') {
+    if (!/^[0-9]+$/.test(trimmed)) return 'zip_numeric_india';
+    if (trimmed.length !== 6) return 'zip_length_india';
+  }
+
   if (!/^[\p{L}0-9\-\s]+$/u.test(trimmed)) return 'valid_zip_format';
   return true;
 };
@@ -57,7 +63,7 @@ export const validateAddress = (address, isShipping = false) => {
   if (!addressPattern.test(address.address.trim())) return 'valid_address';
   if (!/[\p{L}]/u.test(address.address.trim())) return 'address_requires_letters';
   if (!address.zip || !String(address.zip).trim()) return 'enter_zip';
-  const zipError = validateZipField(address.zip);
+  const zipError = validateZipField(address.zip, address.country || address.countryCode);
   if (zipError !== true) return zipError;
   if (!address.city.trim()) return 'enter_city';
   if (address.city.trim().length > 30) return 'city_max_length';

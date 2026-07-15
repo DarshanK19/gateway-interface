@@ -58,7 +58,8 @@ export default function BillingAddressForm({
   errors,
   onCityFocus,
   autoFetchedFields = {},
-  onFieldBlur
+  onFieldBlur,
+  showGst = true,
 }) {
   const { getLabel } = useLabels();
   const setAddressField = (field) => (event) => {
@@ -69,6 +70,9 @@ export default function BillingAddressForm({
 
     if (field === 'phone') {
       value = value.replace(/\D/g, '');
+    }
+    if (field === 'email') {
+      value = value.replace(/\s/g, '');
     }
 
     let maxLengthError = null;
@@ -102,8 +106,8 @@ export default function BillingAddressForm({
   };
 
   const selectedCountryCode =
-    countries.find((country) => country.code === address.countryCode) ||
-    countries.find((country) => country.code === defaultCountry.code) ||
+    countries.find((country) => country.code === address.countryCode || country.dialCode === address.countryCode) ||
+    countries.find((country) => country.code === defaultCountry.code || country.dialCode === defaultCountry.dialCode) ||
     countries[0];
   const selectedCountryName = countries.find((country) => country.name === address.country);
 
@@ -149,7 +153,7 @@ export default function BillingAddressForm({
                   </div>
                 </div>
               ) : field.icon ? (
-                <div className={`form-group input-group${address[field.key] ? ' active' : ''}${field.key === 'address' ? ' address-label' : ''}${fieldError ? ' invalid' : ''}`}>
+                <div className={`form-group input-group${address[field.key] ? ' active' : ''}${field.key === 'address' ? ' address-label' : ''}${fieldError ? ' invalid' : ''}${field.key !== 'zip' && field.key !== 'email' && field.key !== 'phone' && autoFetchedFields[field.key] ? ' disabled' : ''}`}>
                   <div className="input-group-text">
                     <span className={`label-icon ${field.icon}-icon`}>
                       <FieldIcon icon={field.icon} />
@@ -169,7 +173,7 @@ export default function BillingAddressForm({
                       value={address[field.key]}
                       onChange={setAddressField(field.key)}
                       onFocus={field.key === 'city' || field.key === 'state' ? onCityFocus : undefined}
-                      readOnly={field.key !== 'zip' && autoFetchedFields[field.key]}
+                      readOnly={field.key !== 'zip' && field.key !== 'email' && field.key !== 'phone' && autoFetchedFields[field.key]}
                       aria-invalid={Boolean(fieldError)}
                       aria-describedby={fieldError ? `billing-${field.key}-error` : undefined}
                     />
@@ -178,7 +182,7 @@ export default function BillingAddressForm({
                   </div>
                 </div>
               ) : (
-                <div className={`form-group${address[field.key] ? ' active' : ''}${fieldError ? ' invalid' : ''}${field.key !== 'zip' && autoFetchedFields[field.key] ? ' disabled' : ''}`}>
+                <div className={`form-group${address[field.key] ? ' active' : ''}${fieldError ? ' invalid' : ''}${field.key !== 'zip' && field.key !== 'email' && field.key !== 'phone' && autoFetchedFields[field.key] ? ' disabled' : ''}`}>
                   <input
                     type={field.type}
                     className="form-control"
@@ -192,7 +196,7 @@ export default function BillingAddressForm({
                     value={address[field.key]}
                     onChange={setAddressField(field.key)}
                     onFocus={field.key === 'city' || field.key === 'state' ? onCityFocus : undefined}
-                    readOnly={field.key !== 'zip' && autoFetchedFields[field.key]}
+                    readOnly={field.key !== 'zip' && field.key !== 'email' && field.key !== 'phone' && autoFetchedFields[field.key]}
                     aria-invalid={Boolean(fieldError)}
                     aria-describedby={fieldError ? `billing-${field.key}-error` : undefined}
                   />
@@ -243,7 +247,7 @@ export default function BillingAddressForm({
 
         {showShippingCheckbox && (
           <div className="col col-12">
-            <div className="checkbox save-card">
+            <div className="checkbox save-card shipping-address-checkbox">
               <input
                 type="checkbox"
                 id="shipRequireb"
@@ -260,35 +264,37 @@ export default function BillingAddressForm({
           </div>
         )}
 
-        <div className="col col-12">
-          <div className="checkbox save-card gst-checkbox">
-            <input
-              type="checkbox"
-              id="gstRequireb"
-              className="gstRequireValues"
-              checked={gstRequired}
-              onChange={(event) => {
-                const checked = event.target.checked;
-                onGstRequiredChange(checked);
-                if (checked) onOpenGstModal();
-              }}
-            />
-            <label htmlFor="gstRequireb">
-              {getLabel('require_gst_invoice')}
-              <span className="checkbox-before" />
-              <span className="tick-before" />
-              <span className="tick-after" />
-            </label>
-            <button
-              type="button"
-              className="primary-link view-edit-gst"
-              onClick={onOpenGstModal}
-              style={{ display: gstRequired ? 'inline-flex' : 'none' }}
-            >
-              {getLabel('view_edit')}
-            </button>
+        {showGst && (
+          <div className="col col-12">
+            <div className="checkbox save-card gst-checkbox">
+              <input
+                type="checkbox"
+                id="gstRequireb"
+                className="gstRequireValues"
+                checked={gstRequired}
+                onChange={(event) => {
+                  const checked = event.target.checked;
+                  onGstRequiredChange(checked);
+                  if (checked) onOpenGstModal();
+                }}
+              />
+              <label htmlFor="gstRequireb">
+                {getLabel('require_gst_invoice')}
+                <span className="checkbox-before" />
+                <span className="tick-before" />
+                <span className="tick-after" />
+              </label>
+              <button
+                type="button"
+                className="primary-link view-edit-gst"
+                onClick={onOpenGstModal}
+                style={{ display: gstRequired ? 'inline-flex' : 'none' }}
+              >
+                {getLabel('view_edit')}
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

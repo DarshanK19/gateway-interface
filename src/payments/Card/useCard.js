@@ -4,6 +4,7 @@ import { client } from '../../api/client';
 import {
   buildUpdateTransactionPayload,
   getBankRedirectUrl,
+  getBankPageHtml,
   getCardBinNumber,
   getCardIconClassFromBrand,
   getCardTrackingId,
@@ -54,7 +55,7 @@ export function useCard({ sessionId, onBack }) {
   const dynamicSavedCards = useMemo(() => {
     const apiCards = sessionData?.custPayOptListApi?.length > 0 ? sessionData.custPayOptListApi : [];
     return mapApiSavedCards(apiCards) || [];
-  }, [sessionData?.custPayOptListApi]);
+  }, [sessionData]);
 
   const [showAddNewCardForm, setShowAddNewCardForm] = useState(false);
   const [cardNumber, setCardNumber] = useState('');
@@ -247,8 +248,10 @@ export function useCard({ sessionId, onBack }) {
     if (window.location.search.includes('mock_payment_status=success')) {
       console.log('[3DS CHALLENGE - MOCK MODE] Returned from Bank ACS tab replacement with success!');
       window.history.replaceState({}, document.title, window.location.pathname);
-      setPaymentResult('success');
-      setCardFlowStep('status-loader');
+      setTimeout(() => {
+        setPaymentResult('success');
+        setCardFlowStep('status-loader');
+      }, 0);
     }
   }, []);
 
@@ -260,13 +263,54 @@ export function useCard({ sessionId, onBack }) {
       return updateTransaction(payload);
     },
     onSuccess: (data) => {
-      console.group('🔍 [DEBUGGER] 1. updateTransaction API Success');
-      console.log('Raw Response from Backend:', data);
-      console.groupEnd();
-      debugger; // PAUSE HERE TO INSPECT WHAT BACKEND RETURNED AFTER PAY CLICK
-      console.warn('--- API SUCCESS RESPONSE INTERCEPTED ---', data);
+      if (data && typeof data === 'object') {
+        try {
+          const rawStr =
+            typeof data?.renderedContent === 'string' && data.renderedContent.trim().startsWith('{')
+              ? data.renderedContent
+              : typeof data?.v2Response?.renderedContent === 'string' && data.v2Response.renderedContent.trim().startsWith('{')
+                ? data.v2Response.renderedContent
+                : typeof data?.iFrame === 'string' && data.iFrame.trim().startsWith('{')
+                  ? data.iFrame
+                  : null;
+          if (rawStr) {
+            const parsedMeta = JSON.parse(rawStr);
+            console.log('[3DS / JSON PAYLOAD UNWRAPPING] Extracted JSON payload from renderedContent/iFrame string:', parsedMeta);
+            if (parsedMeta && typeof parsedMeta === 'object') {
+              if (parsedMeta.actionUrl || parsedMeta.loaderPage || parsedMeta.formFields || parsedMeta.creq || parsedMeta.url) {
+                data.actionUrl = data.actionUrl || parsedMeta.actionUrl;
+                data.loaderPage = data.loaderPage || parsedMeta.loaderPage;
+                data.formFields = data.formFields || parsedMeta.formFields;
+                data.method = data.method || parsedMeta.method;
+                data.autoSubmit = data.autoSubmit ?? parsedMeta.autoSubmit;
+                data.provider = data.provider || parsedMeta.provider;
+                data.artifacts = data.artifacts || {};
+                data.artifacts.challenge = data.artifacts.challenge || parsedMeta;
+              }
+              if (parsedMeta.status === 'COMPLETED' || parsedMeta.challengeRequired === false) {
+                data.status = data.status || parsedMeta.status || 'COMPLETED';
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('Could not parse JSON string inside iFrame/renderedContent:', e);
+        }
+
+        // Promote bankRedirect artifact to top-level or challenge if present
+        if (data.artifacts?.bankRedirect && typeof data.artifacts.bankRedirect === 'object') {
+          const br = data.artifacts.bankRedirect;
+          data.actionUrl = data.actionUrl || br.actionUrl;
+          data.loaderPage = data.loaderPage || br.loaderPage;
+          data.formFields = data.formFields || br.formFields;
+          data.method = data.method || br.method;
+          data.autoSubmit = data.autoSubmit ?? br.autoSubmit;
+          data.provider = data.provider || br.provider;
+          data.artifacts.challenge = data.artifacts.challenge || br;
+        }
+      }
       setError('');
       setFieldErrors({});
+
       updateSession({
         state: 'PROCESSING',
         payment: {
@@ -288,28 +332,32 @@ export function useCard({ sessionId, onBack }) {
         return;
       }
 
-      if (data?.actionUrl || data?.loaderPage || ((data?.status === 'CUSTOMER_ACTION' || data?.status === 'REQUIRES_CUSTOMER_ACTION' || data?.nextAction === 'SHOW_CHALLENGE') && data?.artifacts?.challenge)) {
-        const challengeObj = data?.artifacts?.challenge || data;
+      const challengeObj = data?.artifacts?.challenge || data?.artifacts?.bankRedirect || data;
+      const requiresRedirectOrChallenge =
+        Boolean(data?.actionUrl || data?.loaderPage || challengeObj?.actionUrl || challengeObj?.loaderPage || challengeObj?.formFields?.tranportalId || challengeObj?.creq || challengeObj?.url) ||
+        ((data?.status === 'CUSTOMER_ACTION' || data?.status === 'REQUIRES_CUSTOMER_ACTION' || data?.nextAction === 'SHOW_CHALLENGE' || data?.nextAction === 'EXECUTE_TC') && Boolean(data?.artifacts?.challenge || data?.artifacts?.bankRedirect));
+
+      if (requiresRedirectOrChallenge) {
         const isChallenge =
-          challengeObj.isChallenge ||
-          challengeObj.nextAction === 'SHOW_CHALLENGE' ||
-          data?.nextAction === 'SHOW_CHALLENGE' ||
-          'creq' in challengeObj ||
-          'jwt' in challengeObj ||
-          'token' in challengeObj ||
-          'PaReq' in challengeObj ||
-          (challengeObj.url && (
-            challengeObj.url.toLowerCase().includes('/creq/') ||
-            challengeObj.url.toLowerCase().includes('/stepup') ||
-            challengeObj.url.toLowerCase().includes('/challenge') ||
-            challengeObj.url.toLowerCase().includes('3ds') ||
-            challengeObj.url.toLowerCase().includes('iframecall') ||
-            challengeObj.url.toLowerCase().includes('mpgs') ||
-            challengeObj.url.toLowerCase().includes('card-service')
-          ));
+          challengeObj.provider !== 'INHOUSE' &&
+          !challengeObj.formFields?.tranportalId &&
+          (data?.nextAction === 'SHOW_CHALLENGE' ||
+            challengeObj.type === 'CREQ' ||
+            'creq' in challengeObj ||
+            'jwt' in challengeObj ||
+            'token' in challengeObj ||
+            'PaReq' in challengeObj ||
+            (Array.isArray(challengeObj.formFields) && challengeObj.formFields.some(f => ['creq', 'jwt', 'token', 'pareq'].includes((f.name || f.key || '').toLowerCase()))) ||
+            (challengeObj.formFields && typeof challengeObj.formFields === 'object' && !Array.isArray(challengeObj.formFields) && Object.keys(challengeObj.formFields).some(k => ['creq', 'jwt', 'token', 'pareq'].includes(k.toLowerCase()))) ||
+            (challengeObj.url && (
+              challengeObj.url.toLowerCase().includes('/creq/') ||
+              challengeObj.url.toLowerCase().includes('/stepup') ||
+              challengeObj.url.toLowerCase().includes('/challenge') ||
+              challengeObj.url.toLowerCase().includes('3ds') ||
+              challengeObj.url.toLowerCase().includes('iframecall')
+            )));
         
         challengeObj.isChallenge = isChallenge;
-        console.log('[3DS CHALLENGE / REDIRECT] Challenge or bank redirect required from updateTransaction. Transitioning UI to "bank-page"', { challengeObj, isChallenge });
         setChallengeArtifact(challengeObj);
         setRedirectUrl(challengeObj.url || challengeObj.actionUrl || '');
         setCardFlowStep('bank-page');
@@ -363,6 +411,78 @@ export function useCard({ sessionId, onBack }) {
           payment: { method: 'CARD', status: 'BANK_REDIRECT' },
           cardBankResponse: data,
         });
+        return;
+      }
+
+      const bankHtml = getBankPageHtml(data);
+      if (bankHtml && bankHtml !== 'Error') {
+        setBankPageHtml(bankHtml);
+        setChallengeArtifact(null);
+        setRedirectUrl('');
+        setCardFlowStep('bank-page');
+        updateSession({
+          state: 'PROCESSING',
+          payment: { method: 'CARD', status: 'BANK_REDIRECT' },
+          cardBankResponse: data,
+        });
+        return;
+      }
+
+      // Check if transaction completed instantly (e.g., frictionless 3DS or gateway rejection/completion without redirection)
+      let parsedMeta = null;
+      try {
+        if (typeof data?.v2Response?.renderedContent === 'string' && data.v2Response.renderedContent.trim().startsWith('{')) {
+          parsedMeta = JSON.parse(data.v2Response.renderedContent);
+        } else if (typeof data?.iFrame === 'string' && data.iFrame.trim().startsWith('{')) {
+          parsedMeta = JSON.parse(data.iFrame);
+        }
+      } catch (e) {
+        console.warn('Could not parse renderedContent JSON string:', e);
+      }
+
+      const isRejected =
+        data?.status === 'REJECTED' ||
+        data?.status === 'rejected' ||
+        data?.v2Response?.status === 'REJECTED' ||
+        (data?.error && data?.error?.errorMessage);
+
+      if (isRejected) {
+        console.error('[CARD PAYMENT REJECTED]', data);
+        const errText = data?.error?.errorMessage || data?.errorMessage || 'Unable to process your transaction. Please contact support.';
+        setError(errText);
+        setCardFlowStep('idle');
+        return;
+      }
+
+      const isCompleted =
+        data?.status === 'COMPLETED' ||
+        data?.v2Response?.status === 'COMPLETED' ||
+        data?.v2Response?.nextAction === 'NONE' ||
+        parsedMeta?.status === 'COMPLETED';
+
+      if (isCompleted) {
+        console.log('[3DS / CARD PAYMENT] Transaction completed directly without step-up redirect:', { data, parsedMeta });
+        const orderStatus =
+          data?.v2Response?.transaction?.orderStatus ||
+          data?.orderStatus ||
+          (parsedMeta?.status === 'COMPLETED' && parsedMeta?.transStatus === '590' ? 'Unsuccessful' : 'COMPLETED');
+        const isSuccessful =
+          orderStatus === 'Successful' || orderStatus === 'Success' || orderStatus === 'COMPLETED' || orderStatus === '0';
+        
+        updateSession({
+          state: isSuccessful ? 'SUCCESS' : 'FAILURE',
+          payment: {
+            method: 'CARD',
+            status: isSuccessful ? 'SUCCESS' : 'FAILURE',
+          },
+          orderStatus: orderStatus,
+          cardBankResponse: data,
+          failureReason:
+            data?.v2Response?.transaction?.failureReason ||
+            data?.errorMessage ||
+            (orderStatus === 'Unsuccessful' ? 'Transaction unsuccessful at bank/gateway' : ''),
+        });
+        setCardFlowStep('idle');
         return;
       }
 
@@ -697,12 +817,13 @@ export function useCard({ sessionId, onBack }) {
   const getExpiryError = (val = expiry) => {
     const digits = val.replace(/\D/g, '');
     if (!digits) return 'Enter card expiry date';
-    if (!/^\d{4}$/.test(digits)) return 'Enter a valid expiry date';
-    const month = Number(digits.slice(0, 2));
-    if (month < 1 || month > 12) return 'Enter a valid expiry date';
-    const year = 2000 + Number(digits.slice(2, 4));
-    const expiryDate = new Date(year, month, 0, 23, 59, 59, 999);
-    if (expiryDate < new Date()) return 'Card has expired';
+    if (!isValidExpiry(val)) {
+      const month = Number(digits.slice(0, 2));
+      if (!/^\d{4}$/.test(digits) || month < 1 || month > 12) {
+        return 'Enter a valid expiry date';
+      }
+      return 'Card has expired';
+    }
     return '';
   };
 

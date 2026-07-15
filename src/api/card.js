@@ -100,12 +100,13 @@ export const getCardApiErrorMessage = (error) => {
     return error.error.errorList.join(', ');
   }
   return (
+    error?.error?.errorMessage ||
     error?.error?.message ||
     error?.error?.errorDescription ||
     error?.errorMessage ||
     (typeof error?.error === 'string' ? error.error : null) ||
     error?.message ||
-    'Unable to validate card'
+    'Unable to process card transaction'
   );
 };
 
@@ -122,7 +123,10 @@ const unwrapCardResponse = (response) => {
     response?.code === -1 ||
     response?.code === '-1' ||
     response?.status === 'failed' ||
-    response?.status === 'error'
+    response?.status === 'error' ||
+    response?.status === 'REJECTED' ||
+    response?.status === 'rejected' ||
+    (response?.error && response?.error?.errorCode)
   ) {
     console.error("--- BACKEND API FAILURE ---", response);
     throw new Error(getCardApiErrorMessage(response));
@@ -629,10 +633,7 @@ export const buildUpdateTransactionPayload = (payloadParams = {}) => {
  * @returns {Promise<Object>} The API response detailing success or throwing a -1 validation error.
  */
 export const updateTransaction = async (payload) => {
-  console.warn("SENDING DYNAMIC PAYLOAD TO BACKEND...");
-  console.log("--- DYNAMIC PAYLOAD ---", payload);
   const response = await client.post(UPDATE_TRANSACTION_PATH, payload);
-  console.log("--- RAW BACKEND RESPONSE ---", response);
   return unwrapCardResponse(response);
 };
 

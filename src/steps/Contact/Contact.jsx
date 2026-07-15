@@ -90,18 +90,18 @@ export default function Contact({ sessionId }) {
   const { getLabel, language } = useLabels();
 
   useEffect(() => {
-    const apiMobile = sessionData?.mobileNumber ?? sessionData?.contact?.mobile ?? '';
+    const apiMobile = sessionData?.eNachCustMob ?? sessionData?.mobileNumber ?? sessionData?.contact?.mobile ?? '';
     if (apiMobile) {
       setValue('mobile', String(apiMobile).replace(/\D/g, ''));
     }
-  }, [sessionData?.mobileNumber, sessionData?.contact?.mobile, setValue]);
+  }, [sessionData?.eNachCustMob, sessionData?.mobileNumber, sessionData?.contact?.mobile, setValue]);
 
   useEffect(() => {
-    const apiEmail = sessionData?.email ?? sessionData?.contact?.email ?? '';
+    const apiEmail = sessionData?.eNachCustEmail ?? sessionData?.email ?? sessionData?.contact?.email ?? '';
     if (apiEmail) {
       setValue('email', apiEmail);
     }
-  }, [sessionData?.email, sessionData?.contact?.email, setValue]);
+  }, [sessionData?.eNachCustEmail, sessionData?.email, sessionData?.contact?.email, setValue]);
 
   const getCountryName = (country) => {
     if (!country) return '';
@@ -158,7 +158,7 @@ export default function Contact({ sessionId }) {
 
       const contactData = {
         mobile: getValues('mobile').trim(),
-        email: getValues('email').trim(),
+        email: getValues('email').trim().toLowerCase(),
         country_code: selectedCountry?.dialCode || selectedCountry?.code || '',
       };
       const mergedSession = {
@@ -262,7 +262,7 @@ export default function Contact({ sessionId }) {
   };
 
   const handleEmailChange = (event) => {
-    let value = event.target.value;
+    let value = event.target.value.replace(/\s/g, '');
     let maxLengthError = null;
     if (value.length > 70) {
       const prevValue = getValues('email') || '';

@@ -101,6 +101,9 @@
   "address_requires_letters": "不允許輸入數字和特殊字符",
   "zip_max_length": "郵遞區號不能超過 15 個字符",
   "valid_zip_format": "只允許字母、數字、空格和連字符。",
+  "zip_numeric_india": "不允許使用字母和符號。",
+  "zip_length_india": "郵遞區號必須正好是 6 位數字。",
   "zip_min_length": "郵遞區號必須至少為 2 個字符。",
-  "zip_invalid_hyphen": "請輸入有效的郵遞區號"
+  "zip_invalid_hyphen": "請輸入有效的郵遞區號",
+  "invalid_zip_code": "請輸入有效的郵遞區號"
 }
